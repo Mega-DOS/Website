@@ -67,8 +67,8 @@ leaves the controller offline. The driver gets temporary access for a
 
 The **machine monitor** is the microkernel’s privileged developer
 interface. A star (`*`) means it’s ready for a command. Ask for
-[`STATUS`](/docs/commands/#status) to see the evidence saved during
-startup. [`MAP`](/docs/commands/#map) shows the original firmware records.
+[`status`](/docs/commands/#status) to see the evidence saved during
+startup. [`map`](/docs/commands/#map) shows the original firmware records.
 
 The [serial terminal](/docs/quick-start/) and [guest keyboard](/docs/display/)
 edit separate lines. Both see ordinary replies. Start a word on the
@@ -95,15 +95,15 @@ buffer.
 A buffer offset counts from the start of a named buffer. A physical
 address names a location on the machine. The monitor reserves one
 4 KiB **scratch page** for experiments with physical addresses.
-Find its current range with [`STATUS`](/docs/commands/#status).
+Find its current range with [`status`](/docs/commands/#status).
 
-[`PLACE`](/docs/commands/#place) copies bytes there. Changing the copy
-with [`POKE`](/docs/commands/#poke) leaves the original buffer intact.
+[`place`](/docs/commands/#place) copies bytes there. Changing the copy
+with [`poke`](/docs/commands/#poke) leaves the original buffer intact.
 
 ## Programs and streams
 
 How can a program copy a file without access to the whole machine?
-[`RUN`](/docs/commands/#run) starts a supervised process. A **grant**
+[`run`](/docs/commands/#run) starts a supervised process. A **grant**
 gives it permission to use one buffer in one role for that run.
 
 Input supplies bytes. Output receives the result. The diagnostic stream
@@ -123,7 +123,7 @@ You can [resume a safe run](/docs/commands/#cont) or
 ## Giving up the machine
 
 What if you want to try a replacement for the monitor itself?
-[`GO`](/docs/commands/#go) hands privileged control to a scratch address.
+[`go`](/docs/commands/#go) hands privileged control to a scratch address.
 The monitor gives up control. **There is no promised return or BREAK
 recovery.** Only try this in the disposable guest.
 

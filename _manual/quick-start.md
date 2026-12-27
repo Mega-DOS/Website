@@ -25,7 +25,7 @@ git clone https://github.com/Mega-DOS/MD-Core.git
 cd MD-Core
 ```
 
-For Q35, follow [MD-Core’s host setup](https://github.com/Mega-DOS/MD-Core#run-the-monitor)
+For Q35, follow [MD-Core’s host setup](https://github.com/Mega-DOS/MD-Core/blob/main/docs/README.md#run-the-monitor)
 for the compiler, linker and emulator. Put the reference OVMF code and
 variables in `.build/firmware/` or supply a matched pair as shown below.
 
@@ -55,33 +55,46 @@ star, compare your setup with the [boot checks](/docs/compare-ovmf/#if-the-guest
 Enter each line separately at the [monitor prompt](/docs/stage-0/#machine-monitor). Omit the star.
 
 ```text
-HELP
-TEST FAIL
-HELP
+help
+test fail
 ```
 
-You should get a [command list](/docs/commands/#help),
-[`FAIL  expected test failure`](/docs/commands/#test), then the list again.
+You should get a [command list](/docs/commands/#help), followed by
+`FAIL  expected test failure`. Now change the case of the second word.
+
+```monitor-refusal
+test FAIL
+```
+
+The monitor replies `Unknown command or arguments. Try help`. Type
+[`help`](/docs/commands/#help) again to get the list back.
 
 ## Read five bytes back
 
-Use [`CREATE`](/docs/commands/#create) and [`PUT`](/docs/commands/#put)
+Use [`create`](/docs/commands/#create) and [`put`](/docs/commands/#put)
 to put five letters in a [monitor buffer](/docs/stage-0/#monitor-buffer).
 
 ```text
-CREATE NOTE 4K
-PUT NOTE 48454C4C4F
-EXAM NOTE 0
-BUFFERS
-PEEK NOTE 4
-PEEK NOTE 5
-DROP NOTE
+create NOTE 4K
+put NOTE 48454C4C4F
+exam NOTE 0
+buffers
+peek NOTE 4
 ```
 
 Look for `HELLO` on the right of the [hex dump](/docs/commands/#exam)
 and a length of 5 beside `NOTE` in the [inventory](/docs/commands/#buffers). The
 [last byte](/docs/commands/#peek) is `4F` at offset 4.
-The next read reports `Outside buffer length`. The final command releases
-the [buffer](/docs/commands/#drop).
+Try to read one byte past the end.
+
+```monitor-refusal
+peek NOTE 5
+```
+
+Expect `Outside buffer length`. Release the [buffer](/docs/commands/#drop).
+
+```text
+drop NOTE
+```
 
 Type [`:quit`](/docs/host-controls/#quit) to close QEMU. The next boot starts fresh.

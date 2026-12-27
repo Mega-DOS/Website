@@ -14,7 +14,7 @@ is refused. Use QEMU only.
 ## Prepare ArmVirt
 
 [Get MD-Core](/docs/quick-start/#prepare-the-host) and follow the
-[Arm host setup](https://github.com/Mega-DOS/MD-Core/blob/main/tools/docs/README.md#boot-the-arm-checkpoint).
+[Arm host setup](https://github.com/Mega-DOS/MD-Core/blob/main/docs/tools/build.md#boot-the-arm-checkpoint).
 Use an AArch64 COFF toolchain, QEMU’s AArch64 engine and the ArmVirt
 firmware pair. You can skip the x86 firmware for this session.
 

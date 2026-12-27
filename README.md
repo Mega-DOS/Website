@@ -141,14 +141,15 @@ State the result and link to any prerequisites.
 
 ## Read the last byte
 
-Use [`PEEK`](/docs/commands/#peek) with a hexadecimal offset.
+Use [`peek`](/docs/commands/#peek) with a hexadecimal offset.
 ```
 
 Use **Quick start** for the shortest working session, **Learn** for concepts,
 **Guides** for tasks and **Reference** for command syntax. A featured page
 adds `featured: true` and one of `icon: monitor`, `chip`, `disk` or `folder`.
 Reserve these for homepage links. Put PC setup commands in `sh` fences and
-commands entered at the monitor in `text` fences. Try both in a disposable guest.
+accepted monitor examples in `text` fences and deliberate refusals in
+`monitor-refusal` fences. Try both in a disposable guest.
 
 ## Link previews and search
 
@@ -184,7 +185,8 @@ Commit the updated [URL list](scripts/urls.txt) with new website pages
 and headings. Imported documents have their own generated list.
 Keep old heading IDs reachable with an HTML alias such as `<a id="old-id"></a>`.
 Leave a forwarding page at any retired address. CI compares the command and host
-references with MD-Core’s dispatchers, help text and test names. It also
+references with the help reply, controls and requests recorded in
+`docs/test/monitor.json` at the selected MD-Core commit. It also
 checks links into MD-Core, shell syntax, Make targets and monitor examples. To include the
 source checks locally, run `MD_CORE=/path/to/MD-Core pnpm test`. Otherwise
 the local manual revision reads `unchecked`. Replay changed examples in

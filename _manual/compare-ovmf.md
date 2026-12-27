@@ -13,7 +13,7 @@ and [the startup DMA check](/docs/stage-0/#who-can-write-to-ram).
 
 ## Run both firmware pairs
 
-Use [the regression setup](https://github.com/Mega-DOS/MD-Core/blob/main/tools/docs/README.md#prepare-the-host)
+Use [the regression setup](https://github.com/Mega-DOS/MD-Core/blob/main/docs/tools/qemu.md#prepare-the-host)
 for the reference pair, the UTM 5.0.9 pair and ArmVirt. In MD-Core, run
 the headless checks.
 
@@ -32,8 +32,8 @@ Compare `efi_sha256` and `disk_sha256`. Each value must match across
 the two reports.
 
 In each report, read `boots.serial` and `boots.vga`. The
-[`STATUS`](/docs/commands/#status) reply records the PCIe window and,
-when present, the display mode. The [`MAP`](/docs/commands/#map) reply
+[`status`](/docs/commands/#status) reply records the PCIe window and,
+when present, the display mode. The [`map`](/docs/commands/#map) reply
 shows the original reservations. In each `pages` object, add the
 conventional, image and retained counts. Each boot should account for 32,768 pages.
 

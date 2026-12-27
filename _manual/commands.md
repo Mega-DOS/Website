@@ -11,7 +11,9 @@ author: Mega-DOS contributors, co-authored with OpenAI Codex
 ---
 
 The [machine monitor](/docs/stage-0/#machine-monitor)
-accepts up to 79 printable ASCII characters per line. Case does not matter.
+accepts up to 79 printable ASCII characters per line. Type guest command names and
+`test` subcommands in lowercase. `help` works.
+`HELP`, `HeLp` and `test FAIL` are refused. Buffer names are case-sensitive.
 Square brackets mark optional arguments. Omit the brackets when typing.
 For a line beginning with a colon, use the [host controls](/docs/host-controls/).
 
@@ -20,122 +22,123 @@ Jump to [machine state](#machine-state), [memory](#memory),
 
 ## Machine state
 
-### HELP
+### help
 
-`HELP` lists the commands available at the [monitor prompt](/docs/stage-0/#machine-monitor).
+`help` lists the commands available at the [monitor prompt](/docs/stage-0/#machine-monitor).
 
-### STATUS
+### status
 
-`STATUS` reports the [guest’s](/docs/stage-0/#reference-machine) memory
+`status` reports the [guest’s](/docs/stage-0/#reference-machine) memory
 counts, interrupts, boot source, scratch range and free buffer space.
 It also shows the [PCIe window and optional graphics mode](/docs/stage-0/#where-the-devices-are),
 controller state and [DMA evidence](/docs/stage-0/#who-can-write-to-ram).
 Addresses and the ECAM byte count are hexadecimal.
 
-### MAP
+### map
 
-`MAP` prints the [guest](/docs/stage-0/#reference-machine) disk identifier, boot paths and final firmware memory map.
+`map` prints the [guest](/docs/stage-0/#reference-machine) disk identifier, boot paths and final firmware memory map.
 
-### REGS
+### regs
 
-`REGS` displays the suspended program’s registers. When no program is suspended,
+`regs` displays the suspended program’s registers. When no program is suspended,
 it samples the [monitor](/docs/stage-0/#machine-monitor) instead. Both views are read-only.
 
 ## Memory
 
-### CREATE
+### create
 
-`CREATE name size` reserves an empty [monitor buffer](/docs/stage-0/#monitor-buffer).
-Use decimal bytes, `K` for KiB or `M` for MiB. Names start with a letter
+`create name size` reserves an empty [monitor buffer](/docs/stage-0/#monitor-buffer).
+Use decimal bytes, `K` or `k` for KiB, or `M` or `m` for MiB. Names start with a letter
 and allow letters, digits, dots, underscores and hyphens up to 16 characters.
 
-### PUT
+### put
 
-`PUT name hexbytes` fills an empty [buffer](/docs/stage-0/#monitor-buffer) from pairs of hex digits.
-Use `-` for zero bytes. Invalid input leaves the buffer empty.
+`put name hexbytes` fills an empty [buffer](/docs/stage-0/#monitor-buffer).
+Give hex digits as one string or as space-separated byte pairs. Use `-` for
+zero bytes. Invalid input leaves the buffer empty.
 
-### BUFFERS
+### buffers
 
-`BUFFERS` lists [buffer](/docs/stage-0/#monitor-buffer) names, lengths, capacities and states, followed by free space.
+`buffers` lists [buffer](/docs/stage-0/#monitor-buffer) names, lengths, capacities and states, followed by free space.
 
-### EXAM
+### exam
 
-`EXAM name offset` displays up to 64 bytes of a [buffer](/docs/stage-0/#monitor-buffer)
-in hex and ASCII. `EXAM address` reads physical scratch instead.
+`exam name offset` displays up to 64 bytes of a [buffer](/docs/stage-0/#monitor-buffer)
+in hex and ASCII. `exam address` reads physical scratch instead.
 Both positions are hexadecimal. A read stops at the end of available data.
 
-### PEEK
+### peek
 
-`PEEK name offset` reads one byte of a [buffer](/docs/stage-0/#monitor-buffer).
-`PEEK address` reads one byte of physical scratch. Both positions are hexadecimal.
+`peek name offset` reads one byte of a [buffer](/docs/stage-0/#monitor-buffer).
+`peek address` reads one byte of physical scratch. Both positions are hexadecimal.
 An offset at or beyond the length returns `Outside buffer length`.
 
-### POKE
+### poke
 
-`POKE address byte` writes one byte to the [monitor’s](/docs/stage-0/#machine-monitor)
-scratch page. Use hex for both arguments. Only the range printed by [STATUS](#status) is accepted.
+`poke address byte` writes one byte to the [monitor’s](/docs/stage-0/#machine-monitor)
+scratch page. Use hex for both arguments. Only the range printed by [status](#status) is accepted.
 
-### PLACE
+### place
 
-`PLACE name [address]` copies a complete, nonempty buffer to
+`place name [address]` copies a complete, nonempty buffer to
 [physical scratch](/docs/stage-0/#physical-scratch). The default address
 is the first byte of scratch. Use hex to choose another starting address.
 The whole result must fit. Success prints the inclusive range and leaves
 you at the prompt. A refused copy leaves scratch unchanged.
 
-### DROP
+### drop
 
-`DROP name` erases and releases a [buffer](/docs/stage-0/#monitor-buffer).
+`drop name` erases and releases a [buffer](/docs/stage-0/#monitor-buffer).
 The monitor refuses to drop a buffer in use.
 
 ## Transfers
 
 Use the [host file commands](/docs/host-controls/)
-to drive these binary COM1 operations. The optional `FRAMES` selects numbered records.
-Use the host controls for exports so the terminal can handle binary data.
+to drive these binary COM1 operations. The optional lowercase `frames` selects numbered records. These transfers use
+COM1. Use the host controls for exports so the terminal can handle binary data.
 
-### LOAD
+### load
 
-`LOAD name [FRAMES]` receives bytes into an empty [buffer](/docs/stage-0/#monitor-buffer).
+`load name [frames]` receives bytes into an empty [buffer](/docs/stage-0/#monitor-buffer).
 An interrupted upload leaves an incomplete result.
 
-### SAVE
+### save
 
-`SAVE name [FRAMES]` exports a complete [buffer](/docs/stage-0/#monitor-buffer).
+`save name [frames]` exports a complete [buffer](/docs/stage-0/#monitor-buffer).
 It refuses incomplete data.
 
-### DUMP
+### dump
 
-`DUMP name [FRAMES]` extracts the readable prefix of an incomplete
+`dump name [frames]` extracts the readable prefix of an incomplete
 [buffer](/docs/stage-0/#monitor-buffer) for diagnosis. It stays incomplete.
 
 ## Programs
 
-### RUN
+### run
 
-`RUN name [input [output [log]]]` starts a [supervised program](/docs/stage-0/#programs-and-streams).
+`run name [input [output [log]]]` starts a [supervised program](/docs/stage-0/#programs-and-streams).
 The first buffer must hold a complete [accepted image](https://github.com/Mega-DOS/MD-Core/blob/main/monitor/docs/program.md#accepted-image).
 Use a complete input and separate empty destinations. Each name must
 be distinct. Omit trailing streams or use `-` to skip a position.
 Absent streams stay disconnected.
 
-A normal exit reports the exit status. Check [`BUFFERS`](#buffers)
+A normal exit reports the exit status. Check [`buffers`](#buffers)
 before reusing results. A [serial BREAK](/docs/stage-0/#break-and-suspension)
 can suspend execution. A suspended program prevents a second launch.
 
-### CONT
+### cont
 
-`CONT` resumes a suspended program if the [monitor](/docs/stage-0/#machine-monitor)
+`cont` resumes a suspended program if the [monitor](/docs/stage-0/#machine-monitor)
 can restore its state safely.
 
-### ABORT
+### abort
 
-`ABORT` terminates a suspended run and releases its private state.
+`abort` terminates a suspended run and releases its private state.
 The [image buffer](/docs/stage-0/#monitor-buffer) survives.
 
-### GO
+### go
 
-**Only use this in a disposable Q35 guest.** `GO address`
+**Only use this in a disposable Q35 guest.** `go address`
 [gives up the machine](/docs/stage-0/#giving-up-the-machine) to code at
 a hexadecimal scratch address. The code runs with kernel privileges.
 Submitting the command ends the session even if the address is invalid.
@@ -144,21 +147,21 @@ There is no confirmation or guaranteed return. For a worked example, see
 
 ## Disk and tests
 
-### READ
+### read
 
-`READ block` reads one 512-byte block from the [guest’s](/docs/stage-0/#reference-machine)
+`read block` reads one 512-byte block from the [guest’s](/docs/stage-0/#reference-machine)
 matched boot disk. Use a decimal block number. An out-of-range block or a
 changed disk identity produces a refusal.
 
-### TEST
+### test
 
-`TEST name` runs a built-in check on the [reference machine](/docs/stage-0/#reference-machine).
+`test` has these lowercase subcommands on the [reference machine](/docs/stage-0/#reference-machine).
 
-| Name | Expected behavior |
+| Subcommand | Expected behavior |
 | --- | --- |
-| `FAIL` | Report a deliberate short write and return to the prompt. |
-| `USER` | Return the ring 3 code selector. |
-| `FAULT` | Report a denied user write to scratch. |
-| `TIMER` | Preempt and resume a loop four times, then contain its fault. |
-| `NVME` | Report controller identity and namespace geometry. |
-| `DRIVERFAULT` | Stop a deliberately faulting driver and revoke its device binding. |
+| `fail` | Report a deliberate short write and return to the prompt. |
+| `user` | Return the ring 3 code selector. |
+| `fault` | Report a denied user write to scratch. |
+| `timer` | Preempt and resume a loop four times, then contain its fault. |
+| `nvme` | Report controller identity and namespace geometry. |
+| `driverfault` | Stop a deliberately faulting driver and revoke its device binding. |

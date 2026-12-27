@@ -23,29 +23,29 @@ make run
 
 ## Load the programs
 
-Enter these lines in the terminal. [`CREATE`](/docs/commands/#create)
+Enter these lines in the terminal. [`create`](/docs/commands/#create)
 reserves space in the guest. [`:load`](/docs/host-controls/#load)
 reads the executable from the host.
 
 ```text
-CREATE COPY 4K
+create COPY 4K
 :load COPY .build/copy.exe
-CREATE COUNT 4K
+create COUNT 4K
 :load COUNT .build/count.exe
 ```
 
 ## Copy the bytes
 
-[`PUT`](/docs/commands/#put) accepts the five bytes in hex. Give the
-first [`RUN`](/docs/commands/#run) a source, an output and a separate
+[`put`](/docs/commands/#put) accepts the five bytes in hex. Give the
+first [`run`](/docs/commands/#run) a source, an output and a separate
 diagnostic buffer.
 
 ```text
-CREATE SOURCE 5
-PUT SOURCE 00 0D 0A 1A FF
-CREATE DEST 5
-CREATE LOG 32
-RUN COPY SOURCE DEST LOG
+create SOURCE 5
+put SOURCE 00 0D 0A 1A FF
+create DEST 5
+create LOG 32
+run COPY SOURCE DEST LOG
 ```
 
 Wait for `User CS 33  exit 0` and a fresh star. The output now fills the destination exactly.
@@ -53,18 +53,18 @@ Wait for `User CS 33  exit 0` and a fresh star. The output now fills the destina
 ## Count the result
 
 Use the destination as input. Inspect both results with
-[`EXAM`](/docs/commands/#exam), then check their
+[`exam`](/docs/commands/#exam), then check their
 [completion states](/docs/commands/#buffers).
 
 ```text
-CREATE LENGTH 8
-RUN COUNT DEST LENGTH
-EXAM DEST 0
-EXAM LENGTH 0
-BUFFERS
+create LENGTH 8
+run COUNT DEST LENGTH
+exam DEST 0
+exam LENGTH 0
+buffers
 ```
 
 The destination should contain `00 0D 0A 1A FF`. The length buffer
 should hold one byte, `35` in hex, the ASCII digit **5**.
 The log should be complete and empty. For a deliberate short write,
-[continue this session in MD-Core](https://github.com/Mega-DOS/MD-Core/blob/main/programs/docs/README.md#see-a-short-write).
+[continue this session in MD-Core](https://github.com/Mega-DOS/MD-Core/blob/main/docs/test/guest-programs.md#see-a-short-write).

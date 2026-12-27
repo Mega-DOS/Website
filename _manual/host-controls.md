@@ -13,18 +13,18 @@ file. The host refuses to overwrite an existing file.
 
 ### :load
 
-`:load NAME PATH` sends a regular host file to an empty
-[monitor buffer](/docs/stage-0/#monitor-buffer) with [`LOAD`](/docs/commands/#load).
+`:load name path` sends a regular host file to an empty
+[monitor buffer](/docs/stage-0/#monitor-buffer) with [`load`](/docs/commands/#load).
 A file ending in `.incomplete` is refused. The host chooses the framing.
 
 ### :save
 
-`:save NAME PATH` exports a complete [buffer](/docs/stage-0/#monitor-buffer)
-using [`SAVE`](/docs/commands/#save). Only the produced bytes go into the file.
+`:save name path` exports a complete [buffer](/docs/stage-0/#monitor-buffer)
+using [`save`](/docs/commands/#save). Only the produced bytes go into the file.
 
 ### :dump
 
-`:dump NAME PATH` uses [`DUMP`](/docs/commands/#dump) to recover the readable
+`:dump name path` uses [`dump`](/docs/commands/#dump) to recover the readable
 prefix of an incomplete [buffer](/docs/stage-0/#monitor-buffer).
 The host adds `.incomplete` if the destination lacks that suffix.
 
@@ -32,7 +32,7 @@ The host adds `.incomplete` if the destination lacks that suffix.
 
 `:break` sends a [serial BREAK](/docs/stage-0/#break-and-suspension).
 At the prompt it clears both drafts. During a supervised run it requests
-suspension. Recovery after [`GO`](/docs/commands/#go) is unavailable.
+suspension. Recovery after [`go`](/docs/commands/#go) is unavailable.
 
 ### :quit
 

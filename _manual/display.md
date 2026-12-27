@@ -24,7 +24,7 @@ Wait for the star in the terminal. Open `.build/live.png`. Now enter the
 [help command](/docs/commands/#help) at the star.
 
 ```text
-HELP
+help
 ```
 
 Reopen the image. You should see the command, the list and a fresh cursor.
@@ -33,19 +33,19 @@ Type [`:quit`](/docs/host-controls/#quit) in the terminal to close QEMU.
 ## Type on the guest keyboard
 
 On a graphical desktop, check the
-[window requirements](https://github.com/Mega-DOS/MD-Core/blob/main/tools/docs/README.md#how-to-try-the-keyboard).
+[window requirements](https://github.com/Mega-DOS/MD-Core/blob/main/docs/test/regression.md#how-to-try-the-keyboard).
 This command opens a guest window.
 
 ```sh
 make keyboard
 ```
 
-Click the guest window, type **HEL** and leave it unfinished. In the host terminal,
+Click the guest window, type **hel** and leave it unfinished. In the host terminal,
 ask for [machine state](/docs/commands/#status).
 
 ```text
-STATUS
+status
 ```
 
-Return to the guest window and type **P** followed by Return. Both
+Return to the guest window and type **p** followed by Return. Both
 consoles should show the command list. Close the window to end the session.

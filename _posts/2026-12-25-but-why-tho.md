@@ -42,7 +42,7 @@ I still don't. I *do* now have a robot pal named Codex, however, and it is *rema
 
 I think the cost of software has changed radically, almost overnight, and I don't think people quite understand that yet. Consider, for example, the cost of satisfying a little idle curiosity. Remember that program of mine that went into an infinite loop? Suppose I've got a bright idea for how to get control of the machine back. How much of an operating system do I have to write just to find out whether my idea works?
 
-Well, [we wrote that much](https://github.com/Mega-DOS/MD-Core/blob/main/monitor/README.md#run-an-uploaded-program). We even wrote the infinite loop. Deliberately, this time. I can boot Mega-DOS in QEMU, run that program, interrupt it, examine the registers, let it go merrily on its way and interrupt it again. I can even tell you how many times it's been around the loop.
+Well, [we wrote that much](https://github.com/Mega-DOS/MD-Core/blob/main/monitor/docs/operator.md#run-an-uploaded-program). We even wrote the infinite loop. Deliberately, this time. I can boot Mega-DOS in QEMU, run that program, interrupt it, examine the registers, let it go merrily on its way and interrupt it again. I can even tell you how many times it's been around the loop.
 
 What that means for me is that I can sit down and design my own operating system and stand a real shot at actually *implementing* the damned thing.
 
