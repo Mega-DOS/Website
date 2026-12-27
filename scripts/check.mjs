@@ -6,6 +6,7 @@ import { load } from 'cheerio'
 import { SaxesParser } from 'saxes'
 import { renderCards } from './cards.mjs'
 import { checkMonitorManual } from './monitor-manual.mjs'
+import { fingerprint } from './indexnow.mjs'
 import { feedId } from '../src/lib/feeds.ts'
 
 const read = (path) => readFileSync('dist' + path, 'utf8')
@@ -198,6 +199,17 @@ for (const path of reachable) {
   }
 }
 assert.deepEqual(sorted(reachable), sorted(publicPaths), 'Pages reachable without JavaScript')
+const revision = read('/design/revision.txt').trim()
+const versions = Object.fromEntries(
+  sorted(publicPaths).map((path) => {
+    const $ = page(path)
+    // Ignore the shared masthead and footer. Include search metadata and all page content.
+    const content = JSON.stringify(schemaOf($)) + $('main').html()
+    return [path, fingerprint(content, path.startsWith('/design/') ? revision : undefined)]
+  }),
+)
+writeFileSync('dist/page-versions.json', JSON.stringify(versions) + '\n')
+
 const members = ($) => values($, '.post-row h2 a')
 const posts = members(page('/blog/'))
 assert.deepEqual(sorted(posts), sorted(index.filter((i) => i.section === 'Blog').map((i) => i.url)))

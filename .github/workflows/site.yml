@@ -42,6 +42,8 @@ jobs:
     needs: source
     if: needs.source.outputs.revision != ''
     runs-on: ubuntu-latest
+    outputs:
+      batch: ${{ steps.indexnow.outputs.batch }}
     env:
       MD_CORE: vendor/MD-Core
       MD_DESIGN: vendor/MD-Design
@@ -73,6 +75,13 @@ jobs:
       - run: pnpm exec playwright-core install chromium --only-shell
       - run: pnpm test
       - run: git diff --exit-code -- scripts/urls.txt
+      - name: Prepare IndexNow proof and compare the previous public pages
+        id: indexnow
+        if: github.repository == 'Mega-DOS/mega-dos.github.io' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/indexnow.mjs prepare
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -92,3 +101,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: [check, deploy]
+    if: github.repository == 'Mega-DOS/mega-dos.github.io' && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Verify the published build and notify IndexNow
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          BATCH: ${{ needs.check.outputs.batch }}
+        run: node scripts/indexnow.mjs submit

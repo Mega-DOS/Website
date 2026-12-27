@@ -12,6 +12,13 @@ try {
   const page = await browser.newPage({ baseURL })
   page.setDefaultTimeout(5500)
   const errors = []
+  const searches = []
+  page.on('request', (request) => {
+    const url = new URL(request.url())
+    if (url.origin !== baseURL) errors.push('Off-site request to ' + url.origin)
+    if (['fetch', 'xhr', 'ping'].includes(request.resourceType()))
+      searches.push([request.method(), url.pathname + url.search])
+  })
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('response', (response) => {
     if (!response.ok() && response.status() >= 400) errors.push(response.url())
@@ -68,6 +75,7 @@ try {
       assert.deepEqual(issues, [], path + ' at ' + width + ': ' + issues.join(', '))
     }
   }
+  assert.deepEqual(searches, [], 'Search waits until the dialog opens')
   await page.keyboard.press('/')
   const box = page.getByRole('searchbox')
   await box.fill('#personal computing')
@@ -78,6 +86,15 @@ try {
   await box.fill('monitor commands')
   await box.press('Enter')
   await page.waitForURL('**/docs/commands/')
+  assert.deepEqual(
+    searches,
+    [
+      ['GET', '/search.json'],
+      ['GET', '/search.json'],
+    ],
+    'Search terms stay in the browser',
+  )
+  assert.deepEqual(await page.context().cookies(), [], 'No visitor cookies')
   const plain = await browser.newPage({
     baseURL,
     javaScriptEnabled: false,

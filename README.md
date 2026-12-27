@@ -161,15 +161,47 @@ an individual, set `author_name` to the person's name as it appears in
 
 [robots.txt](https://mega-dos.dev/robots.txt) allows crawling and points
 to the [sitemap](https://mega-dos.dev/sitemap.xml). Use that same URL in
-Search Console. Each build includes the public HTML pages, including all
-specifications and ADRs. Article modification dates come from the content
-or the source document’s Git history. Leave them alone for routine rebuilds.
+Google Search Console and Bing Webmaster Tools. Each build covers the
+public HTML pages, including all specifications and ADRs. Article modification
+dates come from the content or the source document’s Git history. Leave them
+alone for routine rebuilds.
 
 A post or manual page can set `image` to put artwork on its share card.
 The sitemap and structured data use the illustrations readers see on the
 page. Keep them under `/assets/` and write descriptive alt text. The build
 checks those images, the breadcrumb links and whether visitors can reach
 each page by following links from the homepage with JavaScript off.
+
+### Notify search engines
+
+Each production build compares [page versions](https://mega-dos.dev/page-versions.json)
+with the previous deployment. A version covers a page’s main content and
+structured data. The importer ignores changes to the design revision alone.
+The first deployment after migration announces the whole site. Later builds
+send only new, changed and removed page URLs. The sitemap remains the full
+inventory for Google and other crawlers.
+
+The [IndexNow job](.github/workflows/site.yml) runs after Pages publishes
+the site. It checks the live inventory and verification file before sending
+one batch to the [shared endpoint](https://www.indexnow.org/documentation).
+Preview builds and pull requests never send notifications. No reader requests
+or search terms go to IndexNow.
+
+The site serves its own scripts, fonts and images. Opening search downloads
+`/search.json` and the browser filters the entries locally. Search Console
+and Bing Webmaster Tools report impressions and clicks in search results.
+They cannot tell us how many people visited directly or followed a link
+on another site. [GitHub Pages logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
+
+To rotate the proof, set the repository’s `INDEXNOW_KEY` Actions secret to
+32 random lowercase hexadecimal digits and run the website workflow on
+`main`. The build places the required public text file at the site root.
+Keep the value out of Git and logs. Check the job summary for receipt.
+HTTP 202 means the service still needs to verify the key. Neither HTTP
+200 nor 202 promises indexing. If the notification fails after publication,
+check the failed step and retry that job while its deployment is current.
+
+### Preview link cards
 
 The preview server renders the HTML metadata. To generate the actual
 1200 × 630 PNGs in `dist/assets/cards/`, run a production build.
