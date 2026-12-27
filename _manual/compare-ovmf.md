@@ -26,7 +26,8 @@ The [Arm checkpoint](/docs/arm-checkpoint/) has its own image.
 
 ## Compare the reports
 
-Open `.build/regression/q35.json` and `.build/regression/q35-utm.json`.
+Follow the printed `Evidence` path to `.build/regression/<run>/`.
+Open `q35/report.json` and `q35-utm/report.json` there.
 In both files, check that `outcome` is `passed` and `templates_unchanged` is true.
 Compare `efi_sha256` and `disk_sha256`. Each value must match across
 the two reports.
@@ -48,7 +49,8 @@ report when inspecting a different machine.
 | Reference | E0000000 | 80000000 | 1280 × 800 |
 | UTM | B0000000 | C0000000 | 800 × 600 |
 
-Open either capture at its original size. Compare the PCIe and GOP
+Open `scenarios/vga-startup/monitor.png` under each firmware directory
+at its original size. Compare the PCIe and GOP
 lines and the cursor under the last reply.
 
 [![Reference Q35 monitor with twice-sized text and the PCIe window at E0000000.](/assets/manual/ovmf/reference.png)](/assets/manual/ovmf/reference.png)
@@ -57,7 +59,7 @@ lines and the cursor under the last reply.
 
 ## If the guest resets
 
-Open the matching `.log` beside the report. Find the failed launch and
+Open `console.log` beside the report. Find the failed launch and
 look for `mode=serial` or `mode=vga`. A zero emulator exit can follow a
 guest reset. Look for the last line starting with `STOP`. For
 `Q35 PCIEXBAR`, `Q35 reservations`, `Q35 ACPI/MCFG` or `memory map`, see the
