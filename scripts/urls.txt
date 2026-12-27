@@ -40,6 +40,10 @@
 /blog/topics/the-meta/
 /blog/topics/the-meta/feed.xml
 /blog/topics/the-meta/rss.xml
+/blog/where-did-42-mib-of-my-ram-go/
+/blog/where-did-42-mib-of-my-ram-go/#lets-scribble-all-over-them
+/blog/where-did-42-mib-of-my-ram-go/#what-did-we-do-with-it
+/blog/where-did-42-mib-of-my-ram-go/#when-are-you-through-with-it
 /design/
 /design/#decisions
 /design/#specifications
