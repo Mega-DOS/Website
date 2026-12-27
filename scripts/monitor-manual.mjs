@@ -44,16 +44,25 @@ function coreSnapshot(core, revision) {
 
 function guestCommands(help) {
   assert(help.endsWith('\r\n*'), 'Monitor evidence must contain the help reply and prompt')
-  const helpForms = help.slice(0, -3).split(/\r\n| {2,}/)
+  const helpForms = help.slice(0, -3).split(/\r\n| {2,}| \| /)
   const forms = []
   const tests = []
   for (const form of helpForms) {
-    if (/^\(.+\)$/.test(form) || form === 'BREAK suspends') continue
+    if (
+      /^\(.+\)$/.test(form) ||
+      form === 'BREAK suspends' ||
+      form === 'privileged, no return or BREAK'
+    )
+      continue
+    // Each go alternative carries its own explanation, e.g. "go takeover (DMA)".
+    const go = /^(go \S+) \([^)]+\)$/.exec(form)
     const test = /^test ([a-z][a-z\d-]*)$/.exec(form)
     // Help shows the shared argument list once and uses literal bytes for put.
     const combined = /^((?:[a-z]+ \/ )*[a-z]+ \/ [a-z]+)( .+)$/.exec(form)
     const put = /^(put \S+) (?:[\dA-Fa-f]{2} )*[\dA-Fa-f]{2}$/.exec(form)
-    if (combined) {
+    if (go) {
+      forms.push(go[1])
+    } else if (combined) {
       forms.push(...combined[1].split(' / ').map((verb) => verb + combined[2]))
     } else if (put) {
       forms.push(put[1] + ' hexbytes')

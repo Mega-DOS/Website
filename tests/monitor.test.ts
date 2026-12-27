@@ -108,6 +108,20 @@ test('overloads, literal put bytes and grouped COM1 transfer signatures follow h
   assert.doesNotThrow(() => checkMonitorManual(pages, [tutorial], core, revision))
 })
 
+test('both go alternatives are required and the privilege warning is not a command', (t) => {
+  const { core, revision, guest, subcommands, pages } = fixture(
+    t,
+    'help  test fail  status\r\ngo address (hex scratch) | go takeover (DMA)  privileged, no return or BREAK\r\n*',
+  )
+  const check = (...forms: string[]) => {
+    pages.set(commands, article(guest.join('') + section('go', ...forms) + subcommands))
+    checkMonitorManual(pages, [tutorial], core, revision)
+  }
+  assert.doesNotThrow(() => check('go address', 'go takeover'))
+  assert.throws(() => check('go address'), /Signature for go/)
+  assert.throws(() => check('go takeover'), /Signature for go/)
+})
+
 test('the checker rejects a colon control missing from the host interface', (t) => {
   const { core, revision, pages } = fixture(t)
   pages.set(host, article(section(':break', ':break') + section(':reset', ':reset')))

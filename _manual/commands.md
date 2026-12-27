@@ -6,7 +6,7 @@ group: Reference
 order: 40
 icon: folder
 featured: true
-date: 2026-12-26
+date: 2026-12-27
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 ---
 
@@ -138,12 +138,18 @@ The [image buffer](/docs/stage-0/#monitor-buffer) survives.
 
 ### go
 
-**Only use this in a disposable Q35 guest.** `go address`
-[gives up the machine](/docs/stage-0/#giving-up-the-machine) to code at
-a hexadecimal scratch address. The code runs with kernel privileges.
-Submitting the command ends the session even if the address is invalid.
-There is no confirmation or guaranteed return. For a worked example, see
+**Only use this in a disposable Q35 guest.** Both `go address` and
+`go takeover` [give up the machine](/docs/stage-0/#giving-up-the-machine).
+Submitting either form ends the monitor session without confirmation,
+even with an invalid address. There is no guaranteed return or BREAK recovery.
+
+The address form runs code at a hexadecimal scratch address with kernel
+privileges. For a worked example, see
 [Billy Gets the Computer](https://github.com/Mega-DOS/MD-Core/blob/main/monitor/docs/billy.md).
+
+The takeover form tests a [VT-d root change after a disk read](https://github.com/Mega-DOS/MD-Core/blob/main/hal/docs/dma.md#change-roots-after-a-read).
+On success the guest prints `TAKEOVER OK` and halts. The experiment stays
+inside the running image.
 
 ## Disk and tests
 
@@ -163,5 +169,12 @@ changed disk identity produces a refusal.
 | `user` | Return the ring 3 code selector. |
 | `fault` | Report a denied user write to scratch. |
 | `timer` | Preempt and resume a loop four times, then contain its fault. |
+| `conventional` | Mark and hold every free frame of conventional RAM. |
+| `frames` | Mark and hold all remaining free frames. An upload can still arrive, but it needs a free frame to run. |
+| `release` | Free the frames held by both memory tests. A suspended program keeps its stack. |
 | `nvme` | Report controller identity and namespace geometry. |
 | `driverfault` | Stop a deliberately faulting driver and revoke its device binding. |
+
+Each [physical frame](https://github.com/Mega-DOS/MD-Core/blob/main/microkernel/docs/frames.md)
+holds 4 KiB. Use [`status`](#status) to compare the free and owned counts
+before and after a memory test.
