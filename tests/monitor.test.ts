@@ -46,7 +46,11 @@ function fixture(t: TestContext, help = 'help  test fail  status\r\n*') {
     JSON.stringify({
       help,
       host: [':break'],
-      examples: { accepted: ['help', 'test fail'], refused: ['test FAIL'] },
+      examples: {
+        accepted: ['help', 'test fail'],
+        refused: ['test FAIL'],
+        lessons: { 'quick-start': ['help'] },
+      },
     }),
   )
   writeFileSync(join(core, 'monitor.c'), '/* Example handler */\n')
@@ -156,4 +160,18 @@ test('a changed Core worktree cannot borrow the committed evidence', (t) => {
     () => checkMonitorManual(pages, [tutorial], core, revision),
     /Clean MD-Core checkout/,
   )
+})
+
+test('inline host requests and the order of the lesson are checked', (t) => {
+  const { core, revision, pages } = fixture(t)
+  pages.set(tutorial, article('<a href="/docs/host-controls/#break"><code>:BREAK</code></a>'))
+  assert.throws(() => checkMonitorManual(pages, [tutorial], core, revision), /Unknown host/)
+  pages.set(tutorial, article('<pre><code class="language-text">help\nhelp</code></pre>'))
+  assert.throws(() => checkMonitorManual(pages, [tutorial], core, revision), /Lesson/)
+})
+
+test('a broken introduction link cannot escape the Core check', (t) => {
+  const { core, revision, pages } = fixture(t)
+  pages.set(tutorial, article('<a href="https://github.com/Mega-DOS/MD-Core#missing">Core</a>'))
+  assert.throws(() => checkMonitorManual(pages, [tutorial], core, revision), /missing/)
 })

@@ -94,7 +94,7 @@ function compareForms(documented, evidence, label) {
     assert.deepEqual(sorted(forms), sorted(evidence.get(verb)), `Signature for ${verb}`)
 }
 
-function checkExample(line, commands, controls, tests, message) {
+function checkExample(line, { commands, controls, tests }, message) {
   const [verb, ...args] = line.split(/\s+/)
   const forms = commands.get(verb) ?? controls.get(verb)
   assert(forms, message)
@@ -122,7 +122,8 @@ function checkExample(line, commands, controls, tests, message) {
   )
 }
 
-function checkTutorials(pages, docs, commands, controls, tests, source, examples) {
+function checkTutorials(pages, docs, reference, source, examples) {
+  const { commands, controls } = reference
   const accepted = new Set(examples?.accepted)
   const refused = new Set(examples?.refused)
   let targets
@@ -131,13 +132,18 @@ function checkTutorials(pages, docs, commands, controls, tests, source, examples
     const $ = pages.get(path)
     if ($('article .eyebrow').text() !== 'Learn')
       assert($('.prose a[href^="/docs/stage-0/#"]').length, `${path} needs a concept link`)
+    const requests = []
     for (const code of $('.prose :not(pre) > code')) {
       const verb = verbOf($(code).text())
-      const reference = commands.has(verb) ? commandsPage : controls.has(verb) ? hostPage : null
-      if (reference)
+      if (verb.startsWith(':'))
+        assert(controls.has(verb), `Unknown host control in ${path} ${verb}`)
+      if (commands.has(verb.toLowerCase()))
+        assert(commands.has(verb), `Wrong-case guest request in ${path} ${verb}`)
+      const target = commands.has(verb) ? commandsPage : controls.has(verb) ? hostPage : null
+      if (target)
         assert.equal(
           $(code).parent().attr('href'),
-          reference + '#' + anchorFor(verb),
+          target + '#' + anchorFor(verb),
           `${path} ${verb}`,
         )
     }
@@ -156,13 +162,17 @@ function checkTutorials(pages, docs, commands, controls, tests, source, examples
       assert(negative || $(code).hasClass('language-text'), `${path} unclassified example`)
       for (const line of block.split('\n')) {
         const message = `${path} ${line}`
+        requests.push(line)
         if (examples)
           assert((negative ? refused : accepted).has(line), `Untested example in ${message}`)
         if (!controls.has(verbOf(line)))
           assert(/^[ -~]{1,79}$/.test(line), `Invalid example in ${message}`)
-        if (!negative && !examples)
-          checkExample(line, commands, controls, tests, `Invalid example in ${message}`)
+        if (!negative && !examples) checkExample(line, reference, `Invalid example in ${message}`)
       }
+    }
+    if (examples) {
+      const lesson = path.split('/')[2]
+      assert.deepEqual(requests, examples.lessons[lesson] ?? [], 'Lesson requests for ' + path)
     }
   }
 }
@@ -176,8 +186,9 @@ function checkCoreLinks(pages, source) {
         /^https:\/\/github\.com\/Mega-DOS\/MD-Core\/blob\/main\/([^?#]+)(?:\?[^#]*)?(?:#(.+))?$/.exec(
           href,
         )
-      if (!match) continue
-      const [, target, hash] = match
+      const root = /^https:\/\/github\.com\/Mega-DOS\/MD-Core\/?#(.+)$/.exec(href)
+      if (!match && !root) continue
+      const [, target, hash] = match ?? [href, 'docs/README.md', root[1]]
       const file = decodeURIComponent(target)
       const message = `${path} links to missing ${href}`
       let markdown
@@ -222,6 +233,6 @@ export function checkMonitorManual(pages, docs, core, revision) {
     )
     checkCoreLinks(pages, source)
   }
-  checkTutorials(pages, docs, commands, controls, tests, source, examples)
+  checkTutorials(pages, docs, { commands, controls, tests }, source, examples)
   return { verbs: commands.size, controls: controls.size }
 }
