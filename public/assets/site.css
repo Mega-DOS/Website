@@ -248,7 +248,11 @@ header + .prose { margin-block: 2rem 3rem }
 .foot nav { font: 600 .9rem var(--mono) }
 .foot .icon { width: 1em; color: var(--peach) }
 .foot p { font-size: .86rem; text-align: right; line-height: 1.8 }
+.foot .contacts { text-align: left }
 .foot p a { text-decoration: underline; text-underline-offset: .2em }
+@media (min-width: 761px) and (max-width: 1230px) {
+  .foot nav { width: 100%; justify-content: center }
+}
 dialog { width: min(90%, 38rem); margin: 12vh auto auto; border: 1px solid #786899; border-radius: 6px; background: var(--panel); padding: 1.3rem; max-height: 76vh }
 dialog::backdrop { background: #030312c9 }
 dialog form { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.1rem; border-bottom: 1px solid #655588 }
@@ -312,7 +316,8 @@ dialog a { display: block; padding-block: 1rem; border-bottom: 1px solid var(--b
   .manual .eyebrow { justify-content: start }
   .prose { font-size: 1.05rem }
   .foot .wrap { flex-direction: column }
-  .foot p { text-align: center }
+  .foot nav { justify-content: center }
+  .foot p, .foot .contacts { text-align: center }
 }
 @media (max-width: 440px) {
   .feed-links { gap: .75rem }
@@ -327,6 +332,7 @@ dialog a { display: block; padding-block: 1rem; border-bottom: 1px solid var(--b
   .foot nav { gap: .92rem; font-size: .8rem }
 }
 @media (max-width: 360px) {
+  .foot p:not(.contacts) { font-size: .77rem }
   .button .icon, .utilities a:not(.feeds) .icon { display: none }
   .section-title { gap: .4rem }
 }

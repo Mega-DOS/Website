@@ -1,7 +1,7 @@
 // Inspect the public files without depending on Astro's internal data store.
 // Mega-DOS contributors and OpenAI Codex.
 import assert from 'node:assert/strict'
-import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, globSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { load } from 'cheerio'
 import { SaxesParser } from 'saxes'
 import { renderCards } from './cards.mjs'
@@ -146,7 +146,11 @@ for (const [path, $] of pages) {
   for (const key of ['href', 'src', 'data-index'])
     for (const url of values($, '[' + key + ']', key)) checkLink(path, url)
 }
-assert.deepEqual(sorted(index.map((item) => item.url)), sorted(articles), 'Search inventory')
+assert.deepEqual(
+  sorted(index.map((item) => item.url)),
+  sorted([...articles, '/security/']),
+  'Search inventory',
+)
 assert.equal(new Set(cards.map((c) => c.path)).size, cards.length, 'Duplicate share cards')
 
 function xml(path) {
@@ -158,6 +162,36 @@ assert.equal(
   read('/robots.txt'),
   'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n',
 )
+
+// Pages must upload hidden files for RFC 9116. Reject any other hidden content.
+const hidden = readdirSync('dist', { recursive: true })
+  .map((file) => file.replaceAll('\\', '/'))
+  .filter((file) => /(^|\/)\./.test(file))
+assert.deepEqual(sorted(hidden), ['.well-known', '.well-known/security.txt'])
+const contact = read('/.well-known/security.txt')
+assert.equal(read('/security.txt'), contact)
+const expiry = contact.match(/^Expires: (\d{4}-\d{2}-\d{2}T00:00:00Z)$/m)?.[1]
+const lifetime = Date.parse(expiry) - Date.now()
+assert(lifetime > 30 * 86400000 && lifetime < 365 * 86400000, 'security.txt expiration')
+assert.equal(
+  contact,
+  [
+    'Contact: mailto:security@mega-dos.dev',
+    'Expires: ' + expiry,
+    'Canonical: ' + origin + '/.well-known/security.txt',
+    'Canonical: ' + origin + '/security.txt',
+    'Policy: ' + origin + '/security/',
+    'Preferred-Languages: en',
+    '',
+  ].join('\n'),
+)
+for (const mailbox of ['security', 'webmaster']) {
+  const href = 'mailto:' + mailbox + '@mega-dos.dev'
+  assert(values(page('/security/'), 'main a').includes(href), href)
+  assert(values(page('/'), 'footer a').includes(href), href)
+}
+assert(values(page('/'), 'footer a').includes('/security/'))
+
 const sitemap = xml('/sitemap.xml')
 const publicPaths = [...pages.keys()].filter((path) => path !== '/404.html')
 const locations = sitemap('urlset > url > loc')

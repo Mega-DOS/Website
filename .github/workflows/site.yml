@@ -30,7 +30,10 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             published=$(curl -fsSL --retry 2 https://mega-dos.dev/design/revision.txt || true)
             checked=$(curl -fsSL --retry 2 https://mega-dos.dev/docs/revision.txt || true)
-            if [[ "$revision" == "$published" && "$core" == "$checked" ]]; then
+            # Both timestamps use fixed-width UTC, so lexical order is chronological.
+            expires=$(curl -fsSL --retry 2 https://mega-dos.dev/.well-known/security.txt | sed -n 's/^Expires: //p' || true)
+            renew=$(date -u -d '+30 days' +%FT%TZ)
+            if [[ "$revision" == "$published" && "$core" == "$checked" && "$expires" > "$renew" ]]; then
               echo "Already published MD-Design $revision and checked MD-Core $core"
               exit 0
             fi
@@ -86,6 +89,8 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
+          # The site check allows only .well-known/security.txt under hidden paths.
+          include-hidden-files: true
 
   deploy:
     needs: check

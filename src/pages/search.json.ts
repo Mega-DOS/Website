@@ -1,9 +1,15 @@
-import { blog, manual, design, plain } from '../lib/content'
+import { blog, manual, design, plain, security, webmaster } from '../lib/content'
 export async function GET() {
   const { posts } = await blog()
   const docs = await manual()
   const imported = await design()
   return Response.json([
+    {
+      title: security.title,
+      url: security.url,
+      section: 'Project',
+      text: [security.description, security.email, webmaster, 'security.txt'].join(' '),
+    },
     ...posts.map(({ title, url, tags, topic, html }) => ({
       title,
       url,

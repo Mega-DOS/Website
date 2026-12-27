@@ -7,6 +7,14 @@ export const siteTagline = 'An open-source OS for 64-bit ARM and Intel UEFI syst
 export const siteDescription =
   'Mega-DOS is an open-source operating system for x86-64 and ARM64 UEFI machines. Boot the Q35 monitor in QEMU and follow the work toward self-hosting in 128 MiB.'
 export const siteAuthor = 'Mega-DOS contributors'
+export const webmaster = 'webmaster@mega-dos.dev'
+export const security = {
+  email: 'security@mega-dos.dev',
+  title: 'Report a vulnerability',
+  url: '/security/',
+  description:
+    'How to report a security concern privately by email or through GitHub, what to include and how Mega-DOS maintainers coordinate disclosure.',
+}
 export const homeArtwork = '/assets/workstation.webp'
 
 // Only index illustrations readers can see. Some artwork appears only on share cards.

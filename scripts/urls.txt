@@ -127,3 +127,8 @@
 /feeds/#tags
 /feeds/#topics
 /rss.xml
+/security/
+/security/#disclosure
+/security/#private-reports
+/security/#website
+/security/#what-to-include

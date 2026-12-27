@@ -31,6 +31,7 @@ try {
     '/blog/topics/stage-0/',
     '/blog/tags/',
     '/feeds/',
+    '/security/',
     '/docs/',
     '/docs/quick-start/',
     '/docs/display/',
@@ -117,6 +118,11 @@ try {
   await plain.waitForURL('**/blog/tags/self-hosting/')
   await plain.locator('.feed-links a').first().press('Enter')
   await plain.waitForURL('**/blog/tags/self-hosting/feed.xml')
+  await plain.goto('/')
+  await plain.locator('footer a[href="/security/"]').click()
+  await plain.waitForURL('**/security/')
+  assert.equal(await plain.locator('main a[href$="/security/advisories/new"]').count(), 4)
+  assert((await plain.locator('main').innerText()).includes('the support guide'))
   assert.deepEqual(errors, [])
   console.log('Browser layouts, archive navigation, feeds, hero and keyboard search passed.')
 } finally {

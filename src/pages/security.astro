@@ -1,0 +1,63 @@
+---
+import Site from '../layouts/Site.astro'
+import { security, webmaster } from '../lib/content'
+
+const repositories = [
+  ['MD-Core', 'MD-Core implementation'],
+  ['MD-Design', 'MD-Design specifications'],
+  ['mega-dos.github.io', 'Website and manual'],
+  ['.github', 'Organization profile and shared tooling'],
+]
+---
+
+<Site title={security.title} description={security.description}>
+  <article class="wrap reading prose">
+    <p class="eyebrow">Security</p>
+    <h1>{security.title}</h1>
+    <p>
+      Email <a href={'mailto:' + security.email}>{security.email}</a> or use one of the private
+      GitHub forms below. Please keep the details out of public issues, discussions, pull requests
+      and build logs.
+    </p>
+    <h2 id="private-reports">Report privately on GitHub</h2>
+    <ul>
+      {repositories.map(([repo, label]) => (
+        <li>
+          <a href={`https://github.com/Mega-DOS/${repo}/security/advisories/new`}>{label}</a>
+        </li>
+      ))}
+    </ul>
+    <p>
+      If several components are involved, send one report to the closest match and name the others.
+      If you can’t use a form, email us.
+    </p>
+    <h2 id="what-to-include">What to include</h2>
+    <ul>
+      <li>The affected component and commit, build or page URL.</li>
+      <li>What you observed, what protection you expected and who could be affected.</li>
+      <li>Steps to reproduce the problem if you know them, with only the relevant log excerpts.</li>
+    </ul>
+    <p>
+      Remove credentials, personal information and other private data before sending a report. If
+      you’re unsure what’s safe to share, start with a brief description.
+    </p>
+    <h2 id="disclosure">What happens next</h2>
+    <p>
+      Maintainers will review your report privately and work with you on any fix and disclosure.
+      Mega-DOS is experimental. We welcome reports about development builds. We have no designated
+      supported releases, response deadline or guaranteed fix schedule.
+    </p>
+    <h2 id="website">Other website problems</h2>
+    <p>
+      For broken links or trouble using this site, email{' '}
+      <a href={'mailto:' + webmaster}>{webmaster}</a>. For general questions and ordinary bugs, see
+      the <a href="https://github.com/Mega-DOS/.github/blob/main/SUPPORT.md">support guide</a>.
+    </p>
+    <p>
+      <a href="https://github.com/Mega-DOS/.github/blob/main/SECURITY.md">Organization policy</a>
+      {' · '}
+      <a href="/.well-known/security.txt">security.txt</a>
+    </p>
+    <p class="byline">Co-authored by Mega-DOS contributors and OpenAI Codex.</p>
+  </article>
+</Site>

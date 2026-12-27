@@ -46,7 +46,8 @@ existing heading IDs when revising a document. The deployed [design URL list](ht
 includes its headings and is generated on each build.
 
 At minute 23 of each hour, the workflow reads `main` in MD-Design and
-MD-Core. It skips the build if both revisions match the deployed site.
+MD-Core. It skips the build if both revisions match the deployed site
+and the published security contact has more than 30 days left.
 Pushes to the website’s `main` and manual runs of
 [Build and publish website](https://github.com/Mega-DOS/mega-dos.github.io/actions/workflows/site.yml)
 on that branch rebuild immediately. Each build uses the exact commits
@@ -150,6 +151,17 @@ adds `featured: true` and one of `icon: monitor`, `chip`, `disk` or `folder`.
 Reserve these for homepage links. Put PC setup commands in `sh` fences and
 accepted monitor examples in `text` fences and deliberate refusals in
 `monitor-refusal` fences. Try both in a disposable guest.
+
+## Security contacts
+
+Send suspected vulnerabilities privately using the [reporting policy](https://mega-dos.dev/security/).
+Use [webmaster@mega-dos.dev](mailto:webmaster@mega-dos.dev) for other website problems.
+Keep the page aligned with the [organization policy](https://github.com/Mega-DOS/.github/blob/main/SECURITY.md).
+
+Every build publishes [security.txt](https://mega-dos.dev/.well-known/security.txt)
+with a 180-day expiry and a matching copy at `/security.txt`. The scheduled
+check renews it even if the source revisions stay the same. The Pages upload
+includes hidden files so the build rejects any other hidden path under `dist/`.
 
 ## Link previews and search
 

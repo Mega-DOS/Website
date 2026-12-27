@@ -1,5 +1,6 @@
 ---
 import Icon from '../components/Icon.astro'
+import { security, webmaster } from '../lib/content'
 import Metadata, { type Props as Meta } from '../components/Metadata.astro'
 interface Props extends Meta {
   section?: '/' | 'Blog' | 'Documentation' | 'Design'
@@ -75,10 +76,16 @@ const { section, ...meta } = Astro.props
           <a href="https://github.com/Mega-DOS/MD-Core">Core</a>
           <a href="https://github.com/Mega-DOS/MD-Design">MD-Design</a>
           <a href="https://github.com/Mega-DOS/mega-dos.github.io">Website</a>
+          <a href={security.url}>Security</a>
           <a href="/feeds/">
             <Icon name="feed" /> Feeds
           </a>
         </nav>
+        <p class="contacts">
+          <a href={'mailto:' + webmaster}>{webmaster}</a>
+          <br />
+          <a href={'mailto:' + security.email}>{security.email}</a>
+        </p>
         <p>
           © 2026 Mega-DOS contributors ·{' '}
           <a href="https://github.com/Mega-DOS/mega-dos.github.io/blob/main/LICENSE">
