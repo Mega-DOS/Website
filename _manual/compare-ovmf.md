@@ -60,7 +60,7 @@ lines and the cursor under the last reply.
 ## If the guest resets
 
 Open `console.log` beside the report. Find the failed launch and
-look for `mode=serial` or `mode=vga`. A zero emulator exit can follow a
+look for `mode=serial`, `mode=vga` or `mode=headless`. A zero emulator exit can follow a
 guest reset. Look for the last line starting with `STOP`. For
 `Q35 PCIEXBAR`, `Q35 reservations`, `Q35 ACPI/MCFG` or `memory map`, see the
 [kernel startup diagnostics](https://github.com/Mega-DOS/MD-Core/blob/main/microkernel/docs/README.md#where-startup-can-stop).
