@@ -11,10 +11,10 @@ export function fingerprint(content, revision) {
   // The importer pins every source link and credit to the selected design commit.
   if (revision) {
     for (const kind of ['blob', 'tree', 'raw']) {
-      const prefix = 'https://github.com/Mega-DOS/MD-Design/' + kind + '/'
+      const prefix = 'https://github.com/Mega-DOS/Design/' + kind + '/'
       content = content.replaceAll(prefix + revision, prefix + 'HEAD')
     }
-    content = content.replaceAll('MD-Design at ' + revision.slice(0, 7), 'MD-Design at HEAD')
+    content = content.replaceAll('Design at ' + revision.slice(0, 7), 'Design at HEAD')
   }
   return createHash('sha256').update(content).digest('hex')
 }

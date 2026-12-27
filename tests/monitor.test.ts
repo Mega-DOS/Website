@@ -11,7 +11,7 @@ import { checkMonitorManual } from '../scripts/monitor-manual.mjs'
 const commands = '/docs/commands/'
 const host = '/docs/host-controls/'
 const tutorial = '/docs/quick-start/'
-const coreGuide = 'https://github.com/Mega-DOS/MD-Core/blob/main/docs/README.md#run-the-monitor'
+const coreGuide = 'https://github.com/Mega-DOS/Core/blob/main/docs/README.md#run-the-monitor'
 const section = (name: string, ...forms: string[]) =>
   `<h3 id="${name.replace(/^:/, '')}">${name}</h3><p>${forms.map((form) => `<code>${form}</code>`).join(' ')} <a href="/docs/stage-0/#machine-monitor">Monitor</a></p>`
 const article = (html: string) =>
@@ -20,7 +20,7 @@ const article = (html: string) =>
   )
 
 function fixture(t: TestContext, help = 'help  test fail  status\r\n*') {
-  const core = mkdtempSync(join(tmpdir(), 'md-web-monitor-'))
+  const core = mkdtempSync(join(tmpdir(), 'website-monitor-'))
   t.after(() => rmSync(core, { recursive: true, force: true }))
   const git = (...args: string[]) =>
     execFileSync('git', ['-C', core, ...args], { encoding: 'utf8' })
@@ -67,6 +67,15 @@ function fixture(t: TestContext, help = 'help  test fail  status\r\n*') {
   ])
   return { core, git, commit, revision, guest, subcommands, pages }
 }
+
+test('duplicate command entries cannot hide behind a matching signature', (t) => {
+  const { core, revision, pages, guest, subcommands } = fixture(t)
+  pages.set(commands, article(guest.join('') + guest[0] + subcommands))
+  assert.throws(
+    () => checkMonitorManual(pages, [tutorial], core, revision),
+    /Duplicate reference entry/,
+  )
+})
 
 test('the checker rejects a guest verb missing from the rendered reference', (t) => {
   const { core, revision, guest, subcommands, pages } = fixture(t)
@@ -157,12 +166,12 @@ test('a moved handler passes after rebuild and the old rendered Core revision fa
   pages.set(
     '/blog/history/',
     article(
-      `<a href="https://github.com/Mega-DOS/MD-Core/blob/${revision.trim()}/monitor.c">Historical handler</a>`,
+      `<a href="https://github.com/Mega-DOS/Core/blob/${revision.trim()}/monitor.c">Historical handler</a>`,
     ),
   )
   assert.throws(
     () => checkMonitorManual(pages, [tutorial], core, revision),
-    /selected MD-Core revision/,
+    /selected Core revision/,
   )
   assert.doesNotThrow(() => checkMonitorManual(pages, [tutorial], core, moved))
 })
@@ -170,10 +179,7 @@ test('a moved handler passes after rebuild and the old rendered Core revision fa
 test('a changed Core worktree cannot borrow the committed evidence', (t) => {
   const { core, revision, pages } = fixture(t)
   writeFileSync(join(core, 'monitor.c'), '/* Changed behavior */\n')
-  assert.throws(
-    () => checkMonitorManual(pages, [tutorial], core, revision),
-    /Clean MD-Core checkout/,
-  )
+  assert.throws(() => checkMonitorManual(pages, [tutorial], core, revision), /Clean Core checkout/)
 })
 
 test('inline host requests and the order of the lesson are checked', (t) => {
@@ -186,6 +192,6 @@ test('inline host requests and the order of the lesson are checked', (t) => {
 
 test('a broken introduction link cannot escape the Core check', (t) => {
   const { core, revision, pages } = fixture(t)
-  pages.set(tutorial, article('<a href="https://github.com/Mega-DOS/MD-Core#missing">Core</a>'))
+  pages.set(tutorial, article('<a href="https://github.com/Mega-DOS/Core#missing">Core</a>'))
   assert.throws(() => checkMonitorManual(pages, [tutorial], core, revision), /missing/)
 })

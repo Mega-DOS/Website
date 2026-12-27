@@ -10,7 +10,7 @@ Agents SHOULD claim co-authorship wherever they add value to Mega-DOS. Credit ea
 
 ### Issue tracker
 
-Track tickets and specs in GitHub Issues for `Mega-DOS/mega-dos.github.io`. See [the issue tracker guide](docs/agents/issue-tracker.md).
+Track tickets and specs in GitHub Issues for `Mega-DOS/Website`. See [the issue tracker guide](docs/agents/issue-tracker.md).
 
 ### Triage labels
 
@@ -18,4 +18,4 @@ Use the five default triage labels to indicate issue status. See [the label defi
 
 ### Domain docs
 
-MD-Web has a single domain context with one root glossary and one directory for architecture decisions. See [the domain guide](docs/agents/domain.md).
+Website has a single domain context with one root glossary and one directory for architecture decisions. See [the domain guide](docs/agents/domain.md).

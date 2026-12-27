@@ -31,9 +31,9 @@ test('IndexNow compares the whole public inventory, including removals and undat
 test('changing only the pinned design revision leaves the page fingerprint alone', () => {
   const doc = (rev: string, title = 'Memory') =>
     fingerprint(
-      '<a href="https://github.com/Mega-DOS/MD-Design/tree/' +
+      '<a href="https://github.com/Mega-DOS/Design/tree/' +
         rev +
-        '">MD-Design at ' +
+        '">Design at ' +
         rev.slice(0, 7) +
         '</a>' +
         title,

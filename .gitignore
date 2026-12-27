@@ -40,5 +40,5 @@ $RECYCLE.BIN/
 /node_modules/
 /.astro/
 /dist/
-/vendor/MD-Design/
-/vendor/MD-Core/
+/vendor/Design/
+/vendor/Core/

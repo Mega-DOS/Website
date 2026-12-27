@@ -15,7 +15,7 @@ Use one program’s output as the next program’s input. Start with
 
 ## Build and boot
 
-In MD-Core, build the two programs. Then start a fresh guest.
+In Core, build the two programs. Then start a fresh guest.
 
 ```sh
 make programs
@@ -68,4 +68,4 @@ buffers
 The destination should contain `00 0D 0A 1A FF`. The length buffer
 should hold one byte, `35` in hex, the ASCII digit **5**.
 The log should be complete and empty. For a deliberate short write,
-[continue this session in MD-Core](https://github.com/Mega-DOS/MD-Core/blob/main/docs/test/guest-programs.md#see-a-short-write).
+[continue this session in Core](https://github.com/Mega-DOS/Core/blob/main/docs/test/guest-programs.md#see-a-short-write).

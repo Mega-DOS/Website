@@ -101,7 +101,7 @@ test('moving the site keeps issued IDs while links and new IDs use the current d
   assert.equal(render(newFeed)('feed > id').text(), site.origin + newFeed)
 })
 test('design targets stay on-site or link to one exact revision', () => {
-  const base = 'https://github.com/Mega-DOS/MD-Design'
+  const base = 'https://github.com/Mega-DOS/Design'
   const routes = new Map([['docs/adr/0002-example.md', '/design/adr/0002/']])
   const target = (s: string, asset = false) =>
     resolveTarget(s, 'docs/specs/01-intro.md', routes, 'abc123', asset)

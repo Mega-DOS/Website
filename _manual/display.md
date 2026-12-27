@@ -14,7 +14,7 @@ guest. Pick one of the following sessions.
 
 ## Capture a prompt without opening a window
 
-From MD-Core, start the [framebuffer](/docs/stage-0/#where-the-devices-are)
+From Core, start the [framebuffer](/docs/stage-0/#where-the-devices-are)
 session.
 
 ```sh
@@ -34,7 +34,7 @@ Type [`:quit`](/docs/host-controls/#quit) in the terminal to close QEMU.
 ## Type on the guest keyboard
 
 On a graphical desktop, check the
-[window requirements](https://github.com/Mega-DOS/MD-Core/blob/main/docs/test/regression.md#how-to-try-the-keyboard).
+[window requirements](https://github.com/Mega-DOS/Core/blob/main/docs/test/regression.md#how-to-try-the-keyboard).
 This command opens a guest window.
 
 ```sh

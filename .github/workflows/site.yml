@@ -21,10 +21,10 @@ jobs:
       core: ${{ steps.source.outputs.core }}
     steps:
       - id: source
-        name: Select one revision each of MD-Design and MD-Core
+        name: Select one revision each of Design and Core
         run: |
-          revision=$(git ls-remote --exit-code https://github.com/Mega-DOS/MD-Design.git refs/heads/main | cut -f1)
-          core=$(git ls-remote --exit-code https://github.com/Mega-DOS/MD-Core.git refs/heads/main | cut -f1)
+          revision=$(git ls-remote --exit-code https://github.com/Mega-DOS/Design.git refs/heads/main | cut -f1)
+          core=$(git ls-remote --exit-code https://github.com/Mega-DOS/Core.git refs/heads/main | cut -f1)
           test -n "$revision"
           test -n "$core"
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
@@ -34,7 +34,7 @@ jobs:
             expires=$(curl -fsSL --retry 2 https://mega-dos.dev/.well-known/security.txt | sed -n 's/^Expires: //p' || true)
             renew=$(date -u -d '+30 days' +%FT%TZ)
             if [[ "$revision" == "$published" && "$core" == "$checked" && "$expires" > "$renew" ]]; then
-              echo "Already published MD-Design $revision and checked MD-Core $core"
+              echo "Already published Design $revision and checked Core $core"
               exit 0
             fi
           fi
@@ -48,8 +48,8 @@ jobs:
     outputs:
       batch: ${{ steps.indexnow.outputs.batch }}
     env:
-      MD_CORE: vendor/MD-Core
-      MD_DESIGN: vendor/MD-Design
+      MD_CORE: vendor/Core
+      MD_DESIGN: vendor/Design
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v7
@@ -57,16 +57,16 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v7
         with:
-          repository: Mega-DOS/MD-Design
+          repository: Mega-DOS/Design
           ref: ${{ needs.source.outputs.revision }}
           fetch-depth: 0
-          path: vendor/MD-Design
+          path: vendor/Design
           persist-credentials: false
       - uses: actions/checkout@v7
         with:
-          repository: Mega-DOS/MD-Core
+          repository: Mega-DOS/Core
           ref: ${{ needs.source.outputs.core }}
-          path: vendor/MD-Core
+          path: vendor/Core
           persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
@@ -76,11 +76,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm exec playwright-core install chromium --only-shell
+      - name: Preserve links from the last published Design revision
+        if: github.repository == 'Mega-DOS/Website'
+        run: |
+          curl -fsSL --retry 2 https://mega-dos.dev/design/urls.txt -o "$RUNNER_TEMP/design-urls.txt"
+          echo "PUBLISHED_DESIGN_URLS=$RUNNER_TEMP/design-urls.txt" >> "$GITHUB_ENV"
       - run: pnpm test
       - run: git diff --exit-code -- scripts/urls.txt
       - name: Prepare IndexNow proof and compare the previous public pages
         id: indexnow
-        if: github.repository == 'Mega-DOS/mega-dos.github.io' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.repository == 'Mega-DOS/Website' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         continue-on-error: true
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
@@ -109,7 +114,7 @@ jobs:
 
   indexnow:
     needs: [check, deploy]
-    if: github.repository == 'Mega-DOS/mega-dos.github.io' && needs.deploy.result == 'success'
+    if: github.repository == 'Mega-DOS/Website' && needs.deploy.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

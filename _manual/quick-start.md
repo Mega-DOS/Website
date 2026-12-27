@@ -6,7 +6,7 @@ group: Quick start
 order: 10
 icon: monitor
 featured: true
-date: 2026-12-26
+date: 2026-12-27
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 ---
 
@@ -21,17 +21,17 @@ use the corresponding quick start.
 On a POSIX host with Git, fetch the implementation.
 
 ```sh
-git clone https://github.com/Mega-DOS/MD-Core.git
-cd MD-Core
+git clone https://github.com/Mega-DOS/Core.git
+cd Core
 ```
 
-For Q35, follow [MD-Core’s host setup](https://github.com/Mega-DOS/MD-Core/blob/main/docs/README.md#run-the-monitor)
+For Q35, follow [Core’s host setup](https://github.com/Mega-DOS/Core/blob/main/docs/README.md#run-the-monitor)
 for the compiler, linker and emulator. Put the reference OVMF code and
 variables in `.build/firmware/` or supply a matched pair as shown below.
 
 ## Start the guest
 
-With the reference pair in place, run this command from MD-Core.
+With the reference pair in place, run this command from Core.
 
 ```sh
 make run
@@ -98,3 +98,5 @@ drop NOTE
 ```
 
 Type [`:quit`](/docs/host-controls/#quit) to close QEMU. The next boot starts fresh.
+Try [measuring recovered RAM](/docs/reclaimed-ram/) or
+[passing bytes between programs](/docs/copy-and-count/) next.

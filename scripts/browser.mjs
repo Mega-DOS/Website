@@ -39,6 +39,7 @@ try {
     '/docs/stage-0/',
     '/docs/inspect-the-boot-image/',
     '/docs/compare-ovmf/',
+    '/docs/reclaimed-ram/',
     '/docs/copy-and-count/',
     '/docs/commands/',
     '/docs/host-controls/',

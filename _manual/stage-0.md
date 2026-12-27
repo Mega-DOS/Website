@@ -4,7 +4,7 @@ seo_description: Follow Mega-DOS from UEFI exit to the first monitor prompt. Lea
 description: Follow firmware exit, device discovery and a program’s first bytes.
 group: Learn
 order: 20
-date: 2026-12-26
+date: 2026-12-27
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 icon: chip
 featured: true
@@ -60,16 +60,34 @@ a write outside the page fails. Then it revokes permission and checks
 that a second write to the original page also fails.
 
 That’s why you can see permission faults during a successful boot.
-The [startup experiment](https://github.com/Mega-DOS/MD-Core/blob/main/hal/docs/dma.md)
+The [startup experiment](https://github.com/Mega-DOS/Core/blob/main/hal/docs/dma.md)
 leaves the controller offline. The driver gets temporary access for a
 [block read](/docs/commands/#read).
+
+## Physical frames
+
+Why does the guest have more RAM to spend than firmware marked as available?
+The [handoff](#firmware-handoff) records which pages belonged to firmware
+at exit. The **boot ledger** keeps that answer for the rest of the boot.
+
+On Q35 the kernel divides RAM into 4 KiB **frames**. Its **live pool**
+starts with usable conventional frames. Once the kernel controls its
+stack, address translations and exceptions, and [DMA is contained](#who-can-write-to-ram),
+it admits eligible boot services frames once. The live image, low memory
+and reserved pages stay out. ArmVirt stops before this step.
+
+Suppose the pool starts with 19,675 frames and gains 10,689. The kernel
+now has 30,364 frames to divide between free and owned. Giving one to
+a program reduces the free count by one. The boot ledger stays the same.
+[Check the counts on your guest](/docs/reclaimed-ram/).
 
 ## Machine monitor
 
 The **machine monitor** is the microkernel’s privileged developer
 interface. A star (`*`) means it’s ready for a command. Ask for
 [`status`](/docs/commands/#status) to see the evidence saved during
-startup. [`map`](/docs/commands/#map) shows the original firmware records.
+startup. Compare the [live pool](#physical-frames) with the original
+firmware records from [`map`](/docs/commands/#map).
 
 The [serial terminal](/docs/quick-start/) and [guest keyboard](/docs/display/)
 edit separate lines. Both see ordinary replies. Start a word on the
@@ -89,7 +107,8 @@ can leave a readable prefix marked incomplete.
 
 [Inspect two uploads](/docs/inspect-the-boot-image/) to see how a byte
 can be readable even when the file is incomplete. A reset discards every
-buffer.
+buffer. Its storage comes from a fixed 2 MiB reserve inside the guest
+image. Releasing firmware pages leaves this limit unchanged.
 
 ## Physical scratch
 
@@ -106,6 +125,10 @@ with [`poke`](/docs/commands/#poke) leaves the original buffer intact.
 How can a program copy a file without access to the whole machine?
 [`run`](/docs/commands/#run) starts a supervised process. A **grant**
 gives it permission to use one buffer in one role for that run.
+
+An uploaded program also needs a private stack. The kernel clears a
+[frame](#physical-frames) before mapping it for the program. A suspended
+program keeps the frame until it finishes, faults or is aborted.
 
 Input supplies bytes. Output receives the result. The diagnostic stream
 receives messages. Each destination has its own completion state, so a
@@ -130,8 +153,11 @@ recovery.** Only try this in the disposable guest.
 
 ## Self-hosting
 
-Today the host still builds the system. The
-[Stage 0 goal](https://github.com/Mega-DOS/MD-Design/blob/main/docs/first-run-review.md#what-stage-0-needs)
+Today the host still builds the system. The guest can already
+[run two small programs in sequence](/docs/copy-and-count/).
+The [compiler experiment](https://github.com/Mega-DOS/Core/issues/65)
+aims to translate one C source buffer into assembly text in another.
+The [Stage 0 goal](https://github.com/Mega-DOS/Design/blob/main/docs/first-run-review.md#what-stage-0-needs)
 is to replace the tools on Mega-DOS and use them to build the first DOS
 workstation. Stage 1 asks that workstation to rebuild and boot the full
 base system twice, offline.

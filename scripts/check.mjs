@@ -6,6 +6,7 @@ import { load } from 'cheerio'
 import { SaxesParser } from 'saxes'
 import { renderCards } from './cards.mjs'
 import { checkMonitorManual } from './monitor-manual.mjs'
+import { checkDesignExample } from './design-examples.mjs'
 import { fingerprint } from './indexnow.mjs'
 import { feedId } from '../src/lib/feeds.ts'
 
@@ -36,6 +37,11 @@ const feeds = new Map()
 
 function checkLink(from, raw) {
   const url = new URL(raw, origin + from)
+  if (
+    url.hostname === 'github.com' &&
+    /^\/Mega-DOS\/(?:MD-(?:Core|Design)|mega-dos\.github\.io)(?:[/?#]|$|\.git$)/i.test(url.pathname)
+  )
+    assert.fail(from + ' links to a retired repository name ' + raw)
   if (url.origin !== origin) return
   const path = decodeURIComponent(url.pathname)
   if (!pages.has(path)) {
@@ -135,6 +141,14 @@ function checkMeta(path, $) {
 
 for (const [path, $] of pages) {
   assert.equal($('main h1').length, 1, path)
+  if (path.startsWith('/design/')) {
+    for (const code of $('main pre code')) {
+      const lang = $(code)
+        .attr('class')
+        ?.match(/\blanguage-([\w-]+)/)?.[1]
+      checkDesignExample(lang, $(code).text(), path)
+    }
+  }
   assert.equal($('link[rel=canonical]').attr('href'), origin + path, path)
   if (path === '/404.html') assert($('meta[name=robots][content=noindex]').length)
   else checkMeta(path, $)
@@ -354,11 +368,22 @@ const manifest = 'scripts/urls.txt'
 const historical = readFileSync(manifest, 'utf8').trim().split('\n')
 for (const url of historical) checkLink('/', url)
 const lines = (items) => sorted(items).join('\n') + '\n'
-assert.equal(
-  read('/design/urls.txt'),
-  lines([...inventory].filter((p) => p.startsWith('/design/'))),
-  'Design inventory',
-)
+const design = [...inventory].filter((p) => p.startsWith('/design/'))
+assert.equal(read('/design/urls.txt'), lines(design), 'Design inventory')
+// The hourly import can publish new anchors between Website commits.
+// Carry those URLs forward too, even when an old anchor is now an alias.
+const designManifest = 'scripts/design-urls.txt'
+const previous = new Set(design)
+for (const source of [designManifest, process.env.PUBLISHED_DESIGN_URLS].filter(Boolean)) {
+  for (const url of readFileSync(source, 'utf8').trim().split('\n')) {
+    assert(url.startsWith('/design/'), 'Unexpected Design URL ' + url)
+    checkLink('/', url)
+    previous.add(url)
+  }
+}
+const retained = lines(previous)
+if (retained !== readFileSync(designManifest, 'utf8')) writeFileSync(designManifest, retained)
+if (retained !== read('/design/urls.txt')) writeFileSync('dist/design/urls.txt', retained)
 const local = [...inventory].filter((p) => !/^\/design\/(specs|adr)\//.test(p))
 const updated = lines(new Set([...historical, ...local]))
 if (updated !== readFileSync(manifest, 'utf8')) writeFileSync(manifest, updated)

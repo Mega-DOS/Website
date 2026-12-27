@@ -5,17 +5,18 @@
 Write in Markdown. The [Pages workflow](.github/workflows/site.yml) builds
 the site with Astro, checks links and metadata, renders social previews
 and deploys a successful build of `main`. Pull requests run the same checks
-without publishing. Keep specifications in [MD-Design](https://github.com/Mega-DOS/MD-Design)
-and implementation details in [MD-Core](https://github.com/Mega-DOS/MD-Core).
+without publishing. Keep specifications in [Design](https://github.com/Mega-DOS/Design)
+and implementation details in [Core](https://github.com/Mega-DOS/Core).
 
 *Website, blog, manual and publishing guide co-authored by Mega-DOS contributors and OpenAI Codex.*
 
 ## Preview a change
 
 Use Node 24 or newer, the pnpm version in [package.json](package.json)
-and a full Git checkout of MD-Design
-alongside this repository or at `~/Developer/MD-Design`. For another location,
-set `MD_DESIGN` to the checkout path. The output is static HTML, CSS,
+and a full Git checkout of Design
+alongside this repository or at `~/Developer/Design`. For another location,
+set `MD_DESIGN` to the checkout path. Set `MD_CORE` to a clean [Core](https://github.com/Mega-DOS/Core)
+checkout to check the manual against the guest. The output is static HTML, CSS,
 images, local fonts and a small search script.
 
 ```sh
@@ -30,26 +31,26 @@ This is a public repository. Keep private drafts outside Git.
 
 ## Publish a spec or architecture decision
 
-Edit only the numbered Markdown files in [docs/specs](https://github.com/Mega-DOS/MD-Design/tree/main/docs/specs)
-or [docs/adr](https://github.com/Mega-DOS/MD-Design/tree/main/docs/adr) in MD-Design.
+Edit only the numbered Markdown files in [docs/specs](https://github.com/Mega-DOS/Design/tree/main/docs/specs)
+or [docs/adr](https://github.com/Mega-DOS/Design/tree/main/docs/adr) in Design.
 Keep the number at the beginning of the filename and the title in the first
 level-one heading. Use regular relative Markdown links. No front matter is
 needed. A spec such as `02-reference-machine.md` lives at `/design/specs/02/`.
 An ADR such as `0006-first-reference-machine.md` lives at `/design/adr/0006/`.
 
 The [Astro content loader](src/lib/design-loader.ts) reads the checkout’s committed HEAD.
-Restart the preview after committing in MD-Design. The importer uses
-questions from the spec table in MD-Design’s README when available.
+Restart the preview after committing in Design. The importer uses
+questions from the spec table in Design’s README when available.
 It resolves links among design pages locally. Links to the glossary,
 research and other files open on GitHub at the same revision. Preserve
 existing heading IDs when revising a document. The deployed [design URL list](https://mega-dos.dev/design/urls.txt)
 includes its headings and is generated on each build.
 
-At minute 23 of each hour, the workflow reads `main` in MD-Design and
-MD-Core. It skips the build if both revisions match the deployed site
+At minute 23 of each hour, the workflow reads `main` in Design and
+Core. It skips the build if both revisions match the deployed site
 and the published security contact has more than 30 days left.
 Pushes to the website’s `main` and manual runs of
-[Build and publish website](https://github.com/Mega-DOS/mega-dos.github.io/actions/workflows/site.yml)
+[Build and publish website](https://github.com/Mega-DOS/Website/actions/workflows/site.yml)
 on that branch rebuild immediately. Each build uses the exact commits
 selected at the start. Check [the published design](https://mega-dos.dev/design/revision.txt)
 and [the implementation checked against the manual](https://mega-dos.dev/docs/revision.txt).
@@ -233,17 +234,25 @@ pnpm test
 ```
 
 The type check includes the Markdown schemas in [content.config.ts](src/content.config.ts).
+For production builds install Clang with C23, Objective-C and AArch64 assembly
+support. The [Design example checks](scripts/design-examples.mjs) read the
+rendered code, check C and Objective-C syntax and assemble the Arm example.
+The proposed `.md.calls` directive is checked against the example’s branch
+target separately. Shell blocks get a syntax check. Mark transcripts and
+pseudocode as `text` in Design.
 The test run exercises archive and feed handling, builds `dist/`, checks
 links, fragments, canonical addresses, the search index, sitemap and feeds,
 then opens the built site in headless Chromium.
 Commit the updated [URL list](scripts/urls.txt) with new website pages
-and headings. Imported documents have their own generated list.
+and headings. Keep the [Design inventory](scripts/design-urls.txt) from
+the same build. CI also checks the last published [Design URLs](https://mega-dos.dev/design/urls.txt)
+so an hourly import cannot drop a heading added between Website commits.
 Keep old heading IDs reachable with an HTML alias such as `<a id="old-id"></a>`.
 Leave a forwarding page at any retired address. CI compares the command and host
 references with the help reply, controls and requests recorded in
-`docs/test/monitor.json` at the selected MD-Core commit. It also
-checks links into MD-Core, shell syntax, Make targets and monitor examples. To include the
-source checks locally, run `MD_CORE=/path/to/MD-Core pnpm test`. Otherwise
+`docs/test/monitor.json` at the selected Core commit. It also
+checks links into Core, shell syntax, Make targets and monitor examples. To include the
+source checks locally, run `MD_CORE=/path/to/Core pnpm test`. Otherwise
 the local manual revision reads `unchecked`. Replay changed examples in
 a disposable guest before publishing. The site build never runs the examples.
 
@@ -259,11 +268,11 @@ Copyright © 2026 Mega-DOS contributors. Third-party materials retain their
 own licenses and attribution notices.
 
 - Design specifications and architecture decision records by Mega-DOS
-  contributors and OpenAI Codex come from [MD-Design](https://github.com/Mega-DOS/MD-Design)
+  contributors and OpenAI Codex come from [Design](https://github.com/Mega-DOS/Design)
   under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site
   adapts their layout, internal links and summaries.
 - The [logo](public/assets/mega-dos-logo.svg) and [disk mark](public/assets/mega-dos-mark.svg)
-  come unchanged from [MD-Design](https://github.com/Mega-DOS/MD-Design).
+  come unchanged from [Design](https://github.com/Mega-DOS/Design).
   Offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
   to the extent rights exist. Credit Mega-DOS contributors and indicate
   changes when sharing adaptations.
@@ -272,12 +281,12 @@ own licenses and attribution notices.
   for “But why tho” was generated with OpenAI image generation and encoded as WebP.
   The [workstation illustration](public/assets/workstation.webp) was generated with
   OpenAI image generation and encoded as WebP. The [monitor screenshot](public/assets/blog/dos-mode/exam.png)
-  is guest output from [MD-Core](https://github.com/Mega-DOS/MD-Core/tree/4ae102f3ac9f2381da4f5d666606a1975fb0475f)
-  by Mega-DOS contributors, under the [MIT License](https://github.com/Mega-DOS/MD-Core/blob/main/LICENSE).
+  is guest output from [Core](https://github.com/Mega-DOS/Core/tree/4ae102f3ac9f2381da4f5d666606a1975fb0475f)
+  by Mega-DOS contributors, under the [MIT License](https://github.com/Mega-DOS/Core/blob/main/LICENSE).
 - The [reference](public/assets/manual/ovmf/reference.png) and
   [UTM](public/assets/manual/ovmf/utm.png) screens are QMP captures from
-  [MD-Core on Q35](https://github.com/Mega-DOS/MD-Core/tree/f9b1cba5dadfb940a2746b9db963f6b3e91937ac)
-  by Mega-DOS contributors and OpenAI Codex, under the [MIT License](https://github.com/Mega-DOS/MD-Core/blob/main/LICENSE).
+  [Core on Q35](https://github.com/Mega-DOS/Core/tree/f9b1cba5dadfb940a2746b9db963f6b3e91937ac)
+  by Mega-DOS contributors and OpenAI Codex, under the [MIT License](https://github.com/Mega-DOS/Core/blob/main/LICENSE).
 - Self-hosted Latin WOFF2 files from Fontsource 6.0.0 include
   [Space Grotesk](public/assets/fonts/space-grotesk-license.txt) and
   [IBM Plex Mono](public/assets/fonts/ibm-plex-mono-license.txt), both under SIL OFL 1.1.

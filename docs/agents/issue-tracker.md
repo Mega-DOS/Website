@@ -1,6 +1,6 @@
 # GitHub Issues
 
-Use GitHub Issues in `Mega-DOS/mega-dos.github.io` for tickets and specs. Run `gh` from this checkout. Before the first issue creation in a session, verify the target with `gh repo view --json nameWithOwner`. If it differs, confirm the destination with the user before publishing.
+Use GitHub Issues in `Mega-DOS/Website` for tickets and specs. Run `gh` from this checkout. Before the first issue creation in a session, verify the target with `gh repo view --json nameWithOwner`. If it differs, confirm the destination with the user before publishing.
 
 **PRs as a request surface: no.**
 
@@ -14,7 +14,7 @@ Triage issues only. If a bare number could refer to a pull request, check with `
 - Comment with `gh issue comment <n> --body-file -`. Post the explanation before closing with `gh issue close <n>`.
 - Link children with `gh issue create --parent <parent>` or `gh issue edit <parent> --add-sub-issue <child>`.
 - Record native dependencies with `gh issue create --blocked-by <n>,<n>` or `gh issue edit <child> --add-blocked-by <blocker>`.
-- Check open blockers with `gh api repos/Mega-DOS/mega-dos.github.io/issues/<n> --jq .issue_dependencies_summary.blocked_by`. Work is unblocked when every blocker has closed.
+- Check open blockers with `gh api repos/Mega-DOS/Website/issues/<n> --jq .issue_dependencies_summary.blocked_by`. Work is unblocked when every blocker has closed.
 
 If native links are unavailable, put `Part of #<parent>` and `Blocked by: #<n>, #<n>` at the top of the child as applicable. Track children in a task list on the parent.
 

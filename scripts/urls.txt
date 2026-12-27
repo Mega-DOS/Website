@@ -107,6 +107,10 @@
 /docs/quick-start/#prepare-the-host
 /docs/quick-start/#read-five-bytes-back
 /docs/quick-start/#start-the-guest
+/docs/reclaimed-ram/
+/docs/reclaimed-ram/#count-the-free-frames
+/docs/reclaimed-ram/#return-the-frames
+/docs/reclaimed-ram/#spend-the-two-pools
 /docs/revision.txt
 /docs/stage-0/
 /docs/stage-0/#break-and-suspension
@@ -114,6 +118,7 @@
 /docs/stage-0/#giving-up-the-machine
 /docs/stage-0/#machine-monitor
 /docs/stage-0/#monitor-buffer
+/docs/stage-0/#physical-frames
 /docs/stage-0/#physical-scratch
 /docs/stage-0/#programs-and-streams
 /docs/stage-0/#reference-machine

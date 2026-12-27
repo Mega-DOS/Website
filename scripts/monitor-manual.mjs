@@ -1,4 +1,4 @@
-// Validate the rendered manual against MD-Core's monitor regression evidence.
+// Validate the rendered manual against Core's monitor regression evidence.
 // Mega-DOS contributors and OpenAI Codex.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -29,11 +29,11 @@ function coreSnapshot(core, revision) {
     'MD_CORE must point to the checkout root',
   )
   const head = git('rev-parse', 'HEAD')
-  assert.equal(revision, head, 'Rebuild with the selected MD-Core revision')
+  assert.equal(revision, head, 'Rebuild with the selected Core revision')
   assert.equal(
     git('status', '--porcelain', '--untracked-files=no'),
     '',
-    'Clean MD-Core checkout required',
+    'Clean Core checkout required',
   )
   const files = new Map()
   return (file) => {
@@ -82,6 +82,7 @@ function renderedForms(pages, path) {
   for (const heading of $('.prose h3')) {
     const verb = $(heading).text()
     const intro = $(heading).next()
+    assert(!commands.has(verb), `Duplicate reference entry for ${verb}`)
     assert.equal($(heading).attr('id'), anchorFor(verb), `Anchor for ${verb}`)
     assert(intro.find('a[href^="/docs/stage-0/#"]').length, `No concept for ${verb}`)
     const codes = intro
@@ -192,10 +193,10 @@ function checkCoreLinks(pages, source) {
       const href = $(a).attr('href')
       // Links pinned to a historical commit have their own source tree.
       const match =
-        /^https:\/\/github\.com\/Mega-DOS\/MD-Core\/blob\/main\/([^?#]+)(?:\?[^#]*)?(?:#(.+))?$/.exec(
+        /^https:\/\/github\.com\/Mega-DOS\/Core\/blob\/main\/([^?#]+)(?:\?[^#]*)?(?:#(.+))?$/.exec(
           href,
         )
-      const root = /^https:\/\/github\.com\/Mega-DOS\/MD-Core\/?#(.+)$/.exec(href)
+      const root = /^https:\/\/github\.com\/Mega-DOS\/Core\/?#(.+)$/.exec(href)
       if (!match && !root) continue
       const [, target, hash] = match ?? [href, 'docs/README.md', root[1]]
       const file = decodeURIComponent(target)

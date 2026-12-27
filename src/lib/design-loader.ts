@@ -6,10 +6,10 @@ import { resolve } from 'node:path'
 import { load } from 'cheerio'
 import type { Loader } from 'astro/loaders'
 
-const repo = 'https://github.com/Mega-DOS/MD-Design'
+const repo = 'https://github.com/Mega-DOS/Design'
 const root = resolve(
   process.env.MD_DESIGN ||
-    (existsSync('../MD-Design') ? '../MD-Design' : homedir() + '/Developer/MD-Design'),
+    (existsSync('../Design') ? '../Design' : homedir() + '/Developer/Design'),
 )
 function git(...args: string[]) {
   return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trimEnd()
@@ -36,7 +36,7 @@ export function resolveTarget(
 }
 
 export const designLoader: Loader = {
-  name: 'md-design',
+  name: 'design-documents',
   async load({ store, renderMarkdown, parseData, logger }) {
     const revision = git('rev-parse', 'HEAD')
     const show = (path: string) => git('show', revision + ':' + path)
@@ -52,7 +52,7 @@ export const designLoader: Loader = {
       const paths = git('ls-tree', '-r', '--name-only', revision, 'docs/' + folder)
         .split('\n')
         .filter((path) => path.endsWith('.md') && !path.endsWith('/README.md'))
-      if (!paths.length) throw Error('No ' + folder + ' in MD-Design')
+      if (!paths.length) throw Error('No ' + folder + ' in Design')
       for (const path of paths) {
         const number = path.match(/\/(\d+)-[^/]+\.md$/)?.[1]
         if (!number) throw Error('Expected numbered design document: ' + path)

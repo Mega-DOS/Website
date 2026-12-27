@@ -1,4 +1,4 @@
-// Command coverage uses the same local MD-Core checkout as scripts/check.mjs.
+// Command coverage uses the same local Core checkout as scripts/check.mjs.
 // Mega-DOS contributors and OpenAI Codex.
 import { execFileSync } from 'node:child_process'
 

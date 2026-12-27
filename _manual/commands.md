@@ -32,11 +32,15 @@ Jump to [machine state](#machine-state), [memory](#memory),
 counts, interrupts, boot source, scratch range and free buffer space.
 It also shows the [PCIe window and optional graphics mode](/docs/stage-0/#where-the-devices-are),
 controller state and [DMA evidence](/docs/stage-0/#who-can-write-to-ram).
-Addresses and the ECAM byte count are hexadecimal.
+Addresses and the ECAM byte count are hexadecimal. The **Frames** line
+reports the [live pool](/docs/stage-0/#physical-frames). Counts are decimal.
+**Stack** is the hexadecimal physical address of a suspended program’s stack, or zero.
 
 ### map
 
-`map` prints the [guest](/docs/stage-0/#reference-machine) disk identifier, boot paths and final firmware memory map.
+`map` prints the [guest](/docs/stage-0/#reference-machine) disk identifier,
+boot paths and final firmware memory map. It preserves the
+[boot ledger](/docs/stage-0/#physical-frames) even after frames change hands.
 
 ### regs
 
@@ -117,7 +121,7 @@ It refuses incomplete data.
 ### run
 
 `run name [input [output [log]]]` starts a [supervised program](/docs/stage-0/#programs-and-streams).
-The first buffer must hold a complete [accepted image](https://github.com/Mega-DOS/MD-Core/blob/main/monitor/docs/program.md#accepted-image).
+The first buffer must hold a complete [accepted image](https://github.com/Mega-DOS/Core/blob/main/monitor/docs/program.md#accepted-image).
 Use a complete input and separate empty destinations. Each name must
 be distinct. Omit trailing streams or use `-` to skip a position.
 Absent streams stay disconnected.
@@ -145,9 +149,11 @@ even with an invalid address. There is no guaranteed return or BREAK recovery.
 
 The address form runs code at a hexadecimal scratch address with kernel
 privileges. For a worked example, see
-[Billy Gets the Computer](https://github.com/Mega-DOS/MD-Core/blob/main/monitor/docs/billy.md).
+[Billy Gets the Computer](https://github.com/Mega-DOS/Core/blob/main/monitor/docs/billy.md).
+If the guest reports `STOP  GO pending interrupt`, it stopped before
+the jump. Keep the serial log for [Core #64](https://github.com/Mega-DOS/Core/issues/64).
 
-The takeover form tests a [VT-d root change after a disk read](https://github.com/Mega-DOS/MD-Core/blob/main/hal/docs/dma.md#change-roots-after-a-read).
+The takeover form tests a [VT-d root change after a disk read](https://github.com/Mega-DOS/Core/blob/main/hal/docs/dma.md#change-roots-after-a-read).
 On success the guest prints `TAKEOVER OK` and halts. The experiment stays
 inside the running image.
 
@@ -175,6 +181,5 @@ changed disk identity produces a refusal.
 | `nvme` | Report controller identity and namespace geometry. |
 | `driverfault` | Stop a deliberately faulting driver and revoke its device binding. |
 
-Each [physical frame](https://github.com/Mega-DOS/MD-Core/blob/main/microkernel/docs/frames.md)
-holds 4 KiB. Use [`status`](#status) to compare the free and owned counts
-before and after a memory test.
+Use [`status`](#status) to compare [physical frame](/docs/stage-0/#physical-frames)
+counts before and after a test. See [Measure RAM recovered from firmware](/docs/reclaimed-ram/).

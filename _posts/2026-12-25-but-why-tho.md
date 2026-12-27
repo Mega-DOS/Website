@@ -43,7 +43,7 @@ I still don't. I *do* now have a robot pal named Codex, however, and it is *rema
 
 I think the cost of software has changed radically, almost overnight, and I don't think people quite understand that yet. Consider, for example, the cost of satisfying a little idle curiosity. Remember that program of mine that went into an infinite loop? Suppose I've got a bright idea for how to get control of the machine back. How much of an operating system do I have to write just to find out whether my idea works?
 
-Well, [we wrote that much](https://github.com/Mega-DOS/MD-Core/blob/main/monitor/docs/operator.md#run-an-uploaded-program). We even wrote the infinite loop. Deliberately, this time. I can boot Mega-DOS in QEMU, run that program, interrupt it, examine the registers, let it go merrily on its way and interrupt it again. I can even tell you how many times it's been around the loop.
+Well, [we wrote that much](https://github.com/Mega-DOS/Core/blob/main/monitor/docs/operator.md#run-an-uploaded-program). We even wrote the infinite loop. Deliberately, this time. I can boot Mega-DOS in QEMU, run that program, interrupt it, examine the registers, let it go merrily on its way and interrupt it again. I can even tell you how many times it's been around the loop.
 
 What that means for me is that I can sit down and design my own operating system and stand a real shot at actually *implementing* the damned thing.
 
@@ -141,12 +141,12 @@ Right now we've got a [working machine monitor](/blog/dos-mode/) on a disposable
 
 If this sounds like your idea of a good time, I'd love some help. In fact, if you've never so much as booted Mega-DOS, you're particularly well qualified for a job I can't do anymore. You can [read the instructions](/docs/quick-start/) for the first time.
 
-Give it a go in QEMU. See if you can get the machine to say `HELLO`. If you get stuck, please, *please* [tell us where](https://github.com/Mega-DOS/mega-dos.github.io/issues), even if you eventually figure it out. “Between these two sentences I spent three hours figuring out where to put the firmware” is an extraordinarily useful bug report.
+Give it a go in QEMU. See if you can get the machine to say `HELLO`. If you get stuck, please, *please* [tell us where](https://github.com/Mega-DOS/Website/issues), even if you eventually figure it out. “Between these two sentences I spent three hours figuring out where to put the firmware” is an extraordinarily useful bug report.
 
-If you write C, we'd like a [build check for x86-64 and AArch64](https://github.com/Mega-DOS/MD-Core/issues/25). I'd like to find out the minute somebody slips an x86 assumption into a perfectly innocent little routine for drawing letters on the screen. You can help with that one without owning an Arm machine.
+If you write C, we'd like a [build check for x86-64 and AArch64](https://github.com/Mega-DOS/Core/issues/25). I'd like to find out the minute somebody slips an x86 assumption into a perfectly innocent little routine for drawing letters on the screen. You can help with that one without owning an Arm machine.
 
-If you'd sooner pick apart the design, here's a lovely little problem. Suppose we do that second build and the new system is byte-for-byte identical to the old one. [How do we prove we actually booted the new one?](https://github.com/Mega-DOS/MD-Design/issues/26) If either of those problems tickles your fancy, leave a comment on the issue with what you'd like to try.
+If you'd sooner pick apart the design, here's a lovely little problem. Suppose we do that second build and the new system is byte-for-byte identical to the old one. [How do we prove we actually booted the new one?](https://github.com/Mega-DOS/Design/issues/26) If either of those problems tickles your fancy, leave a comment on the issue with what you'd like to try.
 
-And there's something I'd like to ask everybody. What could you do with your first personal computer that you'd have a hell of a time figuring out how to do on the one you own today? [Tell us over in MD-Design](https://github.com/Mega-DOS/MD-Design/issues). When we get around to designing the desktop and the software that goes with it, we'll be listening.
+And there's something I'd like to ask everybody. What could you do with your first personal computer that you'd have a hell of a time figuring out how to do on the one you own today? [Tell us over in Design](https://github.com/Mega-DOS/Design/issues). When we get around to designing the desktop and the software that goes with it, we'll be listening.
 
 First major test case: get Doom running.

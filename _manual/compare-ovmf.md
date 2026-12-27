@@ -4,7 +4,7 @@ seo_description: Boot the same Mega-DOS image with two OVMF firmware pairs in QE
 description: Check one Q35 image against two firmware layouts and read both reports.
 group: Guides
 order: 34
-date: 2026-12-26
+date: 2026-12-27
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 ---
 
@@ -14,8 +14,8 @@ and [the startup DMA check](/docs/stage-0/#who-can-write-to-ram).
 
 ## Run both firmware pairs
 
-Use [the regression setup](https://github.com/Mega-DOS/MD-Core/blob/main/docs/tools/qemu.md#prepare-the-host)
-for the reference pair, the UTM 5.0.9 pair and ArmVirt. In MD-Core, run
+Use [the regression setup](https://github.com/Mega-DOS/Core/blob/main/docs/tools/qemu.md#prepare-the-host)
+for the reference pair, the UTM 5.0.9 pair and ArmVirt. In Core, run
 the headless checks.
 
 ```sh
@@ -39,9 +39,14 @@ when present, the display mode. The [`map`](/docs/commands/#map) reply
 shows the original reservations. In each `pages` object, add the
 conventional, image and retained counts. Each boot should account for 32,768 pages.
 
+Open `scenarios/frames-serial/frames.txt` and `scenarios/frames-vga/frames.txt`
+under each firmware directory. Compare the **Frames before** lines.
+Use the [reclaimed RAM guide](/docs/reclaimed-ram/) to repeat the counts
+at the prompt.
+
 ## Check the screen
 
-Here’s what the [verified Q35 runs](https://github.com/Mega-DOS/MD-Core/issues/36#issuecomment-8087058601)
+Here’s what the [verified Q35 runs](https://github.com/Mega-DOS/Core/issues/36#issuecomment-8087058601)
 showed. Addresses are hexadecimal. Use the addresses from your own
 report when inspecting a different machine.
 
@@ -64,5 +69,5 @@ Open `console.log` beside the report. Find the failed launch and
 look for `mode=serial`, `mode=vga` or `mode=headless`. A zero emulator exit can follow a
 guest reset. Look for the last line starting with `STOP`. For
 `Q35 PCIEXBAR`, `Q35 reservations`, `Q35 ACPI/MCFG` or `memory map`, see the
-[kernel startup diagnostics](https://github.com/Mega-DOS/MD-Core/blob/main/microkernel/docs/README.md#where-startup-can-stop).
+[kernel startup diagnostics](https://github.com/Mega-DOS/Core/blob/main/microkernel/docs/README.md#where-startup-can-stop).
 A normal boot answers commands at the star.

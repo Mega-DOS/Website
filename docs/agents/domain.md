@@ -1,6 +1,6 @@
 # Domain docs
 
-MD-Web uses a single glossary at `GLOSSARY.md` and keeps architecture decision records (ADRs) in `docs/adr/`.
+Website uses a single glossary at `GLOSSARY.md` and keeps architecture decision records (ADRs) in `docs/adr/`.
 
 Before exploring the code, read the glossary and the ADRs relevant to the work. If either is absent, continue silently. The `domain-modeling` skill records terms and decisions as they are settled.
 

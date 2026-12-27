@@ -19,18 +19,28 @@ const sections = [
 >
   <div class="wrap archive design-index">
     <header>
-      <p class="eyebrow">MD-Design</p>
+      <p class="eyebrow">Design</p>
       <h1>System design</h1>
       <p>
         The specifications describe what Mega-DOS should do. The architecture decision records
         (ADRs) explain why we chose each approach. For what runs today, see the{' '}
-        <a href="/docs/">manual</a>.
+        <a href="/docs/">manual</a> and the{' '}
+        <a
+          href={
+            'https://github.com/Mega-DOS/Design/blob/' +
+            revision +
+            '/docs/first-run-review.md#where-we-stand'
+          }
+        >
+          implementation review
+        </a>
+        .
       </p>
     </header>
     <nav class="design-links" aria-label="Design sections">
       <a href="#specifications">Specifications</a>
       <a href="#decisions">Architecture decisions</a>
-      <a href={'https://github.com/Mega-DOS/MD-Design/blob/' + revision + '/GLOSSARY.md'}>
+      <a href={'https://github.com/Mega-DOS/Design/blob/' + revision + '/GLOSSARY.md'}>
         Glossary <Icon name="external" />
       </a>
     </nav>

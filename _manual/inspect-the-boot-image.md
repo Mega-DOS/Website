@@ -17,7 +17,7 @@ The demonstration creates its own [monitor buffers](/docs/stage-0/#monitor-buffe
 
 ## Send the image
 
-In the MD-Core directory, start the transfer demonstration.
+In the Core directory, start the transfer demonstration.
 
 ```sh
 make artifacts Q35_ARGS=--serial
