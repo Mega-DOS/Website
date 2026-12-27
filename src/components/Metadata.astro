@@ -1,16 +1,25 @@
 ---
 import { createHash } from 'node:crypto'
-import { iso, siteAuthor, siteName, siteDescription, siteTagline } from '../lib/content'
+import {
+  homeArtwork,
+  iso,
+  siteAuthor,
+  siteName,
+  siteDescription,
+  siteTagline,
+} from '../lib/content'
 export interface Props {
   title?: string
   description?: string
   author?: string
+  authorName?: string
   type?: 'WebSite' | 'WebPage' | 'CollectionPage' | 'BlogPosting' | 'TechArticle'
   label?: string
   source?: string
   published?: Date
   modified?: Date | string
   image?: string
+  images?: string[]
   hero_alt?: string
   tags?: string[]
   archive?: boolean
@@ -20,12 +29,14 @@ const {
   title: name = siteName,
   description: summary = siteDescription,
   author = siteAuthor,
+  authorName,
   type = 'WebPage',
   label = siteName,
   source,
   published,
   modified,
   image: artwork,
+  images = [],
   hero_alt,
   tags = [],
   archive,
@@ -47,7 +58,36 @@ if (path === '/')
 const image = card.href
 const alt = name + ' — ' + (hero_alt ?? 'Mega-DOS computer at sunset')
 const article = type === 'BlogPosting' || type === 'TechArticle'
-const publisher = { '@type': 'Organization', name: siteAuthor, url: Astro.site!.href }
+const contributors = {
+  '@type': 'Organization',
+  '@id': new URL('/#organization', Astro.site).href,
+  name: siteAuthor,
+}
+const publisher = {
+  ...contributors,
+  url: Astro.site!.href,
+  logo: new URL('/assets/mega-dos-mark.svg', Astro.site).href,
+  sameAs: 'https://github.com/Mega-DOS',
+}
+// Use the actual navigation pages. Neither /design/specs/ nor /design/adr/ is a page.
+const parents = [
+  ['/', siteName],
+  ['/blog/', 'Development blog'],
+  ['/blog/topics/', 'Blog topics'],
+  ['/blog/tags/', 'Blog tags'],
+  ['/docs/', 'Documentation'],
+  ['/design/', 'System design'],
+].filter(([parent]) => path !== parent && path.startsWith(parent))
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [...parents, [path, name]].map(([href, title], index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: title,
+    item: new URL(href, Astro.site).href,
+  })),
+}
+const illustrations = path === '/' ? [homeArtwork] : images
 const schema = {
   '@context': 'https://schema.org',
   '@type': type,
@@ -55,15 +95,15 @@ const schema = {
   url,
   description,
   inLanguage: 'en',
-  image,
+  image: illustrations.length ? illustrations.map((src) => new URL(src, Astro.site).href) : image,
   publisher,
-  ...(path === '/' ? { headline: siteTagline } : {}),
+  headline: path === '/' ? siteTagline : article ? name : undefined,
+  breadcrumb: path === '/' || article ? undefined : breadcrumb,
   ...(article
     ? {
-        headline: name,
         articleSection: label,
-        author: publisher,
-        mainEntityOfPage: url,
+        author: authorName ? { '@type': 'Person', name: authorName } : contributors,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url, breadcrumb },
         datePublished: published && iso(published),
         dateModified: modified && iso(modified),
         keywords: tags.length ? tags : undefined,
@@ -90,6 +130,7 @@ const alternates = [
 <meta name="author" content={author} />
 <meta name="theme-color" content="#0c0b1b" />
 <link rel="canonical" href={url} />
+{path === '/' && <link rel="preload" as="image" href={homeArtwork} fetchpriority="high" />}
 {notFound ? (
   <meta name="robots" content="noindex" />
 ) : (

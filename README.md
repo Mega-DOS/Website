@@ -155,10 +155,21 @@ accepted monitor examples in `text` fences and deliberate refusals in
 
 Each public page derives its share card, Open Graph and X tags, canonical
 link and JSON-LD from the same title and description. Use `seo_description`
-for a longer description when the list summary is short. A post or manual
-page can set `image` to a site-local path to include a screenshot on the card.
-Search and the sitemap include all design pages. The blog and manual feeds
-keep their original scope.
+when the list summary needs more context in search results. For a post by
+an individual, set `author_name` to the person's name as it appears in
+`author`. Keep the full byline and editing credits in `author`.
+
+[robots.txt](https://mega-dos.dev/robots.txt) allows crawling and points
+to the [sitemap](https://mega-dos.dev/sitemap.xml). Use that same URL in
+Search Console. Each build includes the public HTML pages, including all
+specifications and ADRs. Article modification dates come from the content
+or the source document’s Git history. Leave them alone for routine rebuilds.
+
+A post or manual page can set `image` to put artwork on its share card.
+The sitemap and structured data use the illustrations readers see on the
+page. Keep them under `/assets/` and write descriptive alt text. The build
+checks those images, the breadcrumb links and whether visitors can reach
+each page by following links from the homepage with JavaScript off.
 
 The preview server renders the HTML metadata. To generate the actual
 1200 × 630 PNGs in `dist/assets/cards/`, run a production build.

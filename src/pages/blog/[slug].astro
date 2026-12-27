@@ -4,7 +4,7 @@ import Site from '../../layouts/Site.astro'
 import PostMeta from '../../components/PostMeta.astro'
 import Tags from '../../components/Tags.astro'
 import Pager from '../../components/Pager.astro'
-import { blog } from '../../lib/content'
+import { articleImages, blog } from '../../lib/content'
 export async function getStaticPaths() {
   const { posts } = await blog()
   return posts.map((post, i) => ({
@@ -22,6 +22,8 @@ const { post, older, newer } = Astro.props
   title={post.title}
   description={post.seo_description ?? post.description}
   author={post.author}
+  authorName={post.author_name}
+  images={articleImages(post)}
   label={post.topic ?? 'Development blog'}
   image={post.image}
   hero_alt={post.hero_alt}

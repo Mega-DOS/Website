@@ -19,6 +19,8 @@ const page = (path) => {
   return pages.get(path)
 }
 const origin = new URL(page('/')('link[rel=canonical]').attr('href')).origin
+assert.equal(origin, 'https://mega-dos.dev', 'Production canonical host')
+const schemaOf = ($) => JSON.parse($('script[type="application/ld+json"]').text())
 const values = ($, selector, key = 'href') =>
   $(selector)
     .toArray()
@@ -52,8 +54,27 @@ function checkMeta(path, $) {
       .toArray()
       .map((node) => [$(node).attr('name') ?? $(node).attr('property'), $(node).attr('content')]),
   )
-  const schema = JSON.parse($('script[type="application/ld+json"]').text())
-  const { image, name, description } = schema
+  const schema = schemaOf($)
+  const { name, description } = schema
+  const image = meta['og:image']
+  assert.equal(meta.robots, 'max-image-preview:large', path)
+  assert.equal($('meta[name=robots]').length, 1, path)
+  const trail = (schema.mainEntityOfPage ?? schema).breadcrumb?.itemListElement
+  if (path === '/') {
+    assert.equal(schema['@type'], 'WebSite')
+    assert.equal(schema.publisher.logo, origin + $('link[rel=icon]').attr('href'))
+    assert.equal(trail, undefined)
+  } else {
+    assert(trail?.length >= 2, 'Missing breadcrumbs on ' + path)
+    assert.equal(trail[0].item, origin + '/')
+    assert.equal(trail.at(-1).item, origin + path)
+    for (const [i, crumb] of trail.entries()) {
+      assert.equal(crumb.position, i + 1, path)
+      const target = page(new URL(crumb.item).pathname)
+      assert.equal(crumb.item, target('link[rel=canonical]').attr('href'), path)
+      assert.equal(crumb.name, schemaOf(target).name, path)
+    }
+  }
   for (const url of [schema.url, meta['og:url']]) assert.equal(url, origin + path, path)
   for (const key of ['twitter:title', 'og:title']) assert.equal(meta[key], $('title').text(), path)
   for (const key of ['description', 'twitter:description', 'og:description'])
@@ -70,7 +91,6 @@ function checkMeta(path, $) {
       /\/[0-9a-f]{16}\.png$/.test(new URL(image).pathname),
     path,
   )
-  assert.equal(meta['og:image'], image)
   assert.equal(meta['twitter:image'], image)
   const artwork = $('meta[property="og:image"]').attr('data-artwork')
   if (artwork)
@@ -99,6 +119,8 @@ function checkMeta(path, $) {
     label: home ? 'Stage 0 / In development' : (meta['article:section'] ?? 'Project'),
   })
   if (['BlogPosting', 'TechArticle'].includes(schema['@type'])) {
+    assert(meta.author.includes(schema.author.name), 'Author byline on ' + path)
+    assert.equal(schema.mainEntityOfPage['@id'], origin + path)
     articles.push(path)
     const item = byURL.get(path)
     assert(item?.title === name && item.section && item.text.trim(), 'Invalid search entry ' + path)
@@ -131,15 +153,51 @@ function xml(path) {
   new SaxesParser({ xmlns: true, fileName: path }).write(raw).close()
   return load(raw, { xml: true })
 }
-assert.deepEqual(
-  sorted(
-    xml('/sitemap.xml')('loc')
-      .toArray()
-      .map((el) => el.children[0].data),
-  ),
-  sorted([...pages.keys()].filter((path) => path !== '/404.html').map((p) => origin + p)),
-  'Sitemap',
+assert.equal(
+  read('/robots.txt'),
+  'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n',
 )
+const sitemap = xml('/sitemap.xml')
+const publicPaths = [...pages.keys()].filter((path) => path !== '/404.html')
+const locations = sitemap('urlset > url > loc')
+  .toArray()
+  .map((el) => sitemap(el).text())
+assert.deepEqual(sorted(locations), sorted(publicPaths.map((p) => origin + p)), 'Sitemap')
+assert.equal(
+  sitemap('urlset').attr('xmlns:image'),
+  'http://www.google.com/schemas/sitemap-image/1.1',
+)
+for (const entry of sitemap('urlset > url')) {
+  const path = new URL(sitemap(entry).children('loc').text()).pathname
+  const $ = page(path)
+  const schema = schemaOf($)
+  assert.equal(sitemap(entry).children('lastmod').text(), schema.dateModified ?? '', path)
+  const images = sitemap(entry)
+    .find('image\\:image > image\\:loc')
+    .toArray()
+    .map((el) => sitemap(el).text())
+  const expected = [
+    ...values($, 'link[rel=preload][as=image]'),
+    ...values($, 'article img[src^="/assets/"][alt]:not([alt=""])', 'src'),
+  ]
+  assert.deepEqual(
+    images,
+    [...new Set(expected.map((src) => origin + src))],
+    'Sitemap images on ' + path,
+  )
+  const card = $('meta[property="og:image"]').attr('content')
+  assert.deepEqual(schema.image, images.length ? images : card, path)
+}
+
+// A sitemap must never be the only route to a page. Follow static links from home.
+const reachable = new Set(['/'])
+for (const path of reachable) {
+  for (const href of values(page(path), 'a[href]')) {
+    const url = new URL(href, origin + path)
+    if (url.origin === origin && pages.has(url.pathname)) reachable.add(url.pathname)
+  }
+}
+assert.deepEqual(sorted(reachable), sorted(publicPaths), 'Pages reachable without JavaScript')
 const members = ($) => values($, '.post-row h2 a')
 const posts = members(page('/blog/'))
 assert.deepEqual(sorted(posts), sorted(index.filter((i) => i.section === 'Blog').map((i) => i.url)))

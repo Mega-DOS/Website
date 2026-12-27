@@ -27,6 +27,7 @@ const posts = defineCollection({
   schema: common
     .extend({
       date: z.coerce.date().optional(),
+      author_name: label.optional(),
       topic: label.optional(),
       tags: z.array(label).default([]),
       draft: z.boolean().default(false),

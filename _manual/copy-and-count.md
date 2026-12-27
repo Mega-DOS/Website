@@ -1,5 +1,6 @@
 ---
 title: Copy five bytes and count them
+seo_description: Run COPY and COUNT on Mega-DOS in QEMU. Pass five bytes between programs in a monitor buffer and inspect the result in hexadecimal.
 description: Run two programs on the same bytes without a trip back to the host.
 group: Guides
 order: 32

@@ -8,6 +8,7 @@ hero_alt: Bright cables run from a beige PC to a wall of mainframe tape drives i
 description: We went to a great deal of trouble to give everybody a computer of their own. How did we each wind up with a time-sharing system?
 seo_description: Why build Mega-DOS? We want a personal operating system you can take apart, understand and rebuild offline on a PC with 128 MiB of RAM. Come help us try.
 author: Justin "cTwelve" Croonenberghs, edited with OpenAI Codex
+author_name: Justin "cTwelve" Croonenberghs
 ---
 
 I've had a running beef with system design for a long while now. Much of it stems from ancient history. Specifically, what happened when top-down Big Computing (mainframes, minicomputers, workstations, corporate networks) met the decidedly different concerns of *Low-Spec* computing, or what you and I might call *personal* computing. One of the really neat tricks of [time-sharing](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-017.pdf#page=2) was that a whole bunch of people could use one very expensive computer at the same time and each get the impression they had the whole machine to themselves.

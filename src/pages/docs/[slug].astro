@@ -3,7 +3,7 @@ import type { InferGetStaticPropsType } from 'astro'
 import Site from '../../layouts/Site.astro'
 import DateStamp from '../../components/DateStamp.astro'
 import Pager from '../../components/Pager.astro'
-import { manual } from '../../lib/content'
+import { articleImages, manual } from '../../lib/content'
 export async function getStaticPaths() {
   const docs = await manual()
   return docs.map((doc, index) => ({ params: { slug: doc.slug }, props: { docs, index } }))
@@ -21,6 +21,7 @@ const page = docs[index]
   author={page.author}
   description={page.seo_description ?? page.description}
   image={page.image}
+  images={articleImages(page)}
   modified={page.last_modified_at ?? page.date}
 >
   <div class="wrap manual">

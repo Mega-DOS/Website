@@ -5,8 +5,21 @@ import { groupPosts } from './archives'
 export const siteName = 'Mega-DOS'
 export const siteTagline = 'An open-source OS for 64-bit ARM and Intel UEFI systems'
 export const siteDescription =
-  'Boot the Mega-DOS monitor on x86-64 Q35 or check ARM64 startup in QEMU. Follow the open-source OS toward self-hosting in 128 MiB of RAM.'
+  'Mega-DOS is an open-source operating system for x86-64 and ARM64 UEFI machines. Boot the Q35 monitor in QEMU and follow the work toward self-hosting in 128 MiB.'
 export const siteAuthor = 'Mega-DOS contributors'
+export const homeArtwork = '/assets/workstation.webp'
+
+// Only index illustrations readers can see. Some artwork appears only on share cards.
+export function articleImages(doc: { html: string; image?: string; hero_alt?: string }) {
+  const $ = load(doc.html, null, false)
+  const images = new Set<string>()
+  if (doc.hero_alt && doc.image) images.add(doc.image)
+  for (const img of $('img[src^="/assets/"]')) {
+    if ($(img).attr('alt')?.trim()) images.add($(img).attr('src')!)
+  }
+  return [...images]
+}
+
 export function iso(date: Date | string) {
   return new Date(date).toISOString().replace('.000Z', '+00:00')
 }

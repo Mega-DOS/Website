@@ -1,5 +1,6 @@
 ---
 title: Inside Stage 0
+seo_description: Follow Mega-DOS from UEFI exit to the first monitor prompt. Learn how the Q35 guest finds devices, checks DMA and shares buffers with programs.
 description: Follow firmware exit, device discovery and a program’s first bytes.
 group: Learn
 order: 20

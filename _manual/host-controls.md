@@ -1,5 +1,6 @@
 ---
 title: Host terminal controls
+seo_description: Look up Mega-DOS terminal commands to send a serial BREAK, transfer files over COM1, recover a partial upload or close the QEMU guest.
 description: Send BREAK, move files over COM1 or close the guest.
 group: Reference
 order: 45

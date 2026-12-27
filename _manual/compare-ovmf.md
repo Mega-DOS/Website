@@ -1,5 +1,6 @@
 ---
 title: Compare two OVMF boots
+seo_description: Boot the same Mega-DOS image with two OVMF firmware pairs in QEMU. Compare the PCIe addresses, framebuffers and monitor screenshots.
 description: Check one Q35 image against two firmware layouts and read both reports.
 group: Guides
 order: 34

@@ -1,5 +1,6 @@
 ---
 title: Boot the Arm checkpoint
+seo_description: Boot Mega-DOS on QEMU ArmVirt, check the ARM64 memory count after UEFI exits and confirm that the guest refuses an invalid handoff.
 description: Check native startup and memory accounting on QEMU ArmVirt.
 group: Quick start
 order: 14

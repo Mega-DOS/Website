@@ -1,5 +1,6 @@
 ---
 title: See the guest screen
+seo_description: Capture the Mega-DOS monitor screen in QEMU without opening a window, or try the guest keyboard alongside the serial terminal.
 description: Capture the Q35 prompt or type on the emulated keyboard.
 group: Quick start
 order: 12
