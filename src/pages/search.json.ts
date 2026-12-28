@@ -10,13 +10,13 @@ export async function GET() {
       section: 'Project',
       text: [security.description, security.email, webmaster, 'security.txt'].join(' '),
     },
-    ...posts.map(({ title, url, tags, topic, html }) => ({
+    ...posts.map(({ title, url, tags, topic, html, author }) => ({
       title,
       url,
       section: 'Blog',
       tags: tags.length ? tags : undefined,
       topic,
-      text: plain(html),
+      text: [plain(html), author].join(' '),
     })),
     ...docs.map(({ title, url, html }) => ({
       title,

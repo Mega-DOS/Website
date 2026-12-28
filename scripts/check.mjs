@@ -126,12 +126,20 @@ function checkMeta(path, $) {
     label: home ? 'Stage 0 / In development' : (meta['article:section'] ?? 'Project'),
   })
   if (['BlogPosting', 'TechArticle'].includes(schema['@type'])) {
-    assert(meta.author.includes(schema.author.name), 'Author byline on ' + path)
+    if (schema.creditText !== undefined) {
+      assert.equal(schema['@type'], 'BlogPosting', path)
+      assert.equal(schema.author, undefined, 'Unexpected personal or team credit on ' + path)
+      assert.equal(schema.creditText, meta.author, 'Software credit on ' + path)
+      assert.equal($('article header .byline').text().trim(), meta.author, path)
+    } else {
+      assert(meta.author.includes(schema.author.name), 'Author byline on ' + path)
+    }
     assert.equal(schema.mainEntityOfPage['@id'], origin + path)
     articles.push(path)
     const item = byURL.get(path)
     assert(item?.title === name && item.section && item.text.trim(), 'Invalid search entry ' + path)
     if (schema['@type'] === 'BlogPosting') {
+      assert(item.text.includes(meta.author), 'Searchable byline on ' + path)
       assert.deepEqual(item.tags ?? [], schema.keywords ?? [], path)
       assert.deepEqual(item.tags ?? [], values($, 'meta[property="article:tag"]', 'content'), path)
       assert.equal(item.topic, $('header .topic').text() || undefined, path)
@@ -338,6 +346,11 @@ for (const [path, entries] of feeds) {
       url = entries[i]
     assert.equal(rss ? e.find('link').text() : e.find('link').attr('href'), origin + url, path)
     assert.equal(e.find(rss ? 'guid' : 'id').text(), feedId(url, origin, rss), path)
+    assert.equal(
+      e.find(rss ? 'dc\\:creator' : 'author > name').text(),
+      page(url)('meta[name=author]').attr('content'),
+      'Feed byline for ' + url + ' in ' + path,
+    )
     assert.deepEqual(
       e
         .find('category')

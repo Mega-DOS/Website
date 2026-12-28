@@ -23,6 +23,7 @@ const { post, older, newer } = Astro.props
   description={post.seo_description ?? post.description}
   author={post.author}
   authorName={post.author_name}
+  softwareAuthor={post.software_author}
   images={articleImages(post)}
   label={post.topic ?? 'Development blog'}
   image={post.image}

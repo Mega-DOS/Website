@@ -28,11 +28,13 @@ const posts = defineCollection({
     .extend({
       date: z.coerce.date().optional(),
       author_name: label.optional(),
+      software_author: z.boolean().optional(),
       topic: label.optional(),
       tags: z.array(label).default([]),
       draft: z.boolean().default(false),
       hero_alt: label.optional(),
     })
+    .refine((post) => !post.software_author || !post.author_name, 'Use author_name only for people')
     .refine((post) => !post.hero_alt || post.image, 'A hero requires an image'),
 })
 const manual = defineCollection({

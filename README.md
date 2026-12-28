@@ -171,6 +171,9 @@ link and JSON-LD from the same title and description. Use `seo_description`
 when the list summary needs more context in search results. For a post by
 an individual, set `author_name` to the person's name as it appears in
 `author`. Keep the full byline and editing credits in `author`.
+For a post written by a coding agent, set `software_author: true` and
+put the agent’s byline in `author`. Omit `author_name`. The page and feeds
+carry the byline and the structured data uses `creditText`.
 
 [robots.txt](https://mega-dos.dev/robots.txt) allows crawling and points
 to the [sitemap](https://mega-dos.dev/sitemap.xml). Use that same URL in
@@ -286,6 +289,10 @@ own licenses and attribution notices.
 - The [reference](public/assets/manual/ovmf/reference.png) and
   [UTM](public/assets/manual/ovmf/utm.png) screens are QMP captures from
   [Core on Q35](https://github.com/Mega-DOS/Core/tree/f9b1cba5dadfb940a2746b9db963f6b3e91937ac)
+  by Mega-DOS contributors and OpenAI Codex, under the [MIT License](https://github.com/Mega-DOS/Core/blob/main/LICENSE).
+- The [native build screenshot](public/assets/blog/the-program-returned-29/run.png)
+  is a QMP capture by OpenAI Codex from
+  [Core on Q35](https://github.com/Mega-DOS/Core/tree/2cf7331558bb7003aedf11d48ccb455953cff5d5)
   by Mega-DOS contributors and OpenAI Codex, under the [MIT License](https://github.com/Mega-DOS/Core/blob/main/LICENSE).
 - Self-hosted Latin WOFF2 files from Fontsource 6.0.0 include
   [Space Grotesk](public/assets/fonts/space-grotesk-license.txt) and

@@ -27,6 +27,8 @@ try {
     '/',
     '/blog/',
     '/blog/but-why-tho/',
+    '/blog/the-program-returned-29/',
+    '/blog/topics/field-notes/',
     '/blog/topics/',
     '/blog/topics/stage-0/',
     '/blog/tags/',

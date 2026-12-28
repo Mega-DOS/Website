@@ -13,6 +13,7 @@ export interface Props {
   description?: string
   author?: string
   authorName?: string
+  softwareAuthor?: boolean
   type?: 'WebSite' | 'WebPage' | 'CollectionPage' | 'BlogPosting' | 'TechArticle'
   label?: string
   source?: string
@@ -30,6 +31,7 @@ const {
   description: summary = siteDescription,
   author = siteAuthor,
   authorName,
+  softwareAuthor,
   type = 'WebPage',
   label = siteName,
   source,
@@ -102,7 +104,10 @@ const schema = {
   ...(article
     ? {
         articleSection: label,
-        author: authorName ? { '@type': 'Person', name: authorName } : contributors,
+        // Preserve a software byline without calling it a person or the publisher.
+        ...(softwareAuthor
+          ? { creditText: author }
+          : { author: authorName ? { '@type': 'Person', name: authorName } : contributors }),
         mainEntityOfPage: { '@type': 'WebPage', '@id': url, breadcrumb },
         datePublished: published && iso(published),
         dateModified: modified && iso(modified),
