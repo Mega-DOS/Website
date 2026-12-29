@@ -1,17 +1,18 @@
 ---
 title: Inside Stage 0
-seo_description: Follow Mega-DOS from UEFI exit to the first monitor prompt. Learn how the Q35 guest finds devices, checks DMA and shares buffers with programs.
-description: Follow firmware exit, device discovery and a program’s first bytes.
+seo_description: Follow Mega-DOS from UEFI exit to the monitor prompt. Learn how the compiler, assembler and linker pass a program through guest memory on Q35.
+description: Follow a boot from firmware exit to the first C build.
 group: Learn
 order: 20
-date: 2026-12-27
+date: 2026-12-29
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 icon: chip
 featured: true
 ---
 
-How do you build an operating system before it can open a file or run a compiler?
-Start with a computer that can do both. Then move one job at a time to the new system.
+How do you compile a program on a computer that can’t open a source file yet?
+Follow a Q35 boot to the monitor prompt. By the end, you’ll see how three
+programs can build a fourth using only the bytes in memory.
 
 ## Reference machine
 
@@ -151,13 +152,40 @@ What if you want to try a replacement for the monitor itself?
 The monitor gives up control. **There is no promised return or BREAK
 recovery.** Only try this in the disposable guest.
 
+## Building a program in memory
+
+Who builds the first compiler? The host builds three programs from
+[Buildchain](https://github.com/Mega-DOS/Buildchain). These first copies
+are the **seed tools**. Send them to the monitor along with the C source
+for COPY. Each tool gets a separate turn on the guest CPU.
+
+| Tool | Reads | Writes |
+| --- | --- | --- |
+| Compiler (CC) | C source | Assembly text |
+| Assembler (AS) | Assembly text | One object file |
+| Linker (LD) | The object file | A runnable program |
+
+The monitor owns the [buffers](#monitor-buffer). When AS exits, the kernel
+can reclaim its stack while the object stays available to LD. If you
+interrupt the link, you can [try again with the same object](https://github.com/Mega-DOS/Core/blob/main/docs/test/linker.md).
+
+[Build COPY from C](/docs/native-copy/) and give the linker’s output
+buffer directly to [`run`](/docs/commands/#run). The guest has everything
+it needs to execute the program.
+
 ## Self-hosting
 
-Today the host still builds the system. The guest can already
-[run two small programs in sequence](/docs/copy-and-count/).
-The [compiler experiment](https://github.com/Mega-DOS/Core/issues/65)
-aims to translate one C source buffer into assembly text in another.
-The [Stage 0 goal](https://github.com/Mega-DOS/Design/blob/main/docs/first-run-review.md#what-stage-0-needs)
-is to replace the tools on Mega-DOS and use them to build the first DOS
-workstation. Stage 1 asks that workstation to rebuild and boot the full
-base system twice, offline.
+What happens if we give the compiler the source for LD? In the
+[first comparison](https://github.com/Mega-DOS/Core/blob/main/docs/test/ld-trial.md),
+the guest built and tested the function that aligns file offsets.
+Compiling the whole linker still requires more language and header support.
+
+For [Stage 0 self-hosting](/design/specs/09/#stage-0--replacing-the-tools),
+Mega-DOS must build replacements for all three tools and their required
+support. Then those replacements must repeat the build from source without
+the seeds or old intermediates. We also need to reopen saved work after
+a reset. Today’s monitor buffers disappear at reset.
+
+The next step after tool replacement is to
+[build and boot the first DOS workstation](/design/specs/09/#building-the-first-workstation).
+Stage 1 asks that workstation to rebuild and boot the full base system twice, offline.

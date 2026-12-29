@@ -28,6 +28,7 @@ try {
     '/blog/',
     '/blog/but-why-tho/',
     '/blog/the-program-returned-29/',
+    '/blog/i-broke-copy/',
     '/blog/topics/field-notes/',
     '/blog/topics/',
     '/blog/topics/stage-0/',
@@ -43,6 +44,7 @@ try {
     '/docs/compare-ovmf/',
     '/docs/reclaimed-ram/',
     '/docs/copy-and-count/',
+    '/docs/native-copy/',
     '/docs/commands/',
     '/docs/host-controls/',
     '/design/',
@@ -122,6 +124,12 @@ try {
   await plain.locator('.feed-links a').first().press('Enter')
   await plain.waitForURL('**/blog/tags/self-hosting/feed.xml')
   await plain.goto('/')
+  await plain.locator('a[href="/docs/native-copy/"]').click()
+  await plain.waitForURL('**/docs/native-copy/')
+  await plain.goto('/blog/i-broke-copy/')
+  assert(await plain.locator('.prose img').evaluate((img) => img.complete && img.naturalWidth > 0))
+  await plain.locator('.prose a[href="/docs/native-copy/"]').click()
+  await plain.waitForURL('**/docs/native-copy/')
   await plain.locator('footer a[href="/security/"]').click()
   await plain.waitForURL('**/security/')
   assert.equal(await plain.locator('main a[href$="/security/advisories/new"]').count(), 4)

@@ -5,7 +5,6 @@ description: Read a file from guest RAM, byte by byte.
 group: Guides
 order: 30
 icon: disk
-featured: true
 date: 2026-12-26
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 ---

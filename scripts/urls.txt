@@ -14,6 +14,11 @@
 /blog/dos-mode/
 /blog/dos-mode/#the-other-file-on-the-screen
 /blog/dos-mode/#try-it
+/blog/i-broke-copy/
+/blog/i-broke-copy/#a-thoroughly-unhelpful-copy-program
+/blog/i-broke-copy/#four-uploads
+/blog/i-broke-copy/#what-id-like-to-leave-on-the-mac
+/blog/i-broke-copy/#why-start-counting-at-73
 /blog/tags/
 /blog/tags/boot-process/
 /blog/tags/boot-process/feed.xml
@@ -110,6 +115,11 @@
 /docs/inspect-the-boot-image/#find-the-end-of-an-interrupted-upload
 /docs/inspect-the-boot-image/#read-the-message
 /docs/inspect-the-boot-image/#send-the-image
+/docs/native-copy/
+/docs/native-copy/#build-the-three-tools-on-the-host
+/docs/native-copy/#compile-assemble-and-link
+/docs/native-copy/#copy-four-bytes
+/docs/native-copy/#load-the-tools-and-the-source
 /docs/quick-start/
 /docs/quick-start/#check-the-prompt
 /docs/quick-start/#prepare-the-host
@@ -122,6 +132,7 @@
 /docs/revision.txt
 /docs/stage-0/
 /docs/stage-0/#break-and-suspension
+/docs/stage-0/#building-a-program-in-memory
 /docs/stage-0/#firmware-handoff
 /docs/stage-0/#giving-up-the-machine
 /docs/stage-0/#machine-monitor

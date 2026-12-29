@@ -5,7 +5,7 @@ import { groupPosts } from './archives'
 export const siteName = 'Mega-DOS'
 export const siteTagline = 'An open-source OS for 64-bit ARM and Intel UEFI systems'
 export const siteDescription =
-  'Mega-DOS is an open-source operating system for x86-64 and ARM64 UEFI machines. Boot the Q35 monitor in QEMU and follow the work toward self-hosting in 128 MiB.'
+  'Mega-DOS is an open-source OS for x86-64 and ARM64 UEFI machines. Build COPY from C on a 128 MiB Q35 PC in QEMU or follow the Arm startup checkpoint.'
 export const siteAuthor = 'Mega-DOS contributors'
 export const webmaster = 'webmaster@mega-dos.dev'
 export const security = {

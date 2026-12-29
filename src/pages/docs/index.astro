@@ -10,7 +10,7 @@ const docs = await manual()
   type="CollectionPage"
   section="Documentation"
   title="Documentation"
-  description="Boot the Q35 monitor or the Arm checkpoint in QEMU. Inspect memory, run programs and compare two firmware layouts."
+  description="Boot the Q35 monitor in QEMU, build COPY from C and examine the bytes it writes. Check Arm startup or compare two firmware layouts."
 >
   <div class="wrap reading archive">
     <div class="section-title">
@@ -37,12 +37,14 @@ const docs = await manual()
     <section class="group prose">
       <h2>Project sources</h2>
       <p>
-        Trace the{' '}
+        Trace a command through the{' '}
         <a href="https://github.com/Mega-DOS/Core/blob/main/docs/CONTEXT-MAP.md">
-          running code in Core
-        </a>{' '}
-        or visit the <a href="https://github.com/Mega-DOS/Design">Design repository</a> for the
-        research behind the system.
+          running system in Core
+        </a>
+        . Find the compiler, assembler and linker in{' '}
+        <a href="https://github.com/Mega-DOS/Buildchain">Buildchain</a>. The{' '}
+        <a href="https://github.com/Mega-DOS/Design">Design repository</a> holds the research behind
+        the system.
       </p>
     </section>
   </div>

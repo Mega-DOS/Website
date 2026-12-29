@@ -258,6 +258,9 @@ checks links into Core, shell syntax, Make targets and monitor examples. To incl
 source checks locally, run `MD_CORE=/path/to/Core pnpm test`. Otherwise
 the local manual revision reads `unchecked`. Replay changed examples in
 a disposable guest before publishing. The site build never runs the examples.
+For [Build COPY from C](_manual/native-copy.md), [Core's four-boot test](https://github.com/Mega-DOS/Core/blob/main/docs/test/native-copy.md#repeat-the-four-boots)
+replays the lesson with pinned Buildchain inputs. Also check the relative
+paths by following the manual in a clean set of sibling checkouts.
 
 Preview narrow and wide screens. Try the search button or press `/`.
 Search loads `/search.json` on demand. Every article is reachable with
@@ -294,6 +297,10 @@ own licenses and attribution notices.
   is a QMP capture by OpenAI Codex from
   [Core on Q35](https://github.com/Mega-DOS/Core/tree/2cf7331558bb7003aedf11d48ccb455953cff5d5)
   by Mega-DOS contributors and OpenAI Codex, under the [MIT License](https://github.com/Mega-DOS/Core/blob/main/LICENSE).
+- The [COPY screenshot](public/assets/blog/i-broke-copy/copy.png) is a QMP
+  capture by OpenAI Codex from [Core on Q35](https://github.com/Mega-DOS/Core/tree/e81f81aaa96cdacd413554c1565f638d987ece0d)
+  with [Buildchain's stream compiler, assembler and linker](https://github.com/Mega-DOS/Buildchain/tree/629a3e7497f09ce7750b04c66dd0ea613ddfbdc8)
+  by Mega-DOS contributors and OpenAI Codex, under the MIT License.
 - Self-hosted Latin WOFF2 files from Fontsource 6.0.0 include
   [Space Grotesk](public/assets/fonts/space-grotesk-license.txt) and
   [IBM Plex Mono](public/assets/fonts/ibm-plex-mono-license.txt), both under SIL OFL 1.1.
