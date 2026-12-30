@@ -83,6 +83,7 @@
 /docs/commands/#machine-state
 /docs/commands/#map
 /docs/commands/#memory
+/docs/commands/#objects
 /docs/commands/#peek
 /docs/commands/#place
 /docs/commands/#poke

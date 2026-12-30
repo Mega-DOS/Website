@@ -123,6 +123,19 @@ It refuses incomplete data.
 
 ## Programs
 
+### objects
+
+`objects dest a b [c]` collects two or three complete, nonempty
+[monitor buffers](/docs/stage-0/#monitor-buffer) in order for the guest linker.
+Use distinct inputs and [create](#create) a separate empty destination.
+Allow 16 bytes beyond the input lengths for two objects or 20 for three.
+The total must fit both the destination and the 128 KiB limit.
+
+A refusal leaves every buffer unchanged. On success, use the destination
+as the input to [run](#run) with LD. The linker checks the format, roles
+and symbols. Pass a single object straight to LD. See the
+[worked example](https://github.com/Mega-DOS/Core/blob/main/monitor/docs/operator.md#collect-guest-objects-for-ld).
+
 ### run
 
 `run name [input [output [log]]]` starts a [supervised program](/docs/stage-0/#programs-and-streams).
