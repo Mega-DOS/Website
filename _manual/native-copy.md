@@ -4,7 +4,7 @@ description: Compile, assemble, link and run COPY on the Q35 guest.
 seo_description: Build COPY from C inside Mega-DOS on Q35. Load three seed tools, run them in sequence and check that four bytes survive a trip through the program.
 group: Guides
 order: 33
-date: 2026-12-29
+date: 2026-12-30
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 icon: disk
 featured: true
@@ -129,3 +129,7 @@ The final `1D` shows that COPY kept reading past the zero.
 Close the guest with [`:quit`](/docs/host-controls/#quit).
 To try empty input, every byte value and a destination that fills up,
 [run the four-boot test in Core](https://github.com/Mega-DOS/Core/blob/main/docs/test/native-copy.md#repeat-the-four-boots).
+
+To see what happens when the same three tools build another compiler,
+[try the native compiler test](/docs/native-compiler/) in a fresh workspace.
+It uses newer seeds than this COPY exercise.

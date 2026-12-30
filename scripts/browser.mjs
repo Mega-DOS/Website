@@ -29,6 +29,7 @@ try {
     '/blog/but-why-tho/',
     '/blog/the-program-returned-29/',
     '/blog/i-broke-copy/',
+    '/blog/i-deleted-the-compiler/',
     '/blog/topics/field-notes/',
     '/blog/topics/',
     '/blog/topics/stage-0/',
@@ -45,6 +46,7 @@ try {
     '/docs/reclaimed-ram/',
     '/docs/copy-and-count/',
     '/docs/native-copy/',
+    '/docs/native-compiler/',
     '/docs/commands/',
     '/docs/host-controls/',
     '/design/',
@@ -106,11 +108,12 @@ try {
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
   })
+  const imageSizes = () =>
+    plain
+      .locator('.prose img')
+      .evaluateAll((images) => images.map((img) => [img.naturalWidth, img.naturalHeight]))
   await plain.goto('/docs/compare-ovmf/')
-  const sizes = await plain
-    .locator('.prose img')
-    .evaluateAll((images) => images.map((img) => [img.naturalWidth, img.naturalHeight]))
-  assert.deepEqual(sizes, [
+  assert.deepEqual(await imageSizes(), [
     [1280, 800],
     [800, 600],
   ])
@@ -130,6 +133,20 @@ try {
   assert(await plain.locator('.prose img').evaluate((img) => img.complete && img.naturalWidth > 0))
   await plain.locator('.prose a[href="/docs/native-copy/"]').click()
   await plain.waitForURL('**/docs/native-copy/')
+  await plain.goto('/blog/topics/field-notes/')
+  await plain.locator('a[href="/blog/i-deleted-the-compiler/"]').first().click()
+  await plain.waitForURL('**/blog/i-deleted-the-compiler/')
+  assert.deepEqual(await imageSizes(), [
+    [1280, 800],
+    [1280, 800],
+  ])
+  await plain.locator('.prose a[href$="/signed.png"]').click()
+  assert.equal(await plain.locator('img').evaluate((img) => img.naturalWidth), 1280)
+  await plain.goBack()
+  await plain.locator('.prose a[href="/docs/native-compiler/"]').click()
+  await plain.waitForURL('**/docs/native-compiler/')
+  await plain.locator('.prose a[href="/docs/stage-0/#self-hosting"]').click()
+  await plain.waitForURL('**/docs/stage-0/#self-hosting')
   await plain.locator('footer a[href="/security/"]').click()
   await plain.waitForURL('**/security/')
   assert.equal(await plain.locator('main a[href$="/security/advisories/new"]').count(), 4)

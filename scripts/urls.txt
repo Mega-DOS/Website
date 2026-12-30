@@ -19,6 +19,10 @@
 /blog/i-broke-copy/#four-uploads
 /blog/i-broke-copy/#what-id-like-to-leave-on-the-mac
 /blog/i-broke-copy/#why-start-counting-at-73
+/blog/i-deleted-the-compiler/
+/blog/i-deleted-the-compiler/#four-billion-and-a-bit
+/blog/i-deleted-the-compiler/#what-i-threw-away
+/blog/i-deleted-the-compiler/#which-compiler-can-build-itself
 /blog/tags/
 /blog/tags/boot-process/
 /blog/tags/boot-process/feed.xml
@@ -115,6 +119,10 @@
 /docs/inspect-the-boot-image/#find-the-end-of-an-interrupted-upload
 /docs/inspect-the-boot-image/#read-the-message
 /docs/inspect-the-boot-image/#send-the-image
+/docs/native-compiler/
+/docs/native-compiler/#build-and-run
+/docs/native-compiler/#check-the-handoff
+/docs/native-compiler/#prepare-four-checkouts
 /docs/native-copy/
 /docs/native-copy/#build-the-three-tools-on-the-host
 /docs/native-copy/#compile-assemble-and-link

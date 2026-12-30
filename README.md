@@ -96,7 +96,8 @@ rejects distinct names that would produce the same URL.
 
 Without a description the post list uses the first paragraph. Put media
 under `public/assets/blog/my-post/` with attribution and useful alt text.
-Set `image` for a share preview and feed thumbnail. Add `hero_alt` to
+Set `image` for a share preview and feed thumbnail. If that image appears
+in the article, the share card uses its first nonempty alt text. Add `hero_alt` to
 show the illustration above the article and fill the share card with it.
 Use a wide image with the subject toward the right so the title stays legible.
 
@@ -300,6 +301,13 @@ own licenses and attribution notices.
 - The [COPY screenshot](public/assets/blog/i-broke-copy/copy.png) is a QMP
   capture by OpenAI Codex from [Core on Q35](https://github.com/Mega-DOS/Core/tree/e81f81aaa96cdacd413554c1565f638d987ece0d)
   with [Buildchain's stream compiler, assembler and linker](https://github.com/Mega-DOS/Buildchain/tree/629a3e7497f09ce7750b04c66dd0ea613ddfbdc8)
+  by Mega-DOS contributors and OpenAI Codex, under the MIT License.
+- The [compiler handoff](public/assets/blog/i-deleted-the-compiler/first.png),
+  [signed variant](public/assets/blog/i-deleted-the-compiler/signed.png) and
+  [source limit](public/assets/blog/i-deleted-the-compiler/limit.png) are QMP
+  captures by OpenAI Codex from [Core on Q35](https://github.com/Mega-DOS/Core/tree/eb324e30039bfddfb7d7194b389435084feb5703)
+  with the [Stage 0 tools](https://github.com/Mega-DOS/Buildchain/tree/9ab82c03c4db6270562156b416c1a30329f31939)
+  and [native compiler](https://github.com/Mega-DOS/Buildchain/tree/a87cdeaa5b301383b87073e792b1603e64d77258/compiler)
   by Mega-DOS contributors and OpenAI Codex, under the MIT License.
 - Self-hosted Latin WOFF2 files from Fontsource 6.0.0 include
   [Space Grotesk](public/assets/fonts/space-grotesk-license.txt) and

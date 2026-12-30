@@ -6,7 +6,7 @@ group: Reference
 order: 40
 icon: folder
 featured: true
-date: 2026-12-27
+date: 2026-12-30
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 ---
 
@@ -35,6 +35,11 @@ controller state and [DMA evidence](/docs/stage-0/#who-can-write-to-ram).
 Addresses and the ECAM byte count are hexadecimal. The **Frames** line
 reports the [live pool](/docs/stage-0/#physical-frames). Counts are decimal.
 **Stack** is the hexadecimal physical address of a suspended program’s stack, or zero.
+
+**Last reservation peak** counts the most frames claimed at once during
+the latest reservation attempt. It survives release and rollback. A command
+refused before reservation leaves the previous reading in place. For the
+peak since boot, read **Frames** instead.
 
 ### map
 

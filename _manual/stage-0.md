@@ -1,10 +1,10 @@
 ---
 title: Inside Stage 0
 seo_description: Follow Mega-DOS from UEFI exit to the monitor prompt. Learn how the compiler, assembler and linker pass a program through guest memory on Q35.
-description: Follow a boot from firmware exit to the first C build.
+description: Follow a boot from firmware exit to rebuilding the tools.
 group: Learn
 order: 20
-date: 2026-12-29
+date: 2026-12-30
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 icon: chip
 featured: true
@@ -175,16 +175,21 @@ it needs to execute the program.
 
 ## Self-hosting
 
-What happens if we give the compiler the source for LD? In the
-[first comparison](https://github.com/Mega-DOS/Core/blob/main/docs/test/ld-trial.md),
-the guest built and tested the function that aligns file offsets.
-Compiling the whole linker still requires more language and header support.
+The [first comparison](https://github.com/Mega-DOS/Core/blob/main/docs/test/ld-trial.md)
+used individual functions from LD. Both compilers stopped at the headers
+in the original source. We wrote self-contained versions of the three
+tools that the Stage 0 compiler can read.
 
-For [Stage 0 self-hosting](/design/specs/09/#stage-0--replacing-the-tools),
-Mega-DOS must build replacements for all three tools and their required
-support. Then those replacements must repeat the build from source without
-the seeds or old intermediates. We also need to reopen saved work after
-a reset. Today’s monitor buffers disappear at reset.
+In the [three-boot test](https://github.com/Mega-DOS/Core/blob/eb324e30039bfddfb7d7194b389435084feb5703/docs/test/toolchain.md),
+the first guest builds replacements for CC, AS and LD. On each of the
+next two boots, the previous replacements build all three tools again.
+The host carries the sources and executable images between boots.
+The monitor loses its buffers at reset. Reopening saved work from disk
+is still part of [Stage 0 self-hosting](/design/specs/09/#stage-0--replacing-the-tools).
+
+Stage 0 CC can also [build a new C compiler](/docs/native-compiler/).
+That compiler handles a small part of C23. It can build programs with
+the existing assembler and linker, but it cannot yet build itself.
 
 The next step after tool replacement is to
 [build and boot the first DOS workstation](/design/specs/09/#building-the-first-workstation).
