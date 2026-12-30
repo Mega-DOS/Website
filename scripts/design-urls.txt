@@ -246,6 +246,7 @@
 /design/specs/10/
 /design/specs/10/#10--executive-and-dos
 /design/specs/10/#a-later-test-for-a-personal-system
+/design/specs/10/#a-read-only-zip-directory
 /design/specs/10/#acceptance-cases
 /design/specs/10/#collection-indices
 /design/specs/10/#copy-on-write-collections
