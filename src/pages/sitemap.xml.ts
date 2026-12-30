@@ -22,7 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
     add(path)
   for (const group of archives) add(group.url)
   for (const doc of [...posts, ...(await manual())])
-    add(doc.url, doc.last_modified_at ?? doc.date, articleImages(doc))
+    add(doc.url, doc.last_modified_at ?? doc.date, [...articleImages(doc).keys()])
   for (const doc of await design()) add(doc.url, doc.modified)
   return new Response(body.join('\n') + '\n</urlset>\n', {
     headers: { 'Content-Type': 'application/xml' },

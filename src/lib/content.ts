@@ -5,7 +5,7 @@ import { groupPosts } from './archives'
 export const siteName = 'Mega-DOS'
 export const siteTagline = 'An open-source OS for 64-bit ARM and Intel UEFI systems'
 export const siteDescription =
-  'Mega-DOS is an open-source OS for x86-64 and ARM64 UEFI machines. Build COPY from C on a 128 MiB Q35 PC in QEMU or follow the Arm startup checkpoint.'
+  'Mega-DOS is an open-source OS for x86-64 and ARM64 UEFI machines. Build a C compiler on Q35 in QEMU or follow the Arm startup checkpoint.'
 export const siteAuthor = 'Mega-DOS contributors'
 export const webmaster = 'webmaster@mega-dos.dev'
 export const security = {
@@ -20,12 +20,14 @@ export const homeArtwork = '/assets/workstation.webp'
 // Only index illustrations readers can see. Some artwork appears only on share cards.
 export function articleImages(doc: { html: string; image?: string; hero_alt?: string }) {
   const $ = load(doc.html, null, false)
-  const images = new Set<string>()
-  if (doc.hero_alt && doc.image) images.add(doc.image)
+  const images = new Map<string, string>()
+  if (doc.hero_alt && doc.image) images.set(doc.image, doc.hero_alt)
   for (const img of $('img[src^="/assets/"]')) {
-    if ($(img).attr('alt')?.trim()) images.add($(img).attr('src')!)
+    const src = $(img).attr('src')!
+    const alt = $(img).attr('alt')?.trim()
+    if (alt && !images.has(src)) images.set(src, alt)
   }
-  return [...images]
+  return images
 }
 
 export function iso(date: Date | string) {

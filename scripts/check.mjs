@@ -105,6 +105,11 @@ function checkMeta(path, $) {
       artwork.startsWith('/assets/') && existsSync('dist' + artwork),
       'Missing art for ' + path,
     )
+  const illustration = $('article img')
+    .filter((_, img) => $(img).attr('src') === artwork && Boolean($(img).attr('alt')?.trim()))
+    .first()
+  if (illustration.length)
+    assert.equal(meta['og:image:alt'], schema.name + ' — ' + illustration.attr('alt').trim(), path)
   const hero = $('.post-hero')
   if (hero.length) assert(hero.attr('src') === artwork && hero.attr('alt')?.trim(), path)
   const home = path === '/'

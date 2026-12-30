@@ -20,7 +20,7 @@ export interface Props {
   published?: Date
   modified?: Date | string
   image?: string
-  images?: string[]
+  images?: ReadonlyMap<string, string>
   hero_alt?: string
   tags?: string[]
   archive?: boolean
@@ -38,7 +38,7 @@ const {
   published,
   modified,
   image: artwork,
-  images = [],
+  images = new Map<string, string>(),
   hero_alt,
   tags = [],
   archive,
@@ -58,7 +58,8 @@ const card = new URL('/assets/cards/' + key + '.png', Astro.site)
 if (path === '/')
   card.searchParams.set('v', createHash('sha256').update(siteTagline).digest('hex').slice(0, 12))
 const image = card.href
-const alt = name + ' — ' + (hero_alt ?? 'Mega-DOS computer at sunset')
+const artworkAlt = artwork ? images.get(artwork) : undefined
+const alt = name + ' — ' + (artworkAlt ?? 'Mega-DOS computer at sunset')
 const article = type === 'BlogPosting' || type === 'TechArticle'
 const contributors = {
   '@type': 'Organization',
@@ -89,7 +90,7 @@ const breadcrumb = {
     item: new URL(href, Astro.site).href,
   })),
 }
-const illustrations = path === '/' ? [homeArtwork] : images
+const illustrations = path === '/' ? [homeArtwork] : [...images.keys()]
 const schema = {
   '@context': 'https://schema.org',
   '@type': type,
