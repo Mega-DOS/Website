@@ -232,6 +232,7 @@
 /design/specs/09/#n2--from-source-to-a-program-unit
 /design/specs/09/#n3--what-must-pass-before-publication
 /design/specs/09/#n4--choosing-the-bootstrap-compiler
+/design/specs/09/#n4--the-native-c23-compiler
 /design/specs/09/#n5--proving-independence
 /design/specs/09/#one-suite-two-builds
 /design/specs/09/#proposed-assembler-directives-and-coff-records
