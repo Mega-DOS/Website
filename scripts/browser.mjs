@@ -30,6 +30,7 @@ try {
     '/blog/the-program-returned-29/',
     '/blog/i-broke-copy/',
     '/blog/i-deleted-the-compiler/',
+    '/blog/two-files-one-program/',
     '/blog/topics/field-notes/',
     '/blog/topics/',
     '/blog/topics/stage-0/',

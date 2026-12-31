@@ -100,3 +100,6 @@ Rebuild the seeds in `Buildchain-reviewed` using the writer in `Core-cc65`.
 The new compiler accepts small integer functions. It cannot yet read its
 own source. The [three-boot rebuild](/docs/stage-0/#self-hosting) uses
 the separate Stage 0 compiler.
+
+For the follow-on test, see [how the guest links two C sources](/docs/stage-0/#linking-two-c-sources).
+That test uses its own pinned compiler and ordinary AS and LD.

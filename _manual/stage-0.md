@@ -1,10 +1,10 @@
 ---
 title: Inside Stage 0
-seo_description: Follow Mega-DOS from UEFI exit to the monitor prompt. Learn how the compiler, assembler and linker pass a program through guest memory on Q35.
+seo_description: Follow Mega-DOS from UEFI exit to the monitor prompt. See how the guest compiler, assembler and linker build a program from two C sources in memory.
 description: Follow a boot from firmware exit to rebuilding the tools.
 group: Learn
 order: 20
-date: 2026-12-30
+date: 2026-12-31
 author: Mega-DOS contributors, co-authored with OpenAI Codex
 icon: chip
 featured: true
@@ -163,7 +163,7 @@ for COPY. Each tool gets a separate turn on the guest CPU.
 | --- | --- | --- |
 | Compiler (CC) | C source | Assembly text |
 | Assembler (AS) | Assembly text | One object file |
-| Linker (LD) | The object file | A runnable program |
+| Linker (LD) | One object file or a collection of objects | A runnable program |
 
 The monitor owns the [buffers](#monitor-buffer). When AS exits, the kernel
 can reclaim its stack while the object stays available to LD. If you
@@ -172,6 +172,23 @@ interrupt the link, you can [try again with the same object](https://github.com/
 [Build COPY from C](/docs/native-copy/) and give the linker’s output
 buffer directly to [`run`](/docs/commands/#run). The guest has everything
 it needs to execute the program.
+
+### Linking two C sources
+
+What if a function lives in a second file? Give the guest compiler two
+C buffers. Each starts with `#pragma megados role program` so the
+assembler emits an ordinary program object. The caller's object carries
+an unresolved reference to `helper`. The second object defines it.
+[`objects`](/docs/commands/#objects) collects both guest buffers for LD.
+The linker resolves the call and writes a program that the monitor can run.
+
+The [maintained two-source test](https://github.com/Mega-DOS/Core/blob/4feeb1390bf4771c88097ef5aa434cc3a6f0e565/docs/test/two-source.md)
+gets **42**, uploads only a changed helper, and gets **43**. It checks
+that the caller object is identical and that rejected links leave the
+last good programs runnable. QEMU 10.0.12 and 11.2.0 produced the same
+97 checked files. The host supplies the original sources and drives the
+test over serial. Compilation, assembly, collection, linking and execution
+all happen in guest memory.
 
 ## Self-hosting
 

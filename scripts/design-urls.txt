@@ -72,6 +72,10 @@
 /design/adr/0017/#keep-reply-tokens-separate-from-grant-handles
 /design/adr/0018/
 /design/adr/0018/#keep-a-childs-grants-out-of-the-launcher
+/design/adr/0019/
+/design/adr/0019/#give-each-live-pipeline-its-own-job
+/design/adr/0020/
+/design/adr/0020/#enforce-block-grants-in-the-controller-driver
 /design/specs/01/
 /design/specs/01/#01--jobs-and-memory
 /design/specs/01/#acceptance-cases
@@ -94,6 +98,7 @@
 /design/specs/02/
 /design/specs/02/#02--reference-machine
 /design/specs/02/#acceptance-cases
+/design/specs/02/#authorizing-the-first-write
 /design/specs/02/#first-local-display
 /design/specs/02/#from-the-bootstrap-system-to-stage-1
 /design/specs/02/#m1--requirements-for-every-port
@@ -194,6 +199,7 @@
 /design/specs/07/#commands-and-serial-transfer
 /design/specs/07/#draining-a-service
 /design/specs/07/#endpoints-and-connection-grants
+/design/specs/07/#enforcing-block-grants
 /design/specs/07/#interruption-outcomes
 /design/specs/07/#k1--what-stays-in-the-kernel
 /design/specs/07/#k2--from-handoff-to-the-first-independent-read
@@ -208,6 +214,7 @@
 /design/specs/07/#path-6-balances
 /design/specs/07/#placing-and-starting-a-replacement
 /design/specs/07/#priority-and-authority
+/design/specs/07/#progress-on-a-live-pipe
 /design/specs/07/#proposed-first-scheduler
 /design/specs/07/#queue-order-and-storage
 /design/specs/07/#reading-and-sealing-results
@@ -228,6 +235,7 @@
 /design/specs/08/#08--disk-and-recovery
 /design/specs/08/#acceptance-cases
 /design/specs/08/#allocation-groups-and-pressure
+/design/specs/08/#authorizing-disk-extents
 /design/specs/08/#background-scrubbing
 /design/specs/08/#bootstrap-files
 /design/specs/08/#d1--what-moves-together
@@ -291,6 +299,7 @@
 /design/specs/10/#e4--opening-a-file-and-starting-a-program
 /design/specs/10/#e5--when-a-service-fails
 /design/specs/10/#exploring-a-system-view-across-snapshots
+/design/specs/10/#following-one-pair-of-ends
 /design/specs/10/#inspection-and-info
 /design/specs/10/#interface-definition-language
 /design/specs/10/#interfaces-as-types
@@ -308,6 +317,7 @@
 /design/specs/10/#proposed-object-manager
 /design/specs/10/#proposed-resident-services
 /design/specs/10/#protocols-and-swift-clients
+/design/specs/10/#starting-a-pipeline
 /design/specs/10/#what-is-an-object
 /design/specs/10/#when-indices-expire
 /design/specs/11/
@@ -323,12 +333,15 @@
 /design/specs/11/#three-relationships
 /design/specs/12/
 /design/specs/12/#12--streams-and-pipes
+/design/specs/12/#acceptance-cases
 /design/specs/12/#backpressure-and-atomic-writes
 /design/specs/12/#byte-operations
 /design/specs/12/#closure-and-failure
 /design/specs/12/#independent-results
 /design/specs/12/#live-pipes
 /design/specs/12/#names-and-redirection
+/design/specs/12/#pipeline-results
+/design/specs/12/#pipeline-wiring
 /design/specs/12/#presentation
 /design/specs/12/#standard-roles
 /design/specs/13/

@@ -57,6 +57,10 @@
 /blog/topics/the-meta/
 /blog/topics/the-meta/feed.xml
 /blog/topics/the-meta/rss.xml
+/blog/two-files-one-program/
+/blog/two-files-one-program/#follow-the-call
+/blog/two-files-one-program/#what-else-is-ready-to-try
+/blog/two-files-one-program/#what-would-make-this-a-workstation
 /blog/where-did-42-mib-of-my-ram-go/
 /blog/where-did-42-mib-of-my-ram-go/#lets-scribble-all-over-them
 /blog/where-did-42-mib-of-my-ram-go/#what-did-we-do-with-it
@@ -144,6 +148,7 @@
 /docs/stage-0/#building-a-program-in-memory
 /docs/stage-0/#firmware-handoff
 /docs/stage-0/#giving-up-the-machine
+/docs/stage-0/#linking-two-c-sources
 /docs/stage-0/#machine-monitor
 /docs/stage-0/#monitor-buffer
 /docs/stage-0/#physical-frames
