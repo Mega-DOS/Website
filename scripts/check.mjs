@@ -128,7 +128,7 @@ function checkMeta(path, $) {
     home,
     hero: !!hero.length,
     title: home ? schema.headline : name.replace(/^(Spec|ADR) \d+ · /, ''),
-    label: home ? 'Stage 0 / In development' : (meta['article:section'] ?? 'Project'),
+    label: home ? 'Early work / In development' : (meta['article:section'] ?? 'Project'),
   })
   if (['BlogPosting', 'TechArticle'].includes(schema['@type'])) {
     if (schema.creditText !== undefined) {

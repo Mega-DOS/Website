@@ -14,40 +14,46 @@ const docs = await manual()
     <div class="wrap">
       <div class="intro">
         <p class="eyebrow">
-          <span></span>Stage 0 <b>/</b> In development
+          <span></span>Early work <b>/</b> In development
         </p>
         <h1>
           <img src="/assets/title.svg" width="548" height="108" alt="Mega-DOS" />
         </h1>
         <p class="pitch">
-          {siteTagline}. Our goal is a system you can understand,
-          take apart and rebuild offline.
+          {siteTagline}. Sit down, get to work, and keep a machine
+          you can repair and rebuild yourself.
         </p>
         <div class="actions">
           <a class="button" href="#vision-title">
             Take the tour <Icon name="arrow" />
           </a>
           <a class="button outline" href="/docs/quick-start/">
-            Boot Stage 0
+            Try the emulator
           </a>
         </div>
       </div>
     </div>
   </section>
-  <Vision />
   <section class="wrap today">
     <div>
       <h2>What works today</h2>
       <p>
-        On a 128&nbsp;MiB PC in QEMU, Mega-DOS can{' '}
+        Mega-DOS boots in the QEMU emulator. Use that emulator only, and keep
+        this development image off a real PC. On a 128&nbsp;MiB demonstration
+        machine it reaches a prompt. With tools brought over from another
+        computer, it can{' '}
         <a href="/docs/stage-0/#linking-two-c-sources">compile two C files</a>,
-        link them in memory and run the result.
+        link them in memory and run the result. Unsaved work at that prompt
+        disappears if the machine resets. An ARM64 machine can start in the
+        emulator and count its memory. The interactive prompt is on the
+        emulated PC.
       </p>
     </div>
     <a class="source" href="https://github.com/Mega-DOS/Core">
       <Icon name="code" /> View source
     </a>
   </section>
+  <Vision />
   <div class="wrap home">
     <section>
       <div class="section-title">
