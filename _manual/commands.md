@@ -125,11 +125,16 @@ It refuses incomplete data.
 
 ### objects
 
-`objects dest a b [c]` collects two or three complete, nonempty
-[monitor buffers](/docs/stage-0/#monitor-buffer) in order for the guest linker.
-Use distinct inputs and [create](#create) a separate empty destination.
-Allow 16 bytes beyond the input lengths for two objects or 20 for three.
-The total must fit both the destination and the 128 KiB limit.
+`objects dest a b [c [d]]` collects two, three or four objects in the
+order you name them. Use distinct, complete, nonempty
+[monitor buffers](/docs/stage-0/#monitor-buffer) for the inputs.
+
+[Create](#create) a separate empty destination. Add up the object
+lengths, then allow 16 extra bytes for two objects, 20 for three or
+24 for four. The total must fit both the destination and the 128 KiB
+limit. In the [four-object example](https://github.com/Mega-DOS/Core/blob/main/monitor/docs/operator.md#link-four-objects),
+`objects PACK A H D G` needs 1,018 bytes in `PACK` for 994 bytes of
+objects and 24 bytes of framing.
 
 A refusal leaves every buffer unchanged. On success, use the destination
 as the input to [run](#run) with LD. The linker checks the format, roles

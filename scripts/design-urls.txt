@@ -47,6 +47,7 @@
 /design/adr/0011/#keep-waiting-in-the-kernel-and-machine-state-in-the-port
 /design/adr/0012/
 /design/adr/0012/#prefer-progressive-extension
+/design/adr/0012/#start-with-a-narrow-policy
 /design/adr/0012/#the-removal-test
 /design/adr/0012/#where-to-stop
 /design/adr/0013/
@@ -76,6 +77,8 @@
 /design/adr/0019/#give-each-live-pipeline-its-own-job
 /design/adr/0020/
 /design/adr/0020/#enforce-block-grants-in-the-controller-driver
+/design/adr/0021/
+/design/adr/0021/#keep-a-verified-toolset-on-a-small-native-workspace
 /design/specs/01/
 /design/specs/01/#01--jobs-and-memory
 /design/specs/01/#acceptance-cases
@@ -110,6 +113,7 @@
 /design/specs/02/#p1--two-workloads-to-demonstrate
 /design/specs/02/#stage-0--self-hosting-tools
 /design/specs/02/#when-the-test-kernel-fails
+/design/specs/02/#when-the-tools-exceed-ram
 /design/specs/03/
 /design/specs/03/#03--installation-trust
 /design/specs/03/#acceptance-cases
@@ -188,6 +192,7 @@
 /design/specs/06/#integer-types
 /design/specs/06/#objective-c23-in-the-executive
 /design/specs/06/#pointers-unions-and-structures
+/design/specs/06/#removing-a-component
 /design/specs/06/#stage-0-critical-components
 /design/specs/06/#stage-1-language-evidence
 /design/specs/06/#static-stack-bounds
@@ -228,6 +233,7 @@
 /design/specs/07/#sponsoring-a-service-call
 /design/specs/07/#stopping-and-replacing-a-driver
 /design/specs/07/#the-monitor-job
+/design/specs/07/#the-workspace-client
 /design/specs/07/#two-reasons-to-run-promptly
 /design/specs/07/#waits-and-faults
 /design/specs/07/#worker-loss-and-service-teardown
@@ -244,6 +250,7 @@
 /design/specs/08/#d12--atomic-saves-by-default
 /design/specs/08/#d13--access-sharing-and-visibility
 /design/specs/08/#d14--checksums-and-redundant-metadata
+/design/specs/08/#d15--first-writable-workspace
 /design/specs/08/#d2--what-the-bootstrap-must-understand
 /design/specs/08/#d3--what-must-survive-interruption
 /design/specs/08/#d4--projecting-properties-from-typed-streams
@@ -252,14 +259,17 @@
 /design/specs/08/#d7--proposed-file-records
 /design/specs/08/#d8--proposed-copy-on-write-layout
 /design/specs/08/#d9--proposed-use-of-reparse-tags
+/design/specs/08/#disk-and-operations
 /design/specs/08/#finding-a-native-volume
 /design/specs/08/#metadata-protection-by-role
 /design/specs/08/#open-and-transaction-lifetimes
 /design/specs/08/#proposed-directory-reparse-point
+/design/specs/08/#publication-and-recovery
 /design/specs/08/#publishing-changes
 /design/specs/08/#reclaiming-shared-blocks
 /design/specs/08/#restoring-a-project-with-disposable-output
 /design/specs/08/#restoring-namespace-bindings
+/design/specs/08/#retaining-a-working-set
 /design/specs/08/#save-receipts
 /design/specs/08/#snapshot-boundary
 /design/specs/08/#vm-dataset
@@ -271,6 +281,7 @@
 /design/specs/09/#building-the-first-workstation
 /design/specs/09/#explicit-stack-budgets
 /design/specs/09/#generating-service-interfaces
+/design/specs/09/#local-replacement-inventory
 /design/specs/09/#n1--a-build-on-the-workstation
 /design/specs/09/#n2--from-source-to-a-program-unit
 /design/specs/09/#n3--what-must-pass-before-publication
@@ -281,6 +292,7 @@
 /design/specs/09/#proposed-assembler-directives-and-coff-records
 /design/specs/09/#reproducible-output
 /design/specs/09/#required-stack-bounds
+/design/specs/09/#selecting-a-working-toolset
 /design/specs/09/#selecting-objects-and-library-members
 /design/specs/09/#source-checks-and-publication
 /design/specs/09/#stage-0--replacing-the-tools
