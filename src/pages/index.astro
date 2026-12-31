@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro'
+import Vision from '../components/Vision.astro'
 import Icon from '../components/Icon.astro'
 import PostRow from '../components/PostRow.astro'
 import DocRow from '../components/DocRow.astro'
@@ -19,19 +20,33 @@ const docs = await manual()
           <img src="/assets/title.svg" width="548" height="108" alt="Mega-DOS" />
         </h1>
         <p class="pitch">
-          {siteTagline}. On a 128&nbsp;MiB PC in QEMU, Mega-DOS can compile two C files,
-          link them in memory and run the result.
+          {siteTagline}. Our goal is a system you can understand,
+          take apart and rebuild offline.
         </p>
         <div class="actions">
-          <a class="button" href="/docs/quick-start/">
-            Get started <Icon name="arrow" />
+          <a class="button" href="#vision-title">
+            Take the tour <Icon name="arrow" />
           </a>
-          <a class="button outline" href="https://github.com/Mega-DOS/Core">
-            <Icon name="code" /> View source
+          <a class="button outline" href="/docs/quick-start/">
+            Boot Stage 0
           </a>
         </div>
       </div>
     </div>
+  </section>
+  <Vision />
+  <section class="wrap today">
+    <div>
+      <h2>What works today</h2>
+      <p>
+        On a 128&nbsp;MiB PC in QEMU, Mega-DOS can{' '}
+        <a href="/docs/stage-0/#linking-two-c-sources">compile two C files</a>,
+        link them in memory and run the result.
+      </p>
+    </div>
+    <a class="source" href="https://github.com/Mega-DOS/Core">
+      <Icon name="code" /> View source
+    </a>
   </section>
   <div class="wrap home">
     <section>
@@ -64,3 +79,18 @@ const docs = await manual()
     </section>
   </div>
 </Site>
+<style>
+  .today {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-top: 2rem;
+  }
+  .today p { margin-top: .6rem; font-size: 1.1rem; text-wrap: pretty }
+  .today p a { text-decoration: underline; text-underline-offset: .2em }
+  .today a { color: var(--cyan) }
+  .today a:hover { color: var(--pink) }
+  .source { display: inline-flex; align-items: center; gap: .6em; font: 600 .95rem var(--mono) }
+</style>

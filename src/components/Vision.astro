@@ -1,0 +1,173 @@
+---
+// Concept screens by Mega-DOS contributors and OpenAI Codex.
+import Icon from './Icon.astro'
+---
+<section class="wrap vision" id="vision-title" aria-labelledby="vision-label">
+  <h2 class="eyebrow" id="vision-label">The vision <b>/</b> Concept screens</h2>
+  <div class="preamble">
+    <p>
+      We’re designing a new architecture for personal computing, drawing on
+      the best ideas we’ve found in systems from DOS to Plan&nbsp;9.
+    </p>
+    <p>
+      <strong>These screens show where we want to go.</strong>
+      Today you can <a href="/docs/quick-start/">boot the Stage 0 monitor</a> in QEMU.
+      We’ve got a long, <em>long</em> way to go.
+    </p>
+  </div>
+  <div class="scene">
+    <div>
+      <h3>A small immutable core that doesn’t get in the way.</h3>
+      <p>
+        We expect most of the apps we ship to live outside the read-only system.
+        Say you replace our drawing program with one you like better.
+        Six months and a system update later, ours should still be gone.
+      </p>
+      <a href="/docs/vision/">Explore the Mega-DOS vision <Icon name="arrow" /></a>
+    </div>
+    <figure aria-label="Concept view of a system update with the owner’s applications and files preserved">
+      <header>Installation <span>System update</span></header>
+      <dl>
+        <dt>System</dt><dd>Release B · ready to try<br />Release A · current</dd>
+        <dt>Machine</dt><dd>My editor<br />My paint program</dd>
+        <dt>Personal</dt><dd>Pictures / Sunset</dd>
+      </dl>
+    </figure>
+  </div>
+  <div class="scene writing">
+    <div>
+      <h3>Keep your place.</h3>
+      <p>
+        You’re writing a utility to count the colours in your sunset. The compiler
+        hangs. Bring up the DOS prompt, stop the job and go right back to the line
+        you were typing. That should work on one CPU with 128&nbsp;MiB of RAM and swap turned off.
+      </p>
+      <a href="/docs/vision/#a-day-at-the-prompt">Follow a build through DOS <Icon name="arrow" /></a>
+    </div>
+    <figure class="editor" aria-label="Editor with an unsaved change and a cancelled build">
+      <header>Editor <span>COLOURS.C · modified</span></header>
+      <pre><b>unsigned</b> colours = 0;
+
+<b>for</b> (int i = 0; i &lt; n; ++i)
+    colours += is_new(pixel[i]);
+
+// Handle indexed colour<i></i></pre>
+      <footer>Build cancelled <span>Draft open</span></footer>
+    </figure>
+  </div>
+  <div class="scene">
+    <div>
+      <h3>Take the desktop off.</h3>
+      <p>
+        We want to start with a complete text system and build a graphical
+        desktop on top. Take away the window manager and you should still
+        be able to run your colour counter, edit its source and even rebuild
+        Mega-DOS offline.
+      </p>
+      <a href="/docs/vision/#how-far-do-you-want-to-go">See how the system grows <Icon name="arrow" /></a>
+    </div>
+    <figure class="desktop" aria-label="A future desktop with the same picture open beside a DOS prompt">
+      <header>Pictures <span>Sunset</span></header>
+      <div class="picture"><div class="sun"></div></div>
+      <div class="prompt"><header>DOS</header><pre>&gt; colours sunset
+256 colours
+&gt; <i></i></pre></div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .vision { padding-block: clamp(2rem, 5vw, 5rem) 1rem }
+  .preamble, .scene {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 9%;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .preamble { margin-top: 1rem; padding-bottom: 2rem; font-size: 1.1rem }
+  .preamble p:first-child { font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.4; font-weight: 500 }
+  .preamble p + p { color: var(--muted) }
+  .preamble strong { color: var(--text); display: block }
+  .preamble a { text-decoration: underline; text-underline-offset: .2em }
+  .scene { padding-block: clamp(2.5rem, 4vw, 4rem) }
+  .writing figure { order: -1 }
+  h3 { font-size: clamp(1.9rem, 3vw, 3rem); line-height: 1.1; text-wrap: balance }
+  p { text-wrap: pretty }
+  .scene p { margin-block: 1.1rem; font-size: 1.13rem; color: var(--muted); max-width: 44ch }
+  .scene a { display: inline-flex; align-items: center; gap: .6em; font: 600 .95rem var(--mono) }
+  a { color: var(--cyan) }
+  a:hover { color: var(--pink) }
+  figure {
+    margin: 0;
+    position: relative;
+    font: 400 clamp(.78rem, 1.17vw, 1.05rem)/1.55 var(--mono);
+    background: #161244;
+    border: 2px solid #9b8adb;
+    box-shadow: .45em .45em #392a6d;
+  }
+  header, footer {
+    display: flex;
+    justify-content: space-between;
+    padding: .4em .85em;
+    font-weight: 600;
+    background: var(--cyan);
+    color: #17113c;
+  }
+  dl { display: grid; grid-template-columns: auto 1fr; row-gap: .9em; margin: 1.25em }
+  dt { padding-right: 1.4em; font-weight: 600 }
+  dd { margin: 0 }
+  dt:first-of-type, dd:first-of-type { border-bottom: 1px dashed #978bcc; padding-bottom: .9em }
+  dt, pre b { color: var(--peach) }
+  pre { margin: 0; padding: 1.25em; font: inherit }
+  i { display: inline-block; background: var(--cyan); width: .6em; height: 1em; vertical-align: middle }
+  .editor header { background: var(--pink) }
+  footer { background: #362673; color: var(--text) }
+  .desktop { background: #382474; padding-bottom: 1.35em }
+  .picture {
+    position: relative;
+    width: 64%;
+    height: 11em;
+    margin: 1.25em 0 2.5em 1.25em;
+    border: 2px solid #ffc2df;
+    background: linear-gradient(#402385, #ef6097 50%, #ffaf71 64%, #9f3ca4 64%, #221860);
+  }
+  .sun {
+    position: absolute;
+    width: 28%;
+    aspect-ratio: 1;
+    bottom: 36%;
+    left: 25%;
+    border-radius: 50%;
+    background: linear-gradient(#ffe491, #ff9d70);
+    mask-image: repeating-linear-gradient(#000 0 9%, transparent 9% 11%);
+  }
+  .picture::before, .picture::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .picture::before {
+    top: 64%;
+    background:
+      repeating-linear-gradient(transparent 0 6%, #311969 6% 10%),
+      linear-gradient(90deg, transparent 23%, #ff7a96 34%, #ffd585 39%, #ff7a96 44%, transparent 55%);
+  }
+  .picture::after {
+    background: #261452;
+    clip-path: polygon(0 34%, 12% 51%, 16% 48%, 29% 64%, 48% 64%,
+      62% 51%, 68% 56%, 100% 21%, 100% 64%, 0 64%);
+  }
+  .prompt { position: absolute; bottom: 1em; right: 1em; width: 56%; background: #100e29; border: 2px solid var(--cyan) }
+  .prompt pre { padding: .65em }
+  @media (max-width: 800px) {
+    .preamble, .scene { grid-template-columns: minmax(0, 1fr) }
+    .preamble { gap: 1rem }
+    .scene { padding-block: 2rem }
+    .writing figure { order: initial }
+    .vision { max-width: 33rem }
+    figure { font-size: clamp(.69rem, 3.1vw, 1rem) }
+    dt { padding-right: .85em }
+    dl { margin: 1em }
+  }
+</style>

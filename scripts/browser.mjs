@@ -39,6 +39,7 @@ try {
     '/security/',
     '/docs/',
     '/docs/quick-start/',
+    '/docs/vision/',
     '/docs/display/',
     '/docs/arm-checkpoint/',
     '/docs/stage-0/',

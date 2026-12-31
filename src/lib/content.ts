@@ -3,9 +3,9 @@ import { load } from 'cheerio'
 import { groupPosts } from './archives'
 
 export const siteName = 'Mega-DOS'
-export const siteTagline = 'An open-source OS for 64-bit ARM and Intel UEFI systems'
+export const siteTagline = 'An open-source OS for x86-64 and ARM64 UEFI systems'
 export const siteDescription =
-  'Mega-DOS is an open-source OS for x86-64 and ARM64 UEFI machines. Build a C compiler on Q35 in QEMU or follow the Arm startup checkpoint.'
+  'Mega-DOS is an open-source OS for x86-64 and ARM64 UEFI machines. Explore the plans for a self-hosting workstation or boot the Stage 0 monitor in QEMU.'
 export const siteAuthor = 'Mega-DOS contributors'
 export const webmaster = 'webmaster@mega-dos.dev'
 export const security = {

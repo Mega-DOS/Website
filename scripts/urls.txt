@@ -1,4 +1,6 @@
 /
+/#vision-label
+/#vision-title
 /404.html
 /blog/
 /blog/but-why-tho/
@@ -158,6 +160,14 @@
 /docs/stage-0/#self-hosting
 /docs/stage-0/#where-the-devices-are
 /docs/stage-0/#who-can-write-to-ram
+/docs/vision/
+/docs/vision/#a-day-at-the-prompt
+/docs/vision/#a-small-immutable-core-that-doesnt-get-in-the-way
+/docs/vision/#change-the-operating-system
+/docs/vision/#how-far-do-you-want-to-go
+/docs/vision/#look-inside-a-file
+/docs/vision/#which-file-did-you-mean
+/docs/vision/#why-128-mib
 /feed.xml
 /feeds/
 /feeds/#blog
