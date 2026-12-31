@@ -3,9 +3,9 @@ import { load } from 'cheerio'
 import { groupPosts } from './archives'
 
 export const siteName = 'Mega-DOS'
-export const siteTagline = 'An open-source OS for x86-64 and ARM64 UEFI systems'
+export const siteTagline = 'A personal computer you can still understand'
 export const siteDescription =
-  'Mega-DOS is an open-source OS for x86-64 and ARM64 UEFI machines. Explore the plans for a self-hosting workstation or boot the Stage 0 monitor in QEMU.'
+  'Mega-DOS is a personal computer you should be able to understand, repair, and rebuild. Today it boots in an emulator and can compile and run small C programs.'
 export const siteAuthor = 'Mega-DOS contributors'
 export const webmaster = 'webmaster@mega-dos.dev'
 export const security = {

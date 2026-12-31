@@ -7,19 +7,21 @@ import TextSession from './architecture/TextSession.astro'
   <h2 class="eyebrow" id="vision-label">The vision <b>/</b> Concept screens</h2>
   <div class="preamble">
     <p>
-      Mega-DOS is our take on what DOS could have been. We’re designing
-      an architecture of our own, drawing on the best ideas we’ve found in the Amiga,
-      OpenVMS, Windows NT and Plan&nbsp;9.
+      Mega-DOS is a personal computer you should be able to understand,
+      repair and rebuild on the machine itself. In this project, DOS means
+      the whole base system: the protected core, the everyday services,
+      the command prompt and the tools.
     </p>
     <p>
-      <strong>These screens show where we want to go.</strong>
-      Today you can <a href="/docs/quick-start/">boot the Stage 0 monitor</a> in QEMU.
+      <strong>These screens show where we want to go:</strong>{' '}
+      a prompt, an editor, and later a desktop. Today you can{' '}
+      <a href="/docs/quick-start/">try Mega-DOS in the emulator</a>.
       We’ve got a long, <em>long</em> way to go.
     </p>
   </div>
   <div class="scene">
     <div>
-      <h3>A small immutable core that doesn’t get in the way.</h3>
+      <h3>A small protected core that doesn’t get in the way.</h3>
       <p>
         We expect most of the apps we ship to live outside the read-only system.
         Say you replace our drawing program with one you like better.
@@ -38,7 +40,7 @@ import TextSession from './architecture/TextSession.astro'
   </div>
   <div class="scene writing">
     <div>
-      <h3>Switch windows at the DOS prompt.</h3>
+      <h3>Switch windows at the prompt.</h3>
       <p>
         You’re writing a program to count the colors in your sunset. The compiler
         goes into an infinite loop on your only CPU. There’s no graphical desktop.
@@ -46,9 +48,8 @@ import TextSession from './architecture/TextSession.astro'
         back to <strong>Editor</strong>.
       </p>
       <p>
-        You choose which window gets the keyboard. The kernel can interrupt
-        the compiler to give another program a turn. That’s preemptive
-        multitasking, right at the command line.
+        You choose which window gets the keyboard. The system can interrupt
+        the compiler to give another program a turn, right at the command line.
       </p>
       <a href="/architecture/machine/">How you keep control <Icon name="arrow" /></a>
     </div>
@@ -63,7 +64,7 @@ import TextSession from './architecture/TextSession.astro'
         Which one will the compiler open?
       </p>
       <p>
-        By default, each job takes a snapshot of what names mean at launch.
+        By default, each job remembers what names meant when it started.
         The build remembers that <code>SRC:</code> meant Counter, even as the
         prompt uses the same name for Paint.
       </p>
