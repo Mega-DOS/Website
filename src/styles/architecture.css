@@ -1,0 +1,71 @@
+/* Inside Mega-DOS · Mega-DOS contributors and OpenAI Codex */
+.chapter { max-width: 58rem; padding-block: clamp(2.25rem, 5vw, 4rem) 5rem }
+.chapter > :is(header, .prose, footer) { max-width: 44rem; margin-inline: auto }
+.chapter header { margin-bottom: 1.6rem }
+.chapter .eyebrow { justify-content: start; flex-wrap: wrap }
+.chapter .eyebrow a:hover { color: var(--pink) }
+.chapter h1 { margin-top: .65rem }
+.chapter header + .prose { margin-block: 0 }
+.chapter .prose > p:first-child { text-wrap: pretty }
+.chapter .prose blockquote { font-size: 1.01rem; color: var(--muted) }
+.chapter .prose blockquote strong { color: var(--pink) }
+.chapter .prose details { border-block: 1px solid var(--border); padding-block: .85rem }
+.chapter .prose summary { cursor: pointer; font-weight: 600; color: var(--cyan) }
+.chapter .prose details p { margin-top: 1em }
+.chapter footer { margin-top: 3rem }
+.chapter footer .back { display: block; width: fit-content; margin: 1.6rem auto 0 }
+.lab {
+  margin: 2rem 0 2.5rem;
+  background: #13112c;
+  border: 1px solid #4c456d;
+  border-radius: 6px;
+  box-shadow: 0 5px #292244;
+  color: #e9e7ff;
+  --line: #524870;
+  --pad: clamp(.85rem, 3vw, 1.75rem);
+}
+.lab figcaption {
+  padding: .8rem var(--pad);
+  background: #251f44;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.lab figcaption small { font: 600 .8rem var(--mono); color: var(--peach) }
+.lab fieldset { margin: 0; border: none; min-width: 0; padding: 0 }
+.lab .choices { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.15rem }
+.lab legend { font-size: .95rem; font-weight: 600; margin-bottom: .5rem; padding: 0 }
+.lab label { cursor: pointer; display: flex; gap: .55em; align-items: center; line-height: 1.35 }
+.lab input { margin: 0; accent-color: var(--cyan); width: 1em; height: 1em; flex: none }
+.lab .choices label {
+  border: 1px solid #706395;
+  border-radius: 3px;
+  padding: .52em .85em;
+  min-height: 2.65rem;
+  font: 600 .9rem var(--mono);
+}
+.lab .choices label:hover { border-color: var(--cyan) }
+.lab .choices label:has(:checked) { background: #123641; border-color: var(--cyan); color: var(--cyan) }
+.lab label:has(:focus-visible) { outline: 2px solid var(--peach); outline-offset: 3px }
+.lab code { font: .93em var(--mono); color: var(--cyan); overflow-wrap: anywhere }
+.lab .panel { padding: var(--pad) }
+.lab .result { padding: 1rem var(--pad); border-top: 1px solid var(--line); background: #0d0d20 }
+.lab .result strong { color: var(--cyan) }
+.lab .result p { max-width: 76ch }
+.lab .result .clone { margin-top: .4rem }
+.lab .trace {
+  background-color: #0b0b20;
+  background-image: radial-gradient(#302752 1px, transparent 1px);
+  background-size: 15px 15px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 600px) {
+  .chapter .eyebrow { gap: .5em }
+  .lab .choices label { font-size: .82rem; padding-inline: .6em }
+  .lab .panel { font-size: .95rem }
+}

@@ -64,4 +64,13 @@ const design = defineCollection({
     toc: z.array(z.object({ id: label, label })),
   }),
 })
-export const collections = { posts, manual, design }
+const architecture = defineCollection({
+  loader: glob({ base: './_architecture', pattern: '*.md' }),
+  schema: common.extend({
+    description: label,
+    date: z.coerce.date(),
+    order: z.number().int().positive(),
+    icon: z.enum(['monitor', 'chip', 'disk', 'folder']),
+  }),
+})
+export const collections = { posts, manual, design, architecture }

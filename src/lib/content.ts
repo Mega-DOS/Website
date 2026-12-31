@@ -33,7 +33,7 @@ export function articleImages(doc: { html: string; image?: string; hero_alt?: st
 export function iso(date: Date | string) {
   return new Date(date).toISOString().replace('.000Z', '+00:00')
 }
-function htmlOf(entry: CollectionEntry<'posts' | 'manual' | 'design'>) {
+function htmlOf(entry: CollectionEntry<'posts' | 'manual' | 'design' | 'architecture'>) {
   if (!entry.rendered?.html) throw Error('Missing rendered Markdown: ' + entry.id)
   return entry.rendered.html
 }
@@ -80,6 +80,19 @@ export async function manual() {
   return docs
 }
 export type Manual = Awaited<ReturnType<typeof manual>>[number]
+
+export const bookCover = '/assets/inside-mega-dos.webp'
+
+export async function chapters() {
+  return (await getCollection('architecture'))
+    .map((entry) => ({
+      ...entry.data,
+      slug: entry.id,
+      url: '/architecture/' + entry.id + '/',
+      html: htmlOf(entry),
+    }))
+    .sort((a, b) => a.order - b.order)
+}
 
 export async function design() {
   return (await getCollection('design'))

@@ -1,0 +1,54 @@
+---
+import type { InferGetStaticPropsType } from 'astro'
+import Site from '../../layouts/Site.astro'
+import Pager from '../../components/Pager.astro'
+import DateStamp from '../../components/DateStamp.astro'
+import TextSession from '../../components/architecture/TextSession.astro'
+import Machine from '../../components/architecture/Machine.astro'
+import Names from '../../components/architecture/Names.astro'
+import Disk from '../../components/architecture/Disk.astro'
+import Datasets from '../../components/architecture/Datasets.astro'
+import { chapters } from '../../lib/content'
+import '../../styles/architecture.css'
+
+export async function getStaticPaths() {
+  const book = await chapters()
+  return book.map((page, index) => ({
+    params: { chapter: page.slug },
+    props: { page, previous: book[index - 1], next: book[index + 1] },
+  }))
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+const { page, previous, next } = Astro.props
+const figures = new Map([
+  ['session', TextSession],
+  ['machine', Machine],
+  ['names', Names],
+  ['disk', Disk],
+  ['datasets', Datasets],
+])
+// Keep the book in Markdown. Each marker places a working illustration between paragraphs.
+const parts = page.html.split(/<!--\s*figure:([\w-]+)\s*-->/)
+---
+<Site section="Architecture" type="TechArticle" title={page.title}
+  label={'Inside Mega-DOS / Chapter ' + page.order}
+  description={page.description} author={page.author} modified={page.date}>
+  <article class="wrap chapter">
+    <header>
+      <p class="eyebrow"><a href="/architecture/">Inside Mega-DOS</a> <b>/</b> Chapter {page.order}</p>
+      <h1>{page.title}</h1>
+    </header>
+    {parts.map((part, index) => {
+      if (index % 2 === 0) return <div class="prose" set:html={part} />
+      const Diagram = figures.get(part)
+      if (!Diagram) throw Error('Unknown architecture illustration: ' + part)
+      return <Diagram />
+    })}
+    <footer>
+      <p class="byline">{page.author} · <DateStamp date={page.date} /></p>
+      <Pager label="Chapters" previous={previous} next={next} />
+      <a class="back" href="/architecture/">All chapters</a>
+    </footer>
+  </article>
+</Site>

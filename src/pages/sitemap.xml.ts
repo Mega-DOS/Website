@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { articleImages, blog, manual, design, homeArtwork, iso, security } from '../lib/content'
+import { articleImages, blog, bookCover, chapters, manual, design, homeArtwork, iso, security } from '../lib/content'
 import { xml } from '../lib/feeds'
 
 export const GET: APIRoute = async ({ site }) => {
@@ -17,11 +17,12 @@ export const GET: APIRoute = async ({ site }) => {
     body.push('<url>' + fields.join('') + '</url>')
   }
   add('/', undefined, [homeArtwork])
+  add('/architecture/', undefined, [bookCover])
   add(security.url)
   for (const path of ['/blog/', '/blog/topics/', '/blog/tags/', '/docs/', '/design/', '/feeds/'])
     add(path)
   for (const group of archives) add(group.url)
-  for (const doc of [...posts, ...(await manual())])
+  for (const doc of [...posts, ...(await manual()), ...(await chapters())])
     add(doc.url, doc.last_modified_at ?? doc.date, [...articleImages(doc).keys()])
   for (const doc of await design()) add(doc.url, doc.modified)
   return new Response(body.join('\n') + '\n</urlset>\n', {

@@ -1,0 +1,123 @@
+---
+import Site from '../../layouts/Site.astro'
+import Icon from '../../components/Icon.astro'
+import Pixel from '../../components/Pixel.astro'
+import { bookCover, chapters } from '../../lib/content'
+
+const book = await chapters()
+const coverAlt = 'A pixel art PC with its monitor, case and motherboard lifted apart.'
+---
+<Site
+  type="CollectionPage"
+  section="Architecture"
+  title="Inside Mega-DOS"
+  description="An illustrated guide to the proposed Mega-DOS architecture. Follow a small C program through the microkernel, job namespaces and filesystem."
+  image={bookCover}
+  images={new Map([[bookCover, coverAlt]])}
+>
+  <article>
+    <header>
+      <img src={bookCover} width="1774" height="887" alt={coverAlt} fetchpriority="high" />
+      <div class="wrap">
+        <p class="eyebrow">Architecture <b>/</b> An illustrated guide</p>
+        <h1>Inside Mega-DOS</h1>
+        <p class="lead">
+          What could DOS have been? Switch text windows, stop a runaway
+          build and see a line of code exactly as the compiler saw it.
+        </p>
+        <a class="button" href={book[0].url}>Start reading <Icon name="arrow" /></a>
+      </div>
+    </header>
+    <div class="wrap contents">
+      <h2>Follow one program</h2>
+      <p>
+        The compiler says there’s a typo on line 12 of <code>COLORS.C</code>.
+        You fixed it ten seconds ago. Your prompt is in another project entirely.
+        Which file is it talking about? Follow the color counter from{' '}
+        <a href="/docs/vision/">the Vision</a> through our proposed workstation,
+        all the way from the keyboard to the disk.
+      </p>
+      <nav aria-label="Chapters">
+        {book.map((chapter) => (
+          <a class="doc-row" href={chapter.url}>
+            <Pixel name={chapter.icon} />
+            <div>
+              <small>Chapter {chapter.order}</small>
+              <strong>{chapter.title}</strong>
+              <p>{chapter.description}</p>
+            </div>
+            <Icon name="arrow" />
+          </a>
+        ))}
+      </nav>
+      <h2>What can you try today?</h2>
+      <p>
+        The illustrations simulate the design. We’re still building the workstation.
+        Each chapter points to something you can try in the{' '}
+        <a href="/docs/quick-start/">Stage 0 monitor</a>.
+      </p>
+      <dl>
+        <dt>Implemented</dt><dd>Runs on the setup we link to.</dd>
+        <dt>Specified</dt><dd>Behavior the design requires.</dd>
+        <dt>Proposed</dt><dd>One way to meet a requirement. Details may change.</dd>
+      </dl>
+      <p class="byline">Writing and illustrations by Mega-DOS contributors and OpenAI Codex.</p>
+    </div>
+  </article>
+</Site>
+
+<style>
+  header {
+    position: relative;
+    isolation: isolate;
+    background: #050418;
+    border-bottom: 1px solid var(--border);
+  }
+  header img {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    margin-inline: auto;
+    width: min(100%, 92rem);
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+    mask-image: linear-gradient(to right, transparent, black 44%);
+  }
+  header .wrap { padding-block: clamp(3rem, 5vw, 5rem) }
+  h1 { font-size: clamp(2.4rem, 5.2vw, 5rem); margin: .8rem 0 1rem }
+  .lead { font-size: clamp(1.12rem, 1.6vw, 1.5rem); max-width: min(36ch, 51%); text-wrap: pretty }
+  .button { margin-top: 1.7rem }
+  .contents { max-width: 50rem; padding-block: 3.2rem 5rem }
+  .contents > p:not(.byline) { font-size: 1.14rem; color: #dad8e9; margin-block: .8rem 1.5rem }
+  p a { color: var(--cyan); text-decoration: underline; text-underline-offset: .2em }
+  code { font: .92em var(--mono) }
+  nav { border-top: 1px solid var(--border); margin-bottom: 3rem }
+  .doc-row { padding-block: 1.6rem; gap: clamp(.7rem, 2vw, 1.6rem) }
+  .doc-row small { color: var(--pink); font: .82rem var(--mono) }
+  .doc-row strong { font-size: clamp(1.3rem, 2vw, 1.6rem); margin-block: .3rem }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.3rem; margin-bottom: 3rem }
+  dt { font: 600 .95rem/1.6 var(--mono); color: var(--peach) }
+  dd { margin: 0 }
+  @media (max-width: 760px) {
+    header .wrap { padding-block: 2.5rem; text-align: center }
+    header { display: flex; flex-direction: column-reverse }
+    header img {
+      position: static;
+      height: min(68vw, 20rem);
+      object-fit: cover;
+      object-position: right center;
+      width: min(76vw, 22rem);
+      mask-image: linear-gradient(to right, transparent, black 12%);
+    }
+    .lead { max-width: 34ch; margin: auto }
+    .eyebrow { font-size: .73rem; gap: .45rem }
+  }
+  @media (max-width: 470px) {
+    .doc-row { align-items: flex-start }
+    .doc-row :global(.pixel) { width: 1.8rem }
+    .doc-row :global(.icon) { align-self: center }
+    dl { grid-template-columns: 1fr; gap: .25rem }
+    dd { margin-bottom: .7rem }
+  }
+</style>

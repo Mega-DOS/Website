@@ -1,13 +1,15 @@
 ---
 // Concept screens by Mega-DOS contributors and OpenAI Codex.
 import Icon from './Icon.astro'
+import TextSession from './architecture/TextSession.astro'
 ---
 <section class="wrap vision" id="vision-title" aria-labelledby="vision-label">
   <h2 class="eyebrow" id="vision-label">The vision <b>/</b> Concept screens</h2>
   <div class="preamble">
     <p>
-      We’re designing a new architecture for personal computing, drawing on
-      the best ideas we’ve found in systems from DOS to Plan&nbsp;9.
+      Mega-DOS is our take on what DOS could have been. We’re designing
+      an architecture of our own, drawing on the best ideas we’ve found in the Amiga,
+      OpenVMS, Windows NT and Plan&nbsp;9.
     </p>
     <p>
       <strong>These screens show where we want to go.</strong>
@@ -36,32 +38,68 @@ import Icon from './Icon.astro'
   </div>
   <div class="scene writing">
     <div>
-      <h3>Keep your place.</h3>
+      <h3>Switch windows at the DOS prompt.</h3>
       <p>
-        You’re writing a utility to count the colours in your sunset. The compiler
-        hangs. Bring up the DOS prompt, stop the job and go right back to the line
-        you were typing. That should work on one CPU with 128&nbsp;MiB of RAM and swap turned off.
+        You’re writing a program to count the colors in your sunset. The compiler
+        goes into an infinite loop on your only CPU. There’s no graphical desktop.
+        Try switching to <strong>Prompt</strong>, canceling the build and switching
+        back to <strong>Editor</strong>.
       </p>
-      <a href="/docs/vision/#a-day-at-the-prompt">Follow a build through DOS <Icon name="arrow" /></a>
+      <p>
+        You choose which window gets the keyboard. The kernel can interrupt
+        the compiler to give another program a turn. That’s preemptive
+        multitasking, right at the command line.
+      </p>
+      <a href="/architecture/machine/">How you keep control <Icon name="arrow" /></a>
     </div>
-    <figure class="editor" aria-label="Editor with an unsaved change and a cancelled build">
-      <header>Editor <span>COLOURS.C · modified</span></header>
-      <pre><b>unsigned</b> colours = 0;
-
-<b>for</b> (int i = 0; i &lt; n; ++i)
-    colours += is_new(pixel[i]);
-
-// Handle indexed colour<i></i></pre>
-      <footer>Build cancelled <span>Draft open</span></footer>
-    </figure>
+    <TextSession />
   </div>
   <div class="scene">
+    <div>
+      <h3>Which COLORS.C?</h3>
+      <p>
+        Start a build in Counter. Switch the prompt to Paint before the
+        compiler even starts. Both projects have a <code>COLORS.C</code>.
+        Which one will the compiler open?
+      </p>
+      <p>
+        By default, each job takes a snapshot of what names mean at launch.
+        The build remembers that <code>SRC:</code> meant Counter, even as the
+        prompt uses the same name for Paint.
+      </p>
+      <p>
+        Your editor could also pin the exact revision you’re building.
+        When the compiler complains about a typo you just fixed, ask the
+        editor to show you line 12 as the compiler saw it.
+      </p>
+      <a href="/architecture/names/">Compare all three views <Icon name="arrow" /></a>
+    </div>
+    <figure class="views">
+      <header>Line 12 <span>SRC:COLORS.C</span></header>
+      <div>
+        <b>Prompt · current view</b>
+        <p>SRC: → Paint</p>
+        <code>set_palette(image);</code>
+      </div>
+      <div>
+        <b>Build · snapshot at launch</b>
+        <p>SRC: → Counter · pinned rev. 7</p>
+        <code>colors += <em>is_nwe</em>(pixel[i]);</code>
+      </div>
+      <div>
+        <b>Editor · latest save</b>
+        <p>SRC: → Counter · revision 8</p>
+        <code>colors += <em>is_new</em>(pixel[i]);</code>
+      </div>
+    </figure>
+  </div>
+  <div class="scene writing">
     <div>
       <h3>Take the desktop off.</h3>
       <p>
         We want to start with a complete text system and build a graphical
-        desktop on top. Take away the window manager and you should still
-        be able to run your colour counter, edit its source and even rebuild
+        desktop on top. Take away the graphical window manager and you should still
+        be able to run your color counter, edit its source and even rebuild
         Mega-DOS offline.
       </p>
       <a href="/docs/vision/#how-far-do-you-want-to-go">See how the system grows <Icon name="arrow" /></a>
@@ -69,8 +107,8 @@ import Icon from './Icon.astro'
     <figure class="desktop" aria-label="A future desktop with the same picture open beside a DOS prompt">
       <header>Pictures <span>Sunset</span></header>
       <div class="picture"><div class="sun"></div></div>
-      <div class="prompt"><header>DOS</header><pre>&gt; colours sunset
-256 colours
+      <div class="prompt"><header>DOS</header><pre>&gt; colors sunset
+256 colors
 &gt; <i></i></pre></div>
     </figure>
   </div>
@@ -91,10 +129,12 @@ import Icon from './Icon.astro'
   .preamble strong { color: var(--text); display: block }
   .preamble a { text-decoration: underline; text-underline-offset: .2em }
   .scene { padding-block: clamp(2.5rem, 4vw, 4rem) }
-  .writing figure { order: -1 }
+  .writing > :global(figure) { order: -1 }
   h3 { font-size: clamp(1.9rem, 3vw, 3rem); line-height: 1.1; text-wrap: balance }
   p { text-wrap: pretty }
   .scene p { margin-block: 1.1rem; font-size: 1.13rem; color: var(--muted); max-width: 44ch }
+  .scene strong { color: var(--text) }
+  .scene code { font: .92em var(--mono); color: var(--peach) }
   .scene a { display: inline-flex; align-items: center; gap: .6em; font: 600 .95rem var(--mono) }
   a { color: var(--cyan) }
   a:hover { color: var(--pink) }
@@ -106,7 +146,7 @@ import Icon from './Icon.astro'
     border: 2px solid #9b8adb;
     box-shadow: .45em .45em #392a6d;
   }
-  header, footer {
+  header {
     display: flex;
     justify-content: space-between;
     padding: .4em .85em;
@@ -118,11 +158,16 @@ import Icon from './Icon.astro'
   dt { padding-right: 1.4em; font-weight: 600 }
   dd { margin: 0 }
   dt:first-of-type, dd:first-of-type { border-bottom: 1px dashed #978bcc; padding-bottom: .9em }
-  dt, pre b { color: var(--peach) }
+  dt { color: var(--peach) }
   pre { margin: 0; padding: 1.25em; font: inherit }
   i { display: inline-block; background: var(--cyan); width: .6em; height: 1em; vertical-align: middle }
-  .editor header { background: var(--pink) }
-  footer { background: #362673; color: var(--text) }
+  .views div { --accent: var(--cyan); margin: 1.25em }
+  .views div + div { padding-top: 1em; border-top: 1px dashed #978bcc }
+  .views div:nth-of-type(2) { --accent: var(--pink) }
+  .views div:last-child { --accent: #a8ef99 }
+  .views b, .views em { color: var(--accent) }
+  .views em { font-style: normal; text-decoration: underline; text-underline-offset: .2em }
+  .views p { margin: .3em 0; font: inherit; color: var(--text) }
   .desktop { background: #382474; padding-bottom: 1.35em }
   .picture {
     position: relative;
@@ -164,7 +209,7 @@ import Icon from './Icon.astro'
     .preamble, .scene { grid-template-columns: minmax(0, 1fr) }
     .preamble { gap: 1rem }
     .scene { padding-block: 2rem }
-    .writing figure { order: initial }
+    .writing > :global(figure) { order: initial }
     .vision { max-width: 33rem }
     figure { font-size: clamp(.69rem, 3.1vw, 1rem) }
     dt { padding-right: .85em }

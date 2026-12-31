@@ -1,4 +1,4 @@
-import { blog, manual, design, plain, security, webmaster } from '../lib/content'
+import { blog, chapters, manual, design, plain, security, webmaster } from '../lib/content'
 export async function GET() {
   const { posts } = await blog()
   const docs = await manual()
@@ -23,6 +23,12 @@ export async function GET() {
       url,
       section: 'Documentation',
       text: plain(html),
+    })),
+    ...(await chapters()).map(({ title, url, description, html }) => ({
+      title,
+      url,
+      section: 'Architecture',
+      text: ['Inside Mega-DOS', description, plain(html)].join(' '),
     })),
     ...imported.map(({ title, url, html }) => ({
       title,

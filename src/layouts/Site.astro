@@ -3,7 +3,7 @@ import Icon from '../components/Icon.astro'
 import { security, webmaster } from '../lib/content'
 import Metadata, { type Props as Meta } from '../components/Metadata.astro'
 interface Props extends Meta {
-  section?: '/' | 'Blog' | 'Documentation' | 'Design'
+  section?: '/' | 'Blog' | 'Documentation' | 'Architecture' | 'Design'
 }
 const { section, ...meta } = Astro.props
 ---
@@ -35,7 +35,10 @@ const { section, ...meta } = Astro.props
             Blog
           </a>
           <a href="/docs/" aria-current={section === 'Documentation' ? 'true' : undefined}>
-            Documentation
+            <span class="long-label">Documentation</span><span class="short-label">Docs</span>
+          </a>
+          <a href="/architecture/" aria-current={section === 'Architecture' ? 'true' : undefined}>
+            Architecture
           </a>
           <a href="/design/" aria-current={section === 'Design' ? 'true' : undefined}>
             Design
@@ -44,7 +47,7 @@ const { section, ...meta } = Astro.props
         <div class="utilities">
           <button
             id="open-search"
-            aria-label="Search posts, documentation and design"
+            aria-label="Search Mega-DOS"
             aria-haspopup="dialog"
             hidden
           >
@@ -103,8 +106,8 @@ const { section, ...meta } = Astro.props
           type="text"
           role="searchbox"
           inputmode="search"
-          aria-label="Search blog, docs and design"
-          placeholder="Search blog, docs and design"
+          aria-label="Search Mega-DOS"
+          placeholder="Search Mega-DOS"
           autofocus
         />
         <button aria-label="Close search">

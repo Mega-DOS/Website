@@ -1,0 +1,138 @@
+---
+// Illustrated protection map by Mega-DOS contributors and OpenAI Codex.
+import Pixel from '../Pixel.astro'
+const groups = [
+  {
+    name: 'Programs', icon: 'monitor',
+    parts: [
+      ['Editor', 'Draft in memory', 'read shell', '/design/specs/10/#e1--who-runs-the-machine'],
+      ['DOS shell', 'Your prompt', 'cancel shell', '/design/specs/10/#e3--keeping-control-of-a-build'],
+      ['Compiler', 'Build job', 'cancel', '/design/specs/10/#launching-a-tool'],
+    ],
+  },
+  {
+    name: 'Services & drivers', icon: 'folder',
+    parts: [
+      ['File service', 'Open files', 'read shell', '/design/specs/08/#d6--services-in-the-executive-job'],
+      ['Job control', 'Inspect & stop', 'cancel', '/design/specs/01/#j4--completion-and-cancellation'],
+      ['Disk driver', 'Device queues', 'read', '/design/adr/0020/'],
+    ],
+  },
+  {
+    name: 'Privileged code', icon: 'chip',
+    parts: [
+      ['Microkernel', 'Messages, jobs, isolation', 'read cancel shell', '/design/specs/07/#k1--what-stays-in-the-kernel'],
+      ['HAL', 'Interrupts, protection', 'read', '/design/specs/13/#what-a-port-owns'],
+    ],
+  },
+  {
+    name: 'Hardware', icon: 'disk',
+    parts: [
+      ['CPU', 'One processor', '', '/design/specs/02/#m2--x86-64-reference-configuration'],
+      ['RAM', '128 MiB', 'read shell', '/design/specs/02/#m3--physical-accounting'],
+      ['NVMe', 'Disk controller', 'read', '/design/adr/0007/'],
+    ],
+  },
+] as const
+---
+<figure class="lab machine">
+  <figcaption>Who does the work? <small>Simulation · x86-64</small></figcaption>
+  <div class="panel">
+    <fieldset class="choices">
+      <legend>Highlight the main participants</legend>
+      <label><input type="radio" name="operation" value="read" checked />Read from disk</label>
+      <label><input type="radio" name="operation" value="cancel" />Cancel the build</label>
+      <label><input type="radio" name="operation" value="shell" />Exit the shell</label>
+    </fieldset>
+    <div class="trace">
+      <p class="boundary">Ring 3 · separate user processes</p>
+      {groups.map(({ name, icon, parts }) => (
+        <>
+          {icon === 'chip' && <p class="boundary">Ring 0 · privileged execution</p>}
+          <div class="layer">
+            <div class="group-name"><Pixel name={icon} /> {name}</div>
+            <div class="parts">
+              {parts.map(([title, note, operations, href]) => (
+                <a href={href} data-ops={operations}>
+                  <strong>{title}</strong>
+                  <span>{note}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </>
+      ))}
+    </div>
+    <p class="key">Each component links to its design. Rows group responsibilities.
+      A driver can talk directly to its device.</p>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="read"><strong>Editor → File service → Disk driver → NVMe</strong>
+      <p>The kernel delivers calls between processes. The HAL sets up device isolation.
+        The driver submits the read and the controller transfers the bytes into authorized RAM.</p>
+    </div>
+    <div class="cancel"><strong>DOS shell → Job control → Microkernel → Build job</strong>
+      <p>The shell requests cancellation with the right grant. The kernel stops the build.
+        The editor keeps its own memory and the unsaved line.</p>
+    </div>
+    <div class="shell"><strong>Shell gone · Editor still running</strong>
+      <p>Here the editor has an independent grant. It can still ask the file service
+        for another read. The shell was never a relay for those bytes.</p>
+    </div>
+  </div>
+</figure>
+<style>
+  .trace { padding: .85rem; --accent: var(--cyan) }
+  .boundary { font: 600 .8rem var(--mono); color: var(--accent); padding-bottom: .45rem }
+  .boundary:not(:first-child) {
+    --accent: var(--pink);
+    border-top: 1px dashed currentColor;
+    margin-top: .8rem;
+    padding-top: .8rem;
+  }
+  .layer {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    align-items: center;
+    gap: .6rem;
+    padding-block: .35rem;
+  }
+  .layer:nth-last-child(2) { --accent: var(--pink) }
+  .layer:last-child { --accent: var(--peach); border-top: 1px solid var(--line); margin-top: .6rem; padding-top: .85rem }
+  .group-name { display: flex; align-items: center; gap: .5rem; font-size: .96rem; font-weight: 600 }
+  .group-name :global(svg) { width: 1.8rem; height: 1.8rem }
+  .parts { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: .55rem }
+  .parts a {
+    text-align: center;
+    background: #1c1936;
+    border: 1px solid var(--line);
+    padding: .6em .2em;
+    display: grid;
+    align-content: center;
+    font-size: 1.02rem;
+  }
+  span { display: block; color: #c6c3dd; font: .76rem/1.4 var(--mono); margin-top: .2em }
+  .parts a:hover strong { text-decoration: underline; text-underline-offset: .18em }
+  .machine:has([value="read"]:checked) [data-ops~="read"],
+  .machine:has([value="cancel"]:checked) [data-ops~="cancel"],
+  .machine:has([value="shell"]:checked) [data-ops~="shell"] {
+    border-color: var(--accent);
+    box-shadow: inset 0 -3px var(--accent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, #11112a);
+  }
+  .key { font-size: .91rem; color: var(--muted); margin-top: .75rem }
+  .machine:has(input:checked) .result div { display: none }
+  .machine:has([value="read"]:checked) .result .read,
+  .machine:has([value="cancel"]:checked) .result .cancel,
+  .machine:has([value="shell"]:checked) .result .shell { display: block }
+  @media (max-width: 760px) {
+    .layer { grid-template-columns: 1fr; gap: .25rem }
+    .parts { gap: .25rem }
+    .parts a { font-size: clamp(.78rem, 3.4vw, 1rem); overflow-wrap: anywhere }
+    .trace { padding: .55rem }
+    .group-name :global(svg) { width: 1.3rem; height: 1.3rem }
+    .group-name { font-size: .88rem }
+    span { display: none }
+  }
+</style>

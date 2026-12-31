@@ -13,6 +13,11 @@ a system update. What do you expect to find in your applications directory?
 
 We think our drawing program should still be gone.
 
+Mega-DOS is our take on **what DOS could have been**. We want the
+pleasure of turning on a computer and getting straight to work at the
+prompt. We’d like to keep that kind of control over the rest of the
+machine, too.
+
 **This is a tour of the system we hope to build.** Today you can
 [boot the Stage 0 monitor](/docs/quick-start/) in QEMU and watch the guest
 [build a program from two C files](/docs/stage-0/#linking-two-c-sources).
@@ -43,33 +48,39 @@ When you open the picture, you should see the sunset you just saved.
 
 ## A day at the prompt
 
-How many colours did you use in that sunset? Let’s write a little utility
-to count them. Open the full-screen editor, save `COLOURS.C` and start a
-build. While it runs, keep typing. You’ve just remembered a file format
-you forgot to handle.
+How many colors did you use in that sunset? Open a full-screen editor,
+write a little utility to count them and save it as `COLORS.C`. Start a
+build. The compiler promptly uses up its memory allowance and goes into
+an infinite loop. You’ve got one CPU. Now what?
 
-Now the compiler hangs. Bring up the DOS prompt, inspect the job, stop it and go
-back to the half-written line. Your last working utility is still there.
-So is the part of the new one you haven’t saved.
+Remember the old DOS task switchers? Picture one that lets you manage
+text windows and running jobs right at the command line. Switch from
+your editor to a prompt. Type `info BUILD:`. DOS can tell you how much
+memory the build is using without waiting for the compiler to answer.
+Stop the whole build, switch back and finish the line you were typing.
 
-That’s a surprisingly demanding test of a [personal operating system](/design/specs/10/).
-The editor needs memory the compiler can’t spend. The prompt needs time
-on the CPU. The build needs access to its inputs and somewhere to put
-a new program. Only a successful build should replace the one you use.
-[Jobs and grants](/design/specs/01/) give us a way to make those promises
-even when a tool misbehaves.
+The kernel can interrupt a running program to give another one a turn.
+That’s **preemptive multitasking**. The harder promise is that the prompt
+must still work when ordinary memory runs out. We want to [reserve what
+it takes to stay in control](/design/specs/10/#e3--keeping-control-of-a-build)
+before letting the compiler start. [Try the text switcher](/architecture/machine/).
 
 ## Which file did you mean?
 
-We’re designing an architecture of our own by bringing together some of
-the best ideas we’ve found in other systems. Consider a name as ordinary
-as `SRC:COLOURS.C`.
+Start another build in Counter. Before the compiler even starts, switch
+the prompt to Paint. Both projects have a `COLORS.C`. Open `SRC:COLORS.C`
+at the prompt and you’ll see Paint’s palette code. The compiler gets
+your color counter through exactly the same path.
 
-Start the build again. While it runs, switch to a second project that
-also has a file called `COLOURS.C`. Open `SRC:COLOURS.C` at the prompt
-and you’ll get the second project’s file. When the compiler opens
-`SRC:COLOURS.C`, it should still get the first one. The build remembers
-what `SRC:` meant when you started it.
+By default, **every job automatically takes a snapshot of its naming
+environment**. The build remembers what `SRC:` meant when you started
+it. That gives each job its own view of the machine. You can still save
+a new revision in the very directory the build remembers.
+
+Now give the text editor a build command. It could pin the revision
+you saved and pass it to the compiler. Fix a typo and save again. When
+the compiler complains about the very thing you just fixed, ask the
+editor to [show you line 12 as the compiler saw it](/architecture/names/).
 
 In [our proposed namespace](/design/specs/10/#job-namespaces) you could
 also use a name like `BUILD:` to inspect the running job itself. We like
@@ -85,7 +96,7 @@ open it. Send those bytes through a pipe to your utility. The pipe
 doesn’t have to understand pictures.
 
 Now suppose you want to reduce every picture in a collection to 16
-colours. Take a snapshot of the collection and make a writable clone.
+colors. Take a snapshot of the collection and make a writable clone.
 Try the conversion there. You can compare the two sunsets before you
 decide which one to keep.
 
@@ -101,7 +112,7 @@ how these views of the same work fit together.
 
 What made the compiler hang? On a developer installation you should
 have the source and tools to find out and fix it right there.
-You can build a replacement, try it on `COLOURS.C` and rebuild
+You can build a replacement, try it on `COLORS.C` and rebuild
 Mega-DOS itself. A read-only release gives you a known version to come
 back to while you try a new one.
 
@@ -121,15 +132,17 @@ The larger offline rebuild has a separate allowance of up to 32 MiB of swap.
 ## How far do you want to go?
 
 You might be perfectly happy with the text system. We’d like to go on
-to put several prompts in windows and eventually build a desktop where
+to put several prompts in graphical windows and eventually build a desktop where
 you can browse your pictures and open one in the drawing program you
 chose. The same utility should still work in a script, in a window or
 at a full-screen prompt.
 
 We call this [progressive extension](/design/adr/0012/). There’s a simple
 test for each addition. Take it away and repeat the work you could do
-before it arrived. Remove the window manager, boot to the prompt and
+before it arrived. Remove the graphical window manager, boot to the prompt and
 build the utility again. It should still be able to tell you how many
-colours are in that sunset.
+colors are in that sunset.
 
-For the history behind the project, read [“But why tho”](/blog/but-why-tho/).
+Follow `COLORS.C` through the proposed architecture in
+[Inside Mega-DOS](/architecture/). For the history behind the project,
+read [“But why tho”](/blog/but-why-tho/).

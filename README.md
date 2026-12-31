@@ -1,6 +1,6 @@
 # Mega-DOS website
 
-[mega-dos.dev](https://mega-dos.dev/) · [Blog](https://mega-dos.dev/blog/) · [Manual](https://mega-dos.dev/docs/) · [Design](https://mega-dos.dev/design/) · [Feeds](https://mega-dos.dev/feeds/)
+[mega-dos.dev](https://mega-dos.dev/) · [Blog](https://mega-dos.dev/blog/) · [Manual](https://mega-dos.dev/docs/) · [Inside Mega-DOS](https://mega-dos.dev/architecture/) · [Design](https://mega-dos.dev/design/) · [Feeds](https://mega-dos.dev/feeds/)
 
 Write in Markdown. The [Pages workflow](.github/workflows/site.yml) builds
 the site with Astro, checks links and metadata, renders social previews
@@ -287,7 +287,9 @@ own licenses and attribution notices.
   The [living room illustration](public/assets/blog/but-why-tho/living-room.webp)
   for “But why tho” was generated with OpenAI image generation and encoded as WebP.
   The [workstation illustration](public/assets/workstation.webp) was generated with
-  OpenAI image generation and encoded as WebP. The [monitor screenshot](public/assets/blog/dos-mode/exam.png)
+  OpenAI image generation and encoded as WebP. The [Inside Mega-DOS cover](public/assets/inside-mega-dos.webp)
+  was generated with OpenAI image generation and encoded as WebP.
+  The [monitor screenshot](public/assets/blog/dos-mode/exam.png)
   is guest output from [Core](https://github.com/Mega-DOS/Core/tree/4ae102f3ac9f2381da4f5d666606a1975fb0475f)
   by Mega-DOS contributors, under the [MIT License](https://github.com/Mega-DOS/Core/blob/main/LICENSE).
 - The [reference](public/assets/manual/ovmf/reference.png) and

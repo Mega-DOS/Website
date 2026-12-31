@@ -1,0 +1,161 @@
+---
+// Job-local bindings by Mega-DOS contributors and OpenAI Codex.
+import Pixel from '../Pixel.astro'
+---
+<figure class="lab names">
+  <figcaption>Three versions of line 12 <small>Simulation · proposed editor</small></figcaption>
+  <div class="panel">
+    <fieldset class="changes">
+      <legend>1 · Start a build in Counter</legend>
+      <div class="capture">Automatic snapshot <code>SRC: → Counter</code></div>
+      <label><input type="checkbox" name="pin" checked />Also pin COLORS.C at revision 7</label>
+    </fieldset>
+    <fieldset class="changes">
+      <legend>2 · Before the compiler starts</legend>
+      <label><input type="checkbox" name="switch" checked />Switch the prompt to Paint</label>
+      <label><input type="checkbox" name="save" checked />Fix the typo and save revision 8 in Counter</label>
+    </fieldset>
+    <fieldset class="choices">
+      <legend>3 · Inspect line 12 of SRC:COLORS.C</legend>
+      <label><input type="radio" name="reader" value="compiler" checked />Compiler</label>
+      <label><input type="radio" name="reader" value="editor" />Editor</label>
+      <label><input type="radio" name="reader" value="shell" />Prompt</label>
+    </fieldset>
+    <div class="trace" aria-live="polite">
+      <div class="path">
+        <code>SRC:</code><span aria-hidden="true">→</span>
+        <div class="folder">
+          <Pixel name="folder" />
+          <b class="counter">Counter</b><b class="paint">Paint</b>
+        </div>
+        <span aria-hidden="true">→</span>
+        <code>COLORS.C</code>
+      </div>
+      <div class="source">
+        <div class="code-line"><span>12</span>
+          <code class="palette">set_palette(image);</code>
+          <code class="count">colors += <b class="typo">is_nwe</b><b class="fixed">is_new</b>(pixel[i]);</code>
+        </div>
+        <p class="compiler typo">Error · Unknown function <code>is_nwe</code></p>
+        <details class="compare">
+          <summary>Compare with revision 8</summary>
+          <div class="code-line"><span>12</span>
+            <code>colors += <b class="corrected">is_new</b>(pixel[i]);</code>
+          </div>
+          <small>Already fixed in Counter. The build read revision 7.</small>
+        </details>
+        <p class="compiler fixed">Compiled successfully</p>
+        <p class="editor">Current saved source</p>
+        <p class="shell">Opened at the prompt</p>
+      </div>
+    </div>
+    <table>
+      <caption>One path, three views</caption>
+      <thead><tr><th>Reader</th><th>SRC:</th><th>Revision</th></tr></thead>
+      <tbody aria-live="polite" aria-atomic="true">
+        <tr class="shell">
+          <th scope="row">DOS shell</th>
+          <td><span class="counter">Counter</span><span class="paint">Paint</span></td>
+          <td><span class="counter"><span class="current">7</span><span class="saved">8</span></span><span class="paint">3</span></td>
+        </tr>
+        <tr class="editor">
+          <th scope="row">Editor</th><td>Counter</td>
+          <td><span class="current">7</span><span class="saved">8</span></td>
+        </tr>
+        <tr class="compiler">
+          <th scope="row">Compiler</th><td>Counter</td>
+          <td><span class="unpinned"><span class="current">7</span><span class="saved">8</span></span><span class="pinned">7 · pinned</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="result" aria-live="polite">
+    <p class="shell">
+      <strong>New open at the prompt.</strong>{' '}
+      <span class="counter">The prompt still points to Counter. Switch projects to redirect its next open.</span>
+      <span class="paint">You’re looking at Paint’s palette code. The build and editor each kept a snapshot of what <code>SRC:</code> meant at launch.</span>
+    </p>
+    <p class="editor"><strong>New open in the editor.</strong> Its own binding still leads to Counter.
+      The table shows the saved file. You can keep typing in a private draft.</p>
+    <p class="compiler">
+      <strong>Build input.</strong>{' '}
+      <span class="unpinned">The automatic snapshot still points to Counter. The compiler opens the latest saved revision there when it starts.</span>
+      <span class="pinned">The job captured the directory automatically. The editor also kept revision 7 for the compiler. Switching projects and saving a correction leave that input intact.</span>
+    </p>
+  </div>
+</figure>
+<style>
+  .path, .folder { display: flex; align-items: center; justify-content: center }
+  .path { gap: clamp(.4rem, 2.3vw, 1.8rem); padding: .95rem .4rem; font-size: 1.25rem }
+  .path > span { color: #ab94f3; font-size: 1.45em }
+  .folder { gap: .65em; color: var(--peach); font: 600 .93em var(--mono) }
+  .capture { display: flex; flex-wrap: wrap; gap: .25em .8em; color: var(--cyan); align-items: center }
+  .names .changes { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: 1.15rem }
+  .changes label { padding-block: .3rem }
+  .source { text-align: center; background: #211d40; padding: .8rem .3rem }
+  .code-line { display: flex; justify-content: center; align-items: baseline; font-size: 1.1rem }
+  .code-line span { font: .9em var(--mono); color: var(--muted); padding-right: .55em }
+  .source code { color: inherit }
+  .source p { margin-top: .4rem; font-size: .9rem; color: var(--muted) }
+  .source .typo { color: var(--pink) }
+  .source b { text-decoration: underline; text-underline-offset: .2em }
+  .source .fixed, .source .corrected { color: #a8ef99 }
+  .compare { margin: .4rem auto 0; max-width: 32rem }
+  .compare summary {
+    width: fit-content;
+    margin: .55rem auto;
+    padding: .5rem .6rem;
+    cursor: pointer;
+    color: var(--cyan);
+    font-size: .95rem;
+    font-weight: 600;
+    background: #13112c;
+  }
+  .compare summary:focus-visible { outline: 2px solid var(--peach); outline-offset: -2px }
+  .compare summary:hover { text-decoration: underline; text-underline-offset: .18em }
+  .compare small { display: block; margin: .35em auto 0; text-wrap: balance }
+  table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem }
+  caption { text-align: left; margin-bottom: .55rem; font-size: .95rem; font-weight: 600 }
+  th, td { padding: .5em .85em; border-block: 1px solid var(--line); width: 33.33% }
+  td, thead { font: .92em var(--mono) }
+  thead { color: var(--muted) }
+  .names:has([value="shell"]:checked) tr.shell,
+  .names:has([value="compiler"]:checked) tr.compiler,
+  .names:has([value="editor"]:checked) tr.editor {
+    background: #153342;
+    color: var(--cyan);
+    box-shadow: inset 3px 0 var(--cyan);
+  }
+  .names:has([value="shell"]:checked) p:not(.shell),
+  .names:has([value="editor"]:checked) p:not(.editor),
+  .names:has([value="compiler"]:checked) p:not(.compiler),
+  .names:not(:has([name="switch"]:checked)) .paint,
+  .names:not(:has([value="shell"]:checked)) .folder .paint,
+  .names:has([value="shell"]:checked):has([name="switch"]:checked) .folder .counter,
+  .names:has([name="switch"]:checked) .shell .counter,
+  .names:not(:has([name="pin"]:checked)) .pinned,
+  .names:has([name="pin"]:checked) .unpinned,
+  .names:not(:has([name="save"]:checked)) .saved,
+  .names:has([name="save"]:checked) .current { display: none }
+  /* A pinned build always reads 7. Other Counter readers see the last save. */
+  .names:not(:has([value="compiler"]:checked):has([name="pin"]:checked):has([name="save"]:checked)) .compare,
+  .names:not(:has([value="shell"]:checked):has([name="switch"]:checked)) .palette,
+  .names:has([value="shell"]:checked):has([name="switch"]:checked) .count,
+  .names:has([value="compiler"]:checked):has([name="pin"]:checked) .fixed,
+  .names:not(:has([name="save"]:checked)) .fixed,
+  .names:has([name="save"]:checked):not(:has([value="compiler"]:checked):has([name="pin"]:checked)) .typo { display: none }
+  @media (max-width: 580px) {
+    .path { font-size: clamp(.8rem, 3.6vw, 1rem); gap: .5em }
+    .folder { flex-direction: column; gap: .3em }
+    .folder :global(svg) { height: 1.75rem; width: 1.75rem }
+    th, td { padding: .6em .5em; font-size: .85rem }
+    .code-line { font-size: clamp(.77rem, 3.4vw, 1rem) }
+    .source p { font-size: .85rem }
+  }
+  @media (max-width: 385px) {
+    .names .choices { gap: .25rem }
+    .names .choices label { padding-inline: .4em; font-size: .76rem; gap: .35em }
+    th, td { padding-inline: .3em }
+    td:last-child, th:last-child { width: 38% }
+  }
+</style>

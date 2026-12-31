@@ -40,6 +40,10 @@ try {
     '/docs/',
     '/docs/quick-start/',
     '/docs/vision/',
+    '/architecture/',
+    '/architecture/machine/',
+    '/architecture/names/',
+    '/architecture/storage/',
     '/docs/display/',
     '/docs/arm-checkpoint/',
     '/docs/stage-0/',
@@ -153,8 +157,78 @@ try {
   await plain.waitForURL('**/security/')
   assert.equal(await plain.locator('main a[href$="/security/advisories/new"]').count(), 4)
   assert((await plain.locator('main').innerText()).includes('the support guide'))
+
+  // The illustrated guide should work from the keyboard with scripting disabled.
+  await plain.goto('/')
+  await plain.locator('nav[aria-label="Main"] a[href="/architecture/"]').click()
+  await plain.getByRole('link', { name: 'Start reading' }).click()
+  await plain.waitForURL('**/architecture/machine/')
+  const session = plain.locator('.session')
+  const screen = session.locator('.screen')
+  const draft = await screen.innerText()
+  assert.match(draft, /Handle indexed col/)
+  await session.locator('input:checked').press('ArrowRight')
+  assert.match(await screen.innerText(), /info BUILD:/)
+  await session.locator('summary').press('Enter')
+  assert.match(await screen.innerText(), /Cleanup complete/)
+  await session.locator('input:checked').press('ArrowLeft')
+  assert.equal(await screen.innerText(), draft)
+  assert.match(await session.locator('.status').innerText(), /Job 7 canceled/)
+
+  const result = (figure) => plain.locator(figure + ' .result > :visible')
+  await plain.locator('input[value="read"]').press('ArrowRight')
+  assert.equal(await result('.machine').getAttribute('class'), 'cancel')
+  await plain.locator('input[value="cancel"]').press('ArrowRight')
+  assert.equal(await result('.machine').getAttribute('class'), 'shell')
+
+  await plain.locator('a.next').click()
+  await plain.waitForURL('**/architecture/names/')
+  assert.deepEqual(await plain.locator('.names tbody tr').allInnerTexts(), [
+    'DOS shell\tPaint\t3',
+    'Editor\tCounter\t8',
+    'Compiler\tCounter\t7 · pinned',
+  ])
+  const line = plain.locator('.source > .code-line code:visible')
+  assert.equal(await line.innerText(), 'colors += is_nwe(pixel[i]);')
+  await plain.locator('.compare summary').press('Enter')
+  assert.equal(await plain.locator('.compare code').innerText(), 'colors += is_new(pixel[i]);')
+  await plain.locator('input[value="editor"]').check()
+  assert.equal(await line.innerText(), 'colors += is_new(pixel[i]);')
+  await plain.locator('input[value="shell"]').check()
+  assert.equal(await line.innerText(), 'set_palette(image);')
+  await plain.locator('input[name="switch"]').uncheck()
+  assert.equal(await line.innerText(), 'colors += is_new(pixel[i]);')
+  await plain.locator('input[value="compiler"]').check()
+  assert.equal(await line.innerText(), 'colors += is_nwe(pixel[i]);')
+  await plain.locator('input[name="pin"]').uncheck()
+  assert(await plain.locator('.compare').isHidden())
+  assert.equal(await line.innerText(), 'colors += is_new(pixel[i]);')
+  await plain.locator('input[name="save"]').uncheck()
+  assert.equal(await line.innerText(), 'colors += is_nwe(pixel[i]);')
+  await plain.locator('.prose details summary').first().click()
+  assert(await plain.locator('.prose details[open] p').isVisible())
+
+  await plain.locator('a.next').click()
+  await plain.waitForURL('**/architecture/storage/')
+  for (const [point, pair, status] of [
+    ['save', 'System A + State 7', 'A/7 is still running.'],
+    ['trial', 'System B + State 8', 'B/8 fails before confirmation.'],
+    ['back', 'System A + State 7', 'A/7 returns.'],
+  ]) {
+    await plain.locator('input[value="' + point + '"]').check()
+    assert.equal(await plain.locator('.pair p:has(b):visible').innerText(), pair)
+    assert.equal(await result('.disk').locator('strong').innerText(), status)
+    assert.equal(await plain.locator('.picture b').innerText(), 'Sunset · 4:05')
+  }
+  await plain.locator('input[name="move"]').check()
+  assert.match(await result('.trees').innerText(), /USER:Scratch\/COLORS\.OBJ/)
+  await plain.locator('input[name="clone"]').check()
+  await plain.locator('input[value="history"]').check()
+  assert.match(await result('.trees').innerText(), /Trial starts at Sunset/)
+  await plain.locator('input[value="parents"]').check()
+  assert.match(await result('.trees').innerText(), /Trial inherits from Experiments/)
   assert.deepEqual(errors, [])
-  console.log('Browser layouts, archive navigation, feeds, hero and keyboard search passed.')
+  console.log('Layouts, archive, feeds, hero, keyboard search and architecture diagrams passed.')
 } finally {
   await browser?.close()
   await server.stop()

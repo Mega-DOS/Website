@@ -1,0 +1,79 @@
+---
+// Example boot pair and UEFI partition layout by Mega-DOS contributors and OpenAI Codex.
+---
+<figure class="lab disk">
+  <figcaption>One disk, two boot pairs <small>Simulation · illustrative sizes</small></figcaption>
+  <div class="panel">
+    <fieldset class="choices">
+      <legend>Choose a point in the update</legend>
+      <label><input type="radio" name="boot" value="save" checked />4:05 · Saved</label>
+      <label><input type="radio" name="boot" value="trial" />4:10 · Trial fails</label>
+      <label><input type="radio" name="boot" value="back" />Next boot</label>
+    </fieldset>
+    <div class="volumes">
+      <div>EFI<span>Loader</span></div>
+      <div class="system">SYSTEM:<span>Releases A &amp; B</span></div>
+      <div class="config">CONFIG:<span>States 7 &amp; 8</span></div>
+      <div class="user">USER:<span>Projects &amp; pictures</span></div>
+      <div>R1<span>Repair</span></div>
+      <div>R2<span>Repair</span></div>
+    </div>
+    <div class="trace">
+      <div class="pair">
+        <p>Selected boot pair</p>
+        <p class="stable"><b>System A</b> + <b>State 7</b></p>
+        <p class="trial"><b>System B</b> + <b>State 8</b></p>
+        <small class="stable">Accepted</small>
+        <small class="trial">Health check failed</small>
+      </div>
+      <div class="picture">
+        <p>Latest durable save</p>
+        <p><b>Sunset · 4:05</b></p>
+        <small>Personal files</small>
+      </div>
+    </div>
+  </div>
+  <div class="result" aria-live="polite">
+    <p class="save"><strong>A/7 is still running.</strong> B/8 is ready for a trial. Your picture was
+      saved after the update was prepared.</p>
+    <p class="trial"><strong>B/8 fails before confirmation.</strong> The loader can still find
+      A/7. Both recovery images remain available.</p>
+    <p class="fallback"><strong>A/7 returns.</strong> The old system understands state 7.
+      Your latest sunset survives because the boot pair never selected a version of your pictures.</p>
+  </div>
+</figure>
+<style>
+  .volumes { display: grid; grid-template-columns: .8fr 1.6fr 1.4fr 2.3fr .8fr .8fr; gap: .25rem }
+  .volumes div {
+    font: 600 clamp(.8rem, 1.5vw, 1rem) var(--mono);
+    padding: 1.2rem .2rem;
+    text-align: center;
+    color: #100e24;
+    background: #b9acf4;
+    box-shadow: 0 .3rem #6d5a9a;
+  }
+  .volumes span { display: block; font: 600 .86rem/1.4 "Space Grotesk", sans-serif; margin-top: .3rem }
+  .volumes .system { background: var(--cyan); box-shadow: 0 .3rem #197576 }
+  .volumes .config { background: var(--pink); box-shadow: 0 .3rem #a13b69 }
+  .volumes .user { background: var(--peach); box-shadow: 0 .3rem #a64d39 }
+  .trace { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.55rem; text-align: center }
+  .trace div { padding: 1rem .45rem }
+  .pair { border-right: 1px dashed #78699f }
+  .trace b { color: var(--cyan); font: 600 1.1rem var(--mono) }
+  .pair b + b { color: var(--pink) }
+  .picture b { color: var(--peach) }
+  .trace p:first-child { font-size: .9rem; margin-bottom: .25rem }
+  small { color: var(--muted) }
+  .trial, .fallback { display: none }
+  .disk:has([value="trial"]:checked) :is(.stable, .save),
+  .disk:has([value="back"]:checked) .save { display: none }
+  .disk:has([value="trial"]:checked) .trial,
+  .disk:has([value="back"]:checked) .fallback { display: block }
+  @media (max-width: 700px) {
+    .volumes { grid-template-columns: repeat(3, 1fr); row-gap: .65rem }
+    .volumes div { padding-block: .65rem }
+    .trace { grid-template-columns: 1fr }
+    .pair { border-right: 0; border-bottom: 1px dashed #78699f }
+    .trace b { font-size: .96rem }
+  }
+</style>

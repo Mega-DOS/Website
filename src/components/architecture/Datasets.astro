@@ -1,0 +1,129 @@
+---
+// Three views of a project by Mega-DOS contributors and OpenAI Codex.
+---
+<figure class="lab trees">
+  <figcaption>One project, three trees <small>Simulation · proposed layout</small></figcaption>
+  <div class="panel">
+    <fieldset class="choices">
+      <legend>Trace a relationship</legend>
+      <label><input type="radio" name="view" value="parents" />Administration</label>
+      <label><input type="radio" name="view" value="mounts" checked />Visible paths</label>
+      <label><input type="radio" name="view" value="history" />History</label>
+    </fieldset>
+    <div class="trace" aria-live="polite">
+      <div class="parents">
+        <b>User</b>
+        <ul>
+          <li>Projects
+            <ul>
+              <li><b>Counter</b> <small>source dataset</small></li>
+              <li><b class="output">Output</b> <small>separate dataset</small></li>
+            </ul>
+          </li>
+          <li>Experiments
+            <ul class="clone"><li><b class="trial">Trial</b> <small>writable clone</small></li></ul>
+          </li>
+        </ul>
+      </div>
+      <div class="mounts">
+        <b>USER:</b>
+        <ul>
+          <li>Projects
+            <ul>
+              <li><b>Counter</b>
+                <ul>
+                  <li>COLORS.C</li>
+                  <li class="original"><b class="output">Build</b> <small>→ Output</small>
+                    <ul><li>COLORS.OBJ</li></ul>
+                  </li>
+                  <li class="moved">Build <small>empty directory</small></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="moved"><b class="output">Scratch</b> <small>→ Output</small>
+            <ul><li>COLORS.OBJ</li></ul>
+          </li>
+          <li class="clone"><b class="trial">Trial</b>
+            <ul><li>COLORS.C</li><li>Build <small>empty directory</small></li></ul>
+          </li>
+        </ul>
+      </div>
+      <div class="history">
+        <b>Counter @ Sunset</b> <small>read-only snapshot</small>
+        <ul>
+          <li><b>Counter</b> <small>continued work</small></li>
+          <li class="clone"><b class="trial">Trial</b> <small>new writable branch</small></li>
+        </ul>
+        <p><b class="output">Output</b> <small>independent history</small></p>
+      </div>
+    </div>
+    <fieldset class="changes">
+      <legend>Change the example</legend>
+      <label><input type="checkbox" name="move" />Move Output from Build to USER:Scratch</label>
+      <label><input type="checkbox" name="clone" />Clone the Sunset snapshot as Trial</label>
+    </fieldset>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="parents">
+      <strong>Where does it inherit settings?</strong>
+      <p>Counter and Output are siblings under Projects. Moving the mount leaves them there.{' '}
+        <span class="clone">Trial inherits from Experiments, even though it grew from Counter.</span></p>
+    </div>
+    <div class="mounts">
+      <strong>Where will a new lookup find the object file?</strong>
+      <p class="original">Follow <code>USER:Projects/Counter/Build</code> into Output.
+        The project owns the directory underneath it.</p>
+      <p class="moved">Open <code>USER:Scratch/COLORS.OBJ</code>. The original Build directory
+        is visible again. The object file stayed in Output.</p>
+      <p class="clone">Trial starts with the snapshot’s empty Build directory.</p>
+    </div>
+    <div class="history">
+      <strong>Where did the bytes come from?</strong>
+      <p>Sunset captured Counter, including the empty Build directory. Output has its own timeline.{' '}
+        <span class="clone">Trial starts at Sunset. Its edits can diverge from Counter.</span></p>
+    </div>
+  </div>
+</figure>
+<style>
+  .trees:has([value="parents"]:checked) :is(.history, .mounts),
+  .trees:has([value="mounts"]:checked) :is(.history, .parents),
+  .trees:has([value="history"]:checked) :is(.parents, .mounts),
+  .trees:not(:has([name="move"]:checked)) .moved,
+  .trees:has([name="move"]:checked) .original,
+  .trees:not(:has([name="clone"]:checked)) .clone { display: none }
+  .trace {
+    padding: var(--pad);
+    font: clamp(.84rem, 1.75vw, 1.03rem)/1.6 var(--mono);
+    overflow-wrap: anywhere;
+    min-height: 15rem;
+  }
+  .trace div { max-width: 34rem; margin-inline: auto }
+  .trace b { color: var(--cyan) }
+  .trace .output { color: var(--peach) }
+  .trace .trial { color: var(--pink) }
+  .trace small { color: #c4bcdf }
+  .trace p { margin-top: 1.5rem }
+  .trace ul { padding-left: .45em; list-style: none }
+  .trace li { position: relative; padding-left: 1.75em; padding-top: .5em }
+  .trace li::before, .trace li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 1.25em;
+    border-left: 1px solid #9084b8;
+  }
+  .trace li::before { top: 0; height: 1.3em; border-bottom: 1px solid #9084b8 }
+  .trace li::after { top: 1.3em; bottom: 0 }
+  .trace li:last-child::after { display: none }
+  .trees:not(:has([name="clone"]:checked)) .trace li:has(+ li.clone)::after,
+  .trees:not(:has([name="clone"]:checked, [name="move"]:checked)) .mounts > ul > li:first-child::after,
+  .trees:not(:has([name="move"]:checked)) .original::after { display: none }
+  .trees .changes { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1rem }
+  .changes label { padding-block: .35rem }
+  @media (max-width: 580px) {
+    .trace { padding: .85rem }
+    .trace li { padding-left: 1.05em }
+    .trace li::before { width: .8em }
+  }
+</style>
